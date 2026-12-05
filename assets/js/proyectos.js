@@ -283,7 +283,7 @@ window.PROYECTOS = [
     resumen: "Identidad visual y línea de publicaciones para Instagram de una barbería conceptual que combina el oficio tradicional con una imagen actual.",
     contexto: "The Old Barber es una barbería planteada como caso de estudio: un negocio nuevo que necesita presentarse en Instagram con una imagen propia, reconocible desde la primera publicación y capaz de convertir seguidores en citas.",
     objetivo: "Construir una presencia en redes que comunicara servicios, horarios y promociones con claridad, y que al mismo tiempo transmitiera el carácter de una barbería clásica.",
-    participacion: "Desarrollé la identidad visual y la llevé a redes: plantilla de publicaciones, jerarquía, color y tipografía. Diseñé seis publicaciones, dos historias, la portada y la foto de perfil de Facebook, y planeé la parrilla.",
+    participacion: "Desarrollé la identidad visual y la llevé a redes: plantilla de publicaciones, jerarquía, color y tipografía. Diseñé seis publicaciones, seis historias, la portada y la foto de perfil de Facebook, y planeé la parrilla.",
     concepto: "",
     encabezadoDecisiones: { ante: "Decisiones de diseño", linea1: "Así funciona", linea2: "en el feed" },
     decisiones: [
@@ -323,8 +323,12 @@ window.PROYECTOS = [
         encabezado: { ante: "Historias de Instagram", linea1: "Consejos", linea2: "que se guardan" },
         nota: "Las historias resuelven dudas frecuentes con pasos y comparaciones breves. Iconos y separadores amarillos ordenan la lectura, y cada una cierra con una invitación a responder o a visitar la barbería.",
         piezas: [
-          { src: "assets/proyectos/the-old-barber/historia-1.webp", archivo: "historia-1.webp", titulo: "Barba sana en 3 pasos", alt: "Historia: barba sana en 3 pasos", formato: "historia", desc: "Tres pasos numerados por iconos, separados con líneas amarillas. La fotografía ocupa la mitad superior y la información se concentra abajo, donde el pulgar descansa al ver historias." },
-          { src: "assets/proyectos/the-old-barber/historia-2.webp", archivo: "historia-2.webp", titulo: "¿Qué producto te conviene?", alt: "Historia: qué producto te conviene", formato: "historia", desc: "Compara pomada, cera y polvo con una fórmula directa: producto igual a resultado. Los productos al centro anticipan la respuesta y el cierre orienta la decisión de compra." }
+          { src: "assets/proyectos/the-old-barber/historia-1.webp", archivo: "historia-1.webp", titulo: "Barba sana en 3 pasos", alt: "Historia: barba sana en 3 pasos", formato: "historia", desc: "Tres pasos con iconos y separadores amarillos; la información queda abajo, donde descansa el pulgar." },
+          { src: "assets/proyectos/the-old-barber/historia-2.webp", archivo: "historia-2.webp", titulo: "¿Cuándo retocar tu corte?", alt: "Historia: cuándo retocar tu corte", formato: "historia", desc: "Cada estilo con su frecuencia en una etiqueta amarilla, fácil de comparar de un vistazo." },
+          { src: "assets/proyectos/the-old-barber/historia-3.webp", archivo: "historia-3.webp", titulo: "¿Qué producto te conviene?", alt: "Historia: qué producto te conviene", formato: "historia", desc: "Producto igual a resultado: una fórmula directa que orienta la compra." },
+          { src: "assets/proyectos/the-old-barber/historia-4.webp", archivo: "historia-4.webp", titulo: "¿Qué corte te favorece?", alt: "Historia: qué corte te favorece", formato: "historia", desc: "Tres tipos de rostro con ejemplos de corte en fichas, para elegir antes de llegar." },
+          { src: "assets/proyectos/the-old-barber/historia-5.webp", archivo: "historia-5.webp", titulo: "Nuestros servicios", alt: "Historia: nuestros servicios", formato: "historia", desc: "Corte, barba y perfilado con iconos propios y una invitación clara a agendar." },
+          { src: "assets/proyectos/the-old-barber/historia-6.webp", archivo: "historia-6.webp", titulo: "Preguntas frecuentes", alt: "Historia: preguntas frecuentes", formato: "historia", desc: "Las dudas más comunes resueltas en tres respuestas cortas, con salida directa a WhatsApp." }
         ] },
       { titulo: "Facebook", tipo: "facebook",
         encabezado: { ante: "Facebook", linea1: "La misma marca", linea2: "en otro formato" },
