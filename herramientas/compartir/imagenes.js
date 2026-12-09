@@ -37,7 +37,7 @@ const PLANTILLA = 'file://' + path.join(__dirname, 'tarjeta.html');
 
   // Imagen general del portafolio: tres proyectos destacados
   const destacados = proyectos.slice(0, 3).map(function (p) { return ruta(p.portada); });
-  await tarjeta('Ideas claras, bien diseñadas', 'Diseño gráfico y contenido para redes', destacados, 'portafolio.jpg');
+  await tarjeta('Ideas claras, bien diseñadas', 'Branding · Redes sociales · Video', destacados, 'portafolio.jpg');
 
   // Una imagen por proyecto con su portada
   for (const p of proyectos) {

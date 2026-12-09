@@ -28,11 +28,11 @@ Abre `index.html?pendientes` (con el servidor: http://localhost:8000/?pendientes
 
 Todo el contenido está en `assets/js/proyectos.js`.
 
-1. Copia la imagen a la carpeta del proyecto. Ejemplo: `assets/proyectos/moncar/publicidad-1.webp`. Cada espacio vacío del sitio muestra la ruta exacta que espera.
+1. Copia la imagen a la carpeta del proyecto. Ejemplo: `assets/proyectos/ink-house/promocion-9.webp`. Cada espacio vacío del sitio muestra la ruta exacta que espera.
 2. En `proyectos.js`, busca esa pieza y escribe la ruta en `src`:
 
 ```js
-{ src: "assets/proyectos/moncar/publicidad-1.webp", archivo: "publicidad-1.webp", alt: "Pieza publicitaria de Grupo Refaccionario Moncar", formato: "cuadrado" }
+{ src: "assets/proyectos/ink-house/promocion-9.webp", archivo: "promocion-9.webp", alt: "Promoción de Ink House", formato: "cuadrado" }
 ```
 
 3. Para la portada de una tarjeta, llena `portada` con la ruta de la imagen.
@@ -55,6 +55,14 @@ Recomendación de peso: exporta en WebP a 1600 px del lado mayor (portadas) y 12
 
 Cada video tiene enlace directo: `index.html#caso/videos/slug`.
 
+## Secciones por servicio
+
+El inicio se organiza en tres secciones: Branding, Redes sociales y Video (lista `SERVICIOS` en `assets/js/proyectos.js`). Cada proyecto indica la suya con `servicio: "branding"`, `"redes"` o `"video"`. La sección Video muestra cada video de `assets/js/videos.js` como una tarjeta propia.
+
+## Paleta
+
+Blanco `#FFFFFF` de fondo en modo claro; azul cielo `#9DCBF1` y azul marino `#0A365F` como acentos principales; azul `#1365AB`, crema `#FFFDF7` y amarillo `#FDC42F` como apoyo (el amarillo solo en detalles). Las variables están al inicio de `assets/css/estilos.css`. Los casos con `paleta` y los brandbooks conservan los colores de cada marca.
+
 ## Tipos de presentación
 
 Cada sección de un proyecto puede usar un `tipo` distinto (ver `assets/js/presentaciones.js`):
@@ -67,9 +75,9 @@ Cada sección de un proyecto puede usar un `tipo` distinto (ver `assets/js/prese
 6. `vitrina`: una publicación al frente que cambia con un corte diagonal y, a un lado, el índice numerado con `etiqueta`, título y descripción de cada pieza. Avanza sola.
 7. Sin `tipo`: galería normal.
 
-Cada sección puede tener `encabezado: { ante, linea1, linea2 }` y `unidad` ("publicaciones", "historias"...).
+Cada sección puede tener `encabezado: { ante, linea1, linea2 }`.
 
-Cada proyecto puede tener `paleta` ("ink", "blef", "barber", "intro" o "gdi", colores del caso en claro y oscuro), `portadaEstilo` ("columnas": publicaciones que suben y bajan en la portada del caso; "pantalla": el `video` enmarcado en la portada; "brandbook": una tarjeta que abre el brandbook del proyecto), `brandbook` (`href` y `texto` del botón que abre un brandbook propio), `tituloFirma` (parte final del título en letra manuscrita), `cinta` (textos de la franja bajo la portada), `collage` (hasta 4 publicaciones junto a la portada), `cuenta` (nombre, iniciales y `foto` de perfil para los marcos), `acento` (color del proyecto), `estiloTitulos` ("contorno", "marcador" o "firma"), `aclaracion`, `vistazo` (hasta 3 imágenes que se asoman en la tarjeta) y `portadaPos` (qué parte de la portada se ve).
+Cada proyecto puede tener `paleta` ("ink", "blef", "barber", "intro" o "gdi", colores del caso en claro y oscuro), `portadaEstilo` ("columnas": publicaciones que suben y bajan en la portada del caso; "pantalla": el `video` enmarcado en la portada; "brandbook": una tarjeta que abre el brandbook del proyecto), `brandbook` (`href` y `texto` del botón que abre un brandbook propio), `tituloFirma` (parte final del título en letra manuscrita), `collage` (hasta 4 publicaciones junto a la portada), `cuenta` (nombre, iniciales y `foto` de perfil para los marcos), `acento` (color del proyecto), `estiloTitulos` ("contorno", "marcador" o "firma"), `aclaracion`, `vistazo` (hasta 3 imágenes que se asoman en la tarjeta) y `portadaPos` (qué parte de la portada se ve).
 
 ## Brandbook de Generación Diferente
 
@@ -78,10 +86,6 @@ Vive en `brandbook/generacion-diferente/` como página propia (`index.html`, `br
 ## Brandbook de The Old Barber
 
 Vive en `brandbook/the-old-barber/`. Reutiliza `brandbook.css` y `brandbook.js` de Generación Diferente y solo agrega su propio `brandbook.css` con los colores de la marca (negro, blanco #FFFEFF y amarillo #FFD500). Las imágenes y los SVG del logotipo están en `assets/proyectos/the-old-barber/`.
-
-## Revista Once Upon a Time
-
-El caso usa una sección `tipo: "revista"` (ver `assets/js/revista.js`). Cada pieza es una página en orden de lectura y `pliegos` lleva el título y los folios de cada par de páginas. El giro de página lo hace la librería StPageFlip, que se carga desde jsDelivr solo al abrir este caso; si no carga, los pliegos cambian con un fundido. Para sumar páginas, exporta cada pliego partido en dos imágenes (`pagina-N.webp` y `mini-N.webp`) dentro de `assets/proyectos/revista-once-upon-a-time/` y agrégalas a `piezas` y `pliegos`.
 
 ## Vistas al compartir
 
@@ -115,7 +119,7 @@ index.html                 página principal
 assets/css/estilos.css     estilos, temas claro y oscuro, responsive
 assets/js/proyectos.js     perfil, experiencia, formación, herramientas, habilidades y proyectos
 assets/js/presentaciones.js feed, abanico, escenario, historias, carruseles y collage
-assets/js/main.js          filtros, casos, visor, tema, menú y animaciones
+assets/js/main.js          secciones por servicio, casos, visor, tema, menú y animaciones
 assets/js/videos.js        datos de la sección Videos
 assets/js/videoteca.js     reproductor y lista de la sección Videos
 assets/fonts/              Anton, Manrope, Caveat Brush, Great Vibes, JetBrains Mono (OFL)
@@ -123,7 +127,7 @@ assets/proyectos/<slug>/   imágenes y videos de cada proyecto
 assets/perfil/             tu foto y CV
 ```
 
-Cada caso tiene un enlace directo, por ejemplo `index.html#caso/moncar`, útil para mandar un proyecto específico a un reclutador.
+Cada caso tiene un enlace directo, por ejemplo `index.html#caso/ink-house`, útil para mandar un proyecto específico a un reclutador.
 
 ## Publicarlo
 

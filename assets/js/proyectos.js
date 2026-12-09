@@ -88,7 +88,6 @@ window.EXPERIENCIA = [
     empresa: "Grupo Refaccionario Moncar",
     periodo: "Marzo 2026 a la fecha",
     tipo: "Empleo actual",
-    proyecto: "moncar",
     tareas: [
       "Creo publicaciones e historias para cinco refaccionarias.",
       "Grabo material de stock y edito videos para Facebook Reels.",
@@ -152,14 +151,10 @@ window.RELACIONES = {
   pendiente: ""
 };
 
-window.FILTROS = [
-  { id: "todos", nombre: "Todos" },
-  { id: "redes", nombre: "Redes sociales" },
-  { id: "publicidad", nombre: "Publicidad y campañas" },
-  { id: "video", nombre: "Video" },
-  { id: "identidad", nombre: "Identidad visual" },
-  { id: "editorial", nombre: "Diseño editorial" },
-  { id: "personal", nombre: "Personal" }
+window.SERVICIOS = [
+  { id: "branding", nombre: "Branding", texto: "Identidades completas: concepto, logotipo, color, tipografía, guía de uso y su aplicación en redes y objetos." },
+  { id: "redes", nombre: "Redes sociales", texto: "Publicaciones, historias y campañas para Instagram y Facebook, planeadas por objetivo y con una misma línea gráfica." },
+  { id: "video", nombre: "Video", texto: "Animación tipográfica y reels: piezas cortas que presentan una idea o una marca en movimiento." }
 ];
 
 /* Cada proyecto:
@@ -176,7 +171,7 @@ window.FILTROS = [
    paleta: "ink", "blef" o "barber" (colores del caso en claro y oscuro, en estilos.css).
    portadaEstilo: "columnas" cambia el collage de la portada del caso por dos columnas
    de publicaciones en movimiento. tituloFirma: parte final del título en manuscrita.
-   cinta: textos que corren en una franja bajo la portada del caso.
+   servicio: "branding", "redes" o "video": la sección del inicio donde aparece.
    collage: hasta 4 publicaciones que acompañan a la portada en el caso.
    portadaEstilo: "pantalla" muestra video: { src, poster, etiqueta, duracion }
    enmarcado en la portada del caso. Una sección puede usar columnas: 2.
@@ -196,9 +191,9 @@ window.FILTROS = [
 window.PROYECTOS = [
   {
     slug: "generacion-diferente",
+    servicio: "branding",
     publicado: true,
     titulo: "Generación Diferente",
-    categorias: ["identidad", "redes"],
     disciplina: "Identidad visual completa",
     relacion: "cliente",
     tono: "sol",
@@ -211,7 +206,6 @@ window.PROYECTOS = [
     brandbook: { href: "brandbook/generacion-diferente/", texto: "Abrir el brandbook interactivo" },
     vistazo: ["assets/proyectos/generacion-diferente/post-2.webp", "assets/proyectos/generacion-diferente/cuaderno-1.webp", "assets/proyectos/generacion-diferente/post-3.webp"],
     cuenta: { nombre: "generacióndiferente", iniciales: "GD", foto: "assets/proyectos/generacion-diferente/perfil-2.webp", color: "#0b0b0c", descripcion: "Grupo juvenil cristiano" },
-    cinta: ["Concepto", "Logotipo", "Retícula", "Color", "Tipografía", "Guía de uso", "Redes sociales", "Aplicaciones"],
     resumen: "Identidad visual completa para un grupo de jóvenes cristianos: símbolo, logotipo, color, tipografía, guía de uso y aplicaciones en redes y objetos.",
     contexto: "Generación Diferente reúne a jóvenes cristianos que comparten su fe en reuniones, cultos y redes. La identidad debía transmitir energía, hablar su lenguaje y reconocerse en cualquier soporte.",
     objetivo: "Crear un símbolo con significado para el grupo y un sistema visual que funcione en redes, impresos y objetos sin perder coherencia.",
@@ -224,7 +218,7 @@ window.PROYECTOS = [
       { titulo: "Dos voces en el nombre", texto: "Zing Rust, condensada y gastada, para GENERACIÓN. Edo SZ, de pincel, para DIFERENTE. Lo firme y lo espontáneo en el mismo nombre." },
       { titulo: "Naranja como acento", texto: "Se reserva para lo que tiene que encenderse: la palabra DIFERENTE, una fecha, un llamado." }
     ],
-    entregables: ["Concepto y narrativa de marca", "Logotipo principal, horizontal, tipográfico e isotipo", "Variaciones de color", "Retícula y área de seguridad", "Paleta y tipografía", "Guía de usos incorrectos", "Portada y foto de perfil", "Publicaciones", "Aplicaciones en objetos"],
+    entregables: [],
     resultados: [],
     secciones: [
       { titulo: "Redes sociales", tipo: "facebook",
@@ -257,11 +251,11 @@ window.PROYECTOS = [
   },
   {
     slug: "the-old-barber",
+    servicio: "branding",
     publicado: true,
     titulo: "The Old Barber",
     // Parte del título que se escribe con letra manuscrita en la portada del caso.
     tituloFirma: "Barber",
-    categorias: ["identidad", "redes"],
     disciplina: "Marca y contenido",
     relacion: "conceptual",
     tono: "papel",
@@ -278,12 +272,10 @@ window.PROYECTOS = [
     cuenta: { nombre: "theoldbarber", iniciales: "OB", foto: "assets/proyectos/the-old-barber/perfil.webp", color: "#000000", descripcion: "Barbería clásica",
       // Biografía del perfil de Instagram, línea por línea
       bio: ["💈 THE OLD BARBER | Barbería clásica", "✂️ Cortes con estilo, precisión y actitud.", "🥃 Tradición que nunca pasa de moda.", "📲 Agenda tu cita por DM."] },
-    // Textos de la cinta que corre bajo la portada del caso.
-    cinta: ["Identidad visual", "Branding", "Diseño de publicaciones", "Redes sociales", "Dirección de arte", "Contenido para Instagram"],
     resumen: "Identidad visual y línea de publicaciones para Instagram de una barbería conceptual que combina el oficio tradicional con una imagen actual.",
     contexto: "The Old Barber es una barbería planteada como caso de estudio: un negocio nuevo que necesita presentarse en Instagram con una imagen propia, reconocible desde la primera publicación y capaz de convertir seguidores en citas.",
     objetivo: "Construir una presencia en redes que comunicara servicios, horarios y promociones con claridad, y que al mismo tiempo transmitiera el carácter de una barbería clásica.",
-    participacion: "Desarrollé la identidad visual y la llevé a redes: plantilla de publicaciones, jerarquía, color y tipografía. Diseñé seis publicaciones, seis historias, la portada y la foto de perfil de Facebook, y planeé la parrilla.",
+    participacion: "Desarrollé la identidad visual y la llevé a redes: plantilla de publicaciones, jerarquía, color y tipografía. Diseñé las publicaciones, las historias, la portada y la foto de perfil de Facebook, y planeé la parrilla.",
     concepto: "",
     encabezadoDecisiones: { ante: "Decisiones de diseño", linea1: "Así funciona", linea2: "en el feed" },
     decisiones: [
@@ -336,15 +328,28 @@ window.PROYECTOS = [
         piezas: [
           { src: "assets/proyectos/the-old-barber/facebook-portada.webp", archivo: "facebook-portada.webp", titulo: "Portada de Facebook", alt: "Portada de Facebook: cortes, barba y estilo", formato: "horizontal", desc: "Servicios, frase de marca y llamada a la acción en una sola franja horizontal." },
           { src: "assets/proyectos/the-old-barber/facebook-perfil.webp", archivo: "facebook-perfil.webp", titulo: "Foto de perfil", alt: "Foto de perfil con el monograma OB", formato: "cuadrado", desc: "El monograma amarillo sobre fotografía en blanco y negro de la barbería." }
+        ] },
+      { titulo: "Aplicaciones", tipo: "objetos",
+        encabezado: { ante: "Aplicaciones", linea1: "La marca fuera", linea2: "de la pantalla" },
+        nota: "Productos, uniforme, mobiliario y papelería repiten el logotipo principal en negro, amarillo y blanco, igual que en redes.",
+        piezas: [
+          { src: "assets/proyectos/the-old-barber/mockup-productos.webp", archivo: "mockup-productos.webp", titulo: "Línea de productos", alt: "Línea de productos con la identidad de The Old Barber", desc: "Rociador, champú, acondicionador, loción capilar y ceras para peinar con la misma etiqueta: logotipo arriba y filetes amarillos.", formato: "horizontal", contener: true },
+          { src: "assets/proyectos/the-old-barber/mockup-polo.webp", archivo: "mockup-polo.webp", titulo: "Polo", alt: "Polo con la identidad de The Old Barber", desc: "Polo negro con el logotipo principal a la altura del pecho.", formato: "vertical", contener: true },
+          { src: "assets/proyectos/the-old-barber/mockup-delantal.webp", archivo: "mockup-delantal.webp", titulo: "Delantal", alt: "Delantal con la identidad de The Old Barber", desc: "Delantal negro con el logotipo principal al centro del peto.", formato: "vertical", contener: true },
+          { src: "assets/proyectos/the-old-barber/mockup-capa.webp", archivo: "mockup-capa.webp", titulo: "Capa de corte", alt: "Capa de corte con la identidad de The Old Barber", desc: "Capa negra con el logotipo principal al cuello, visible durante el servicio.", formato: "vertical", contener: true },
+          { src: "assets/proyectos/the-old-barber/mockup-agenda.webp", archivo: "mockup-agenda.webp", titulo: "Agenda de citas", alt: "Agenda de citas con la identidad de The Old Barber", desc: "Agenda de espiral con el logotipo principal en la portada.", formato: "vertical", contener: true },
+          { src: "assets/proyectos/the-old-barber/mockup-letrero.webp", archivo: "mockup-letrero.webp", titulo: "Letrero de fachada", alt: "Letrero de fachada con la identidad de The Old Barber", desc: "Letrero circular de bandera con el logotipo principal sobre fondo negro.", formato: "vertical", contener: true },
+          { src: "assets/proyectos/the-old-barber/mockup-gorra.webp", archivo: "mockup-gorra.webp", titulo: "Gorra", alt: "Gorra con la identidad de The Old Barber", desc: "Gorra negra con el nombre de la marca en blanco.", formato: "vertical", contener: true },
+          { src: "assets/proyectos/the-old-barber/mockup-tapete.webp", archivo: "mockup-tapete.webp", titulo: "Tapete", alt: "Tapete con la identidad de The Old Barber", desc: "Tapete circular con el logotipo principal en amarillo y blanco.", formato: "vertical", contener: true }
         ] }
     ],
     proceso: []
   },
   {
     slug: "ink-house",
+    servicio: "redes",
     publicado: true,
     titulo: "Ink House",
-    categorias: ["redes", "publicidad"],
     disciplina: "Gestión de redes y contenido digital",
     relacion: "profesional",
     tono: "tinta",
@@ -378,7 +383,7 @@ window.PROYECTOS = [
       { dato: "Pedidos por cientos", descripcion: "Durante El Buen Fin y la temporada navideña llegaron numerosos pedidos; algunos fueron de cientos de tarjetas de presentación, planillas de stickers y tazas." }
     ],
     // Clientes de la agencia que tienen su propio caso en el portafolio.
-    relacionados: ["blefaroplastia-pachuca", "bailoterapia", "nutriologa-amparo-valdez"],
+    relacionados: ["blefaroplastia-pachuca"],
     secciones: [
       { titulo: "Promociones", tipo: "feed",
         encabezado: { ante: "Promociones de temporada", linea1: "Precios que", linea2: "saltan a la vista" },
@@ -439,9 +444,9 @@ window.PROYECTOS = [
   },
   {
     slug: "blefaroplastia-pachuca",
+    servicio: "redes",
     publicado: true,
     titulo: "Blefaroplastia Pachuca",
-    categorias: ["redes", "publicidad"],
     disciplina: "Contenido para redes en salud",
     relacion: "agencia",
     agencia: "ink-house",
@@ -499,69 +504,19 @@ window.PROYECTOS = [
     proceso: []
   },
   {
-    slug: "revista-once-upon-a-time",
-    publicado: true,
-    titulo: "Revista Once Upon a Time",
-    categorias: ["editorial"],
-    disciplina: "Diseño editorial",
-    relacion: "conceptual",
-    tono: "tinta",
-    paleta: "oat",
-    portada: "assets/proyectos/revista-once-upon-a-time/pliego-1.webp",
-    portadaEstilo: "revista",
-    vistazo: ["assets/proyectos/revista-once-upon-a-time/pliego-2.webp", "assets/proyectos/revista-once-upon-a-time/pliego-4.webp"],
-    resumen: "Revista conmemorativa por los 15 años de Once Upon a Time. Cada pliego recorre un tema de la serie con una puesta en página inspirada en los libros de cuentos.",
-    aclaracion: "Proyecto en desarrollo. Aquí se muestran los pliegos terminados; la revista completa se integrará al concluirla.",
-    contexto: "Once Upon a Time cumple 15 años desde su estreno. La revista celebra la serie con artículos sobre sus personajes, sus relaciones y el trabajo detrás de la producción.",
-    objetivo: "Crear una pieza editorial que se sienta como abrir un libro de cuentos: elegante, ornamentada y fácil de leer, aun con mucho texto e imagen en cada pliego.",
-    participacion: "Diseñé la revista: concepto visual, retícula, jerarquía tipográfica, paleta por sección y la composición de cada pliego.",
-    concepto: "",
-    encabezadoDecisiones: { ante: "Decisiones de diseño", linea1: "Un libro", linea2: "de cuentos" },
-    decisiones: [
-      { titulo: "Un color para cada mundo", texto: "Los pliegos sobre héroes y villanos usan rojos profundos, como la manzana envenenada; los de oscuridad y magia pasan a morados. El cambio de color marca el avance entre secciones sin necesidad de separadores." },
-      { titulo: "Ornamento con medida", texto: "Las filigranas doradas enmarcan títulos y esquinas, pero nunca entran en los bloques de texto. Así el estilo de cuento convive con columnas que se leen con comodidad." },
-      { titulo: "Títulos que se leen como portada", texto: "Los títulos en mayúsculas doradas y de gran tamaño abren cada artículo y se reconocen desde lejos. Los subtítulos más pequeños explican el enfoque del tema antes de entrar al texto." },
-      { titulo: "Fotografía integrada al escenario", texto: "Los personajes se recortan sobre bosques y fondos de textura, de modo que la imagen y la página forman una sola escena. Las fotos de apoyo van en marcos blancos inclinados, como recuerdos guardados en un álbum." }
-    ],
-    entregables: [],
-    resultados: [],
-    secciones: [
-      { titulo: "Revista", tipo: "revista",
-        encabezado: { ante: "Revista interactiva", linea1: "Hojea", linea2: "la revista" },
-        nota: "Cada página se puede tomar de la esquina y pasar como en una revista impresa. Ampliar pliego abre el pliego a resolución completa para leer los textos.",
-        pliegos: [
-          { titulo: "Héroes y villanos", folio: "09 y 10" },
-          { titulo: "Más allá del bien y del mal", folio: "11 y 12" },
-          { titulo: "Los rostros de la oscuridad", folio: "13 y 14" },
-          { titulo: "Detrás de la magia", folio: "19 y 20" }
-        ],
-        piezas: [
-          { src: "assets/proyectos/revista-once-upon-a-time/pagina-1.webp", mini: "assets/proyectos/revista-once-upon-a-time/mini-1.webp", archivo: "pagina-1.webp", alt: "Héroes y villanos, página izquierda" },
-          { src: "assets/proyectos/revista-once-upon-a-time/pagina-2.webp", mini: "assets/proyectos/revista-once-upon-a-time/mini-2.webp", archivo: "pagina-2.webp", alt: "Héroes y villanos, página derecha" },
-          { src: "assets/proyectos/revista-once-upon-a-time/pagina-3.webp", mini: "assets/proyectos/revista-once-upon-a-time/mini-3.webp", archivo: "pagina-3.webp", alt: "Más allá del bien y del mal, página izquierda" },
-          { src: "assets/proyectos/revista-once-upon-a-time/pagina-4.webp", mini: "assets/proyectos/revista-once-upon-a-time/mini-4.webp", archivo: "pagina-4.webp", alt: "Más allá del bien y del mal, página derecha" },
-          { src: "assets/proyectos/revista-once-upon-a-time/pagina-5.webp", mini: "assets/proyectos/revista-once-upon-a-time/mini-5.webp", archivo: "pagina-5.webp", alt: "Los rostros de la oscuridad, página izquierda" },
-          { src: "assets/proyectos/revista-once-upon-a-time/pagina-6.webp", mini: "assets/proyectos/revista-once-upon-a-time/mini-6.webp", archivo: "pagina-6.webp", alt: "Los rostros de la oscuridad, página derecha" },
-          { src: "assets/proyectos/revista-once-upon-a-time/pagina-7.webp", mini: "assets/proyectos/revista-once-upon-a-time/mini-7.webp", archivo: "pagina-7.webp", alt: "Detrás de la magia, página izquierda" },
-          { src: "assets/proyectos/revista-once-upon-a-time/pagina-8.webp", mini: "assets/proyectos/revista-once-upon-a-time/mini-8.webp", archivo: "pagina-8.webp", alt: "Detrás de la magia, página derecha" }
-        ] }
-    ],
-    proceso: []
-  },
-  {
     // Proyecto contenedor: cada video vive en assets/js/videos.js y se
     // muestra como una tarjeta dentro de este caso (ver videoteca.js).
     slug: "videos",
+    servicio: "video",
     publicado: true,
     titulo: "Videos",
-    categorias: ["video"],
     disciplina: "Edición y animación",
     relacion: "coleccion",
     tono: "tinta",
     portada: "assets/proyectos/intro-congreso/poster.webp",
     portadaEstilo: "videos",
     vistazo: ["assets/proyectos/intro-congreso/cuadro-1.webp", "assets/proyectos/intro-congreso/cuadro-3.webp", "assets/proyectos/intro-congreso/cuadro-4.webp"],
-    resumen: "Piezas audiovisuales para eventos, campañas y redes sociales. Cada video reúne su contexto, mi aportación, sus decisiones de diseño y sus cuadros clave.",
+    resumen: "Animación tipográfica y reels: piezas cortas para eventos y redes sociales.",
     contexto: "",
     objetivo: "",
     participacion: "",
@@ -572,189 +527,9 @@ window.PROYECTOS = [
     secciones: [
       { titulo: "Videos", tipo: "videoteca",
         encabezado: { ante: "Videos", linea1: "Cada video,", linea2: "su propia historia" },
-        nota: "Animación tipográfica, edición y videos promocionales. Cada tarjeta se abre para mostrar el video, su información y sus cuadros clave.",
+        nota: "Cada video se abre con su contexto, mi aportación, sus decisiones de diseño y sus cuadros clave.",
         piezas: [] }
     ],
     proceso: []
   },
-  {
-    slug: "moncar",
-    publicado: true,
-    titulo: "Grupo Refaccionario Moncar",
-    categorias: ["redes", "publicidad", "video"],
-    disciplina: "Community management y contenido",
-    relacion: "profesional",
-    tono: "tinta",
-    portada: "",
-    resumen: "Community management para cinco refaccionarias: contenido diario, video para Reels, campañas en Facebook Ads, atención de cotizaciones y una aplicación web propia para consultar métricas.",
-    contexto: "Grupo Refaccionario Moncar vende refacciones automotrices a través de cinco refaccionarias, cada una con sus propias redes. Trabajo ahí como Community Manager desde marzo de 2026.",
-    objetivo: "",
-    participacion: "Creo publicaciones e historias para las cinco cuentas, grabo material de stock y edito videos para Facebook Reels. También armo las campañas en Facebook Ads, atiendo mensajes, comentarios y cotizaciones por WhatsApp, y registro en un solo lugar las cotizaciones que llegan por WhatsApp y Facebook. Para revisar los resultados desarrollé una aplicación web que reúne las estadísticas por apartados.",
-    concepto: "",
-    decisiones: [],
-    entregables: ["Publicaciones", "Historias", "Videos para Facebook Reels", "Material de stock", "Campañas en Facebook Ads", "Registro de cotizaciones", "Aplicación web de estadísticas"],
-    // Agrega aquí solo cifras que puedas comprobar, con su periodo y fuente.
-    // Ejemplo: { dato: "", descripcion: "", fuente: "Meta Business Suite, abril 2026" }
-    resultados: [],
-    secciones: [
-      { titulo: "Publicaciones", piezas: [
-        { src: "", archivo: "publicacion-1.webp", alt: "Publicación para redes de Grupo Refaccionario Moncar", formato: "vertical" },
-        { src: "", archivo: "publicacion-2.webp", alt: "Publicación para redes de Grupo Refaccionario Moncar", formato: "vertical" },
-        { src: "", archivo: "publicacion-3.webp", alt: "Publicación para redes de Grupo Refaccionario Moncar", formato: "vertical" } ] },
-      { titulo: "Historias", piezas: [
-        { src: "", archivo: "historia-1.webp", alt: "Historia para redes de Grupo Refaccionario Moncar", formato: "historia" },
-        { src: "", archivo: "historia-2.webp", alt: "Historia para redes de Grupo Refaccionario Moncar", formato: "historia" },
-        { src: "", archivo: "historia-3.webp", alt: "Historia para redes de Grupo Refaccionario Moncar", formato: "historia" } ] },
-      { titulo: "Facebook Reels", piezas: [
-        { tipo: "video", src: "", poster: "", archivo: "reel-1.mp4", alt: "Video para Facebook Reels", formato: "historia" },
-        { tipo: "video", src: "", poster: "", archivo: "reel-2.mp4", alt: "Video para Facebook Reels", formato: "historia" },
-        { tipo: "video", src: "", poster: "", archivo: "reel-3.mp4", alt: "Video para Facebook Reels", formato: "historia" } ] },
-      { titulo: "Material de stock", nota: "Fotos y video que grabo yo mismo para tener imágenes propias de los productos.", piezas: [
-        { src: "", archivo: "stock-1.webp", alt: "Fotografía de stock de refacciones", formato: "horizontal" },
-        { src: "", archivo: "stock-2.webp", alt: "Fotografía de stock de refacciones", formato: "horizontal" },
-        { src: "", archivo: "stock-3.webp", alt: "Fotografía de stock de refacciones", formato: "horizontal" } ] },
-      { titulo: "Campañas en Facebook Ads", piezas: [
-        { src: "", archivo: "campana-1.webp", alt: "Anuncio de campaña en Facebook Ads", formato: "vertical" },
-        { src: "", archivo: "campana-2.webp", alt: "Anuncio de campaña en Facebook Ads", formato: "vertical" } ] },
-      { titulo: "Aplicación web de estadísticas", nota: "Una herramienta que desarrollé para centralizar las estadísticas y métricas de las cuentas y consultarlas por apartados.", piezas: [
-        { src: "", archivo: "app-estadisticas.webp", alt: "Captura de la aplicación web de estadísticas", formato: "ancho" } ] }
-    ],
-    proceso: []
-  },
-  {
-    slug: "bailoterapia",
-    publicado: true,
-    titulo: "Bailoterapia",
-    categorias: ["publicidad", "redes"],
-    disciplina: "Campaña para redes",
-    relacion: "agencia",
-    agencia: "ink-house",
-    tono: "tinta",
-    portada: "",
-    resumen: "Campaña en redes para atraer participantes a clases de bailoterapia, centrada en los beneficios físicos y emocionales del baile.",
-    contexto: "Un servicio de clases de bailoterapia que atendí como cliente de Ink House.",
-    objetivo: "Atraer nuevos participantes a las clases.",
-    participacion: "Diseñé las piezas de la campaña.",
-    concepto: "",
-    decisiones: [],
-    entregables: ["Publicaciones de campaña"],
-    resultados: [],
-    secciones: [
-      { titulo: "Campaña", nota: "Cada pieza destaca un beneficio distinto del baile, como moverse sin dolor, la constancia semanal o el cuidado del corazón, para invitar a probar una clase.", piezas: [
-        { src: "", archivo: "campana-1.webp", alt: "Pieza de la campaña de bailoterapia", formato: "vertical" },
-        { src: "", archivo: "campana-2.webp", alt: "Pieza de la campaña de bailoterapia", formato: "vertical" },
-        { src: "", archivo: "campana-3.webp", alt: "Pieza de la campaña de bailoterapia", formato: "vertical" } ] }
-    ],
-    proceso: []
-  },
-  {
-    slug: "nutriologa-amparo-valdez",
-    publicado: true,
-    titulo: "Nutrióloga Amparo Valdez",
-    categorias: ["redes"],
-    disciplina: "Contenido educativo",
-    relacion: "agencia",
-    agencia: "ink-house",
-    tono: "cobalto",
-    portada: "",
-    resumen: "Contenido educativo sobre diabetes, glucosa alterada y obesidad para la consulta de una nutrióloga.",
-    contexto: "La consulta de la nutrióloga Amparo Valdez, cliente que atendí en Ink House.",
-    objetivo: "Ayudar a reconocer las señales de una glucosa alterada, explicar qué pasa si la diabetes y la obesidad no se controlan, e invitar a tratarlas en consulta con un plan realista, sin dietas extremas.",
-    participacion: "Diseñé las publicaciones y las historias para redes sociales.",
-    concepto: "",
-    decisiones: [],
-    entregables: ["Publicaciones", "Historias"],
-    resultados: [],
-    secciones: [
-      { titulo: "Publicaciones", nota: "Temas de salud delicados explicados con preguntas directas y datos sencillos, para que la audiencia reconozca señales de alerta sin sentirse juzgada.", piezas: [
-        { src: "", archivo: "publicacion-1.webp", alt: "Publicación educativa sobre diabetes", formato: "vertical" },
-        { src: "", archivo: "publicacion-2.webp", alt: "Publicación educativa sobre glucosa alterada", formato: "vertical" },
-        { src: "", archivo: "publicacion-3.webp", alt: "Publicación educativa sobre obesidad", formato: "vertical" } ] },
-      { titulo: "Historias", piezas: [
-        { src: "", archivo: "historia-1.webp", alt: "Historia para redes de la nutrióloga", formato: "historia" },
-        { src: "", archivo: "historia-2.webp", alt: "Historia para redes de la nutrióloga", formato: "historia" },
-        { src: "", archivo: "historia-3.webp", alt: "Historia para redes de la nutrióloga", formato: "historia" } ] }
-    ],
-    proceso: []
-  },
-  {
-    slug: "ismerely",
-    publicado: true,
-    titulo: "Ismerely",
-    categorias: ["publicidad"],
-    disciplina: "Diseño promocional",
-    relacion: "colaboracion",
-    tono: "cielo",
-    portada: "",
-    resumen: "Piezas promocionales para apoyar a una persona que vende productos Ismerely.",
-    contexto: "Hice estas piezas para apoyar a una persona que vende productos Ismerely. No fue un encargo de la marca.",
-    objetivo: "",
-    participacion: "Diseñé las piezas promocionales.",
-    concepto: "",
-    decisiones: [],
-    entregables: ["Piezas promocionales de producto"],
-    resultados: [],
-    secciones: [
-      { titulo: "Piezas promocionales", piezas: [
-        { src: "", archivo: "promo-1.webp", alt: "Pieza promocional", formato: "cuadrado" },
-        { src: "", archivo: "promo-2.webp", alt: "Pieza promocional", formato: "cuadrado" },
-        { src: "", archivo: "promo-3.webp", alt: "Pieza promocional", formato: "cuadrado" } ] }
-    ],
-    proceso: []
-  },
-  {
-    slug: "serie-grafica-cristiana",
-    publicado: true,
-    titulo: "Serie gráfica cristiana",
-    categorias: ["personal"],
-    disciplina: "Carteles personales",
-    relacion: "personal",
-    tono: "sol",
-    portada: "",
-    resumen: "Carteles personales en los que exploro tipografía y composición a partir de mensajes cristianos. Incluye Con mi Espíritu.",
-    contexto: "Es una colección de ejercicios propios. Elegí aquí solo los carteles con mejor acabado.",
-    objetivo: "",
-    participacion: "Concepto, composición y diseño de cada cartel.",
-    concepto: "",
-    decisiones: [],
-    entregables: ["Carteles"],
-    resultados: [],
-    secciones: [
-      { titulo: "Con mi Espíritu", nota: "Cartel personal.", piezas: [
-        { src: "", archivo: "con-mi-espiritu.webp", alt: "Cartel Con mi Espíritu", formato: "vertical" } ] },
-      { titulo: "Más carteles de la serie", piezas: [
-        { src: "", archivo: "cartel-1.webp", alt: "Cartel de la serie", formato: "vertical" },
-        { src: "", archivo: "cartel-2.webp", alt: "Cartel de la serie", formato: "vertical" },
-        { src: "", archivo: "cartel-3.webp", alt: "Cartel de la serie", formato: "vertical" } ] }
-    ],
-    proceso: []
-  },
-  {
-    // Sustituye a Casiopea. Escribe el nombre en "titulo" cuando lo
-    // definas y cambia publicado a true para mostrarlo.
-    slug: "concepto-belleza",
-    publicado: false,
-    titulo: "",
-    tituloProvisional: "Proyecto conceptual de belleza",
-    categorias: ["redes", "publicidad"],
-    disciplina: "Contenido para una marca de belleza",
-    relacion: "conceptual",
-    tono: "papel",
-    portada: "",
-    resumen: "Proyecto conceptual de contenido para una marca de belleza.",
-    contexto: "Es un proyecto conceptual; la marca no existe.",
-    objetivo: "",
-    participacion: "",
-    concepto: "",
-    decisiones: [],
-    entregables: [],
-    resultados: [],
-    secciones: [
-      { titulo: "Publicaciones", piezas: [
-        { src: "", archivo: "publicacion-1.webp", alt: "Publicación de la marca de belleza", formato: "vertical" },
-        { src: "", archivo: "publicacion-2.webp", alt: "Publicación de la marca de belleza", formato: "vertical" },
-        { src: "", archivo: "publicacion-3.webp", alt: "Publicación de la marca de belleza", formato: "vertical" } ] }
-    ],
-    proceso: []
-  }
 ];

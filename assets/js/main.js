@@ -1,6 +1,6 @@
 /* =====================================================================
    PORTAFOLIO ANDRES ORTIZ · comportamiento
-   Tema, navegación, galería con filtros, casos de proyecto, contacto
+   Tema, navegación, secciones por servicio, casos de proyecto, contacto
    y modo de pendientes (index.html?pendientes).
    ===================================================================== */
 (function () {
@@ -14,7 +14,8 @@
   var PROYECTOS = TODOS.filter(function (p) { return p.publicado !== false || verBorradores; });
   var EXPERIENCIA = window.EXPERIENCIA || [];
   var FORMACION = window.FORMACION || [];
-  var FILTROS = window.FILTROS || [];
+  var SERVICIOS = window.SERVICIOS || [];
+  var VIDEOS = (window.VIDEOS || []).filter(function (v) { return v.publicado !== false || verBorradores; });
   var RELACIONES = window.RELACIONES || {};
   var raiz = document.documentElement;
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -52,6 +53,17 @@
     pintarTema();
   });
   pintarTema();
+  // Si la persona no eligió un tema, la página sigue el modo claro u oscuro del dispositivo
+  var mqOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+  function alCambiarSistema(e) {
+    var elegido = null;
+    try { elegido = localStorage.getItem('tema'); } catch (err) {}
+    if (elegido) return;
+    raiz.dataset.theme = e.matches ? 'oscuro' : 'claro';
+    pintarTema();
+  }
+  if (mqOscuro.addEventListener) mqOscuro.addEventListener('change', alCambiarSistema);
+  else if (mqOscuro.addListener) mqOscuro.addListener(alCambiarSistema);
 
   /* ---------- Navegación ---------- */
   var nav = $('#nav'), menu = $('#menu'), hamb = $('#hamburguesa');
@@ -78,7 +90,9 @@
     if (menu.classList.contains('abierto') && !nav.contains(e.target)) cerrarMenu();
   });
 
-  if ('IntersectionObserver' in window) {
+  // Marca en el menú la sección visible (se llama después de pintar los servicios)
+  function vigilarSecciones() {
+    if (!('IntersectionObserver' in window)) return;
     var enlaces = $$('[data-seccion]', menu);
     var ioSeccion = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
@@ -86,7 +100,7 @@
         enlaces.forEach(function (a) { a.classList.toggle('activo', a.dataset.seccion === en.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['proyectos', 'servicios', 'trayectoria', 'sobre-mi', 'contacto'].forEach(function (id) {
+    ['branding', 'redes', 'video', 'sobre-mi', 'contacto'].forEach(function (id) {
       var s = document.getElementById(id); if (s) ioSeccion.observe(s);
     });
   }
@@ -152,67 +166,65 @@
   }).join('');
   if (htmlRedes) { var r = $('#redes'); r.innerHTML = htmlRedes; r.hidden = false; }
 
-  /* ---------- Galería ---------- */
-  var obras = $('#obras'), filtros = $('#filtros'), estadoFiltro = $('#filtroEstado');
-  var DISTRIBUCION = [ // tamaño de cada tarjeta en escritorio (columnas de 12, filas)
-    { span: 7, filas: 2, clase: 'obra--destacada' },
-    { span: 5, filas: 1 }, { span: 5, filas: 1 },
-    { span: 4, filas: 1 }, { span: 4, filas: 1 }, { span: 4, filas: 1 },
-    { span: 4, filas: 1 }, { span: 4, filas: 1 }, { span: 4, filas: 1 }
-  ];
-
-  // Versión ligera de una imagen si herramientas/miniaturas.py la generó (miniaturas.js)
+  /* ---------- Secciones por servicio ---------- */
+  // Branding y Redes sociales muestran proyectos; Video muestra cada video de videos.js
+  var contServicios = $('#servicios');
   function mini(src) { var m = window.MINIATURAS && window.MINIATURAS[src]; return m ? m.src : src; }
 
-  function portadaHTML(p, i) {
+  function portadaHTML(src, pos) {
     // La portada usa la versión de 900 px en pantallas chicas y la original en las grandes
-    var m = window.MINIATURAS && window.MINIATURAS[p.portada];
-    var fuentes = m ? ' srcset="' + esc(m.src) + ' ' + m.ancho + 'w, ' + esc(p.portada) + ' ' + m.original + 'w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 58vw"' : '';
-    if (p.portada) return '<div class="obra__portada"><img src="' + esc(p.portada) + '"' + fuentes + ' alt="" loading="lazy" decoding="async"' + (p.portadaPos ? ' style="object-position:' + esc(p.portadaPos) + '"' : '') + '></div>';
-    return '<div class="obra__portada"><span class="obra__numero" aria-hidden="true">' + numero(i) + '</span></div>';
+    var m = window.MINIATURAS && window.MINIATURAS[src];
+    var fuentes = m && m.ancho >= 900 ? ' srcset="' + esc(m.src) + ' ' + m.ancho + 'w, ' + esc(src) + ' ' + m.original + 'w" sizes="(max-width:760px) 100vw, 50vw"' : '';
+    return '<div class="obra__portada"><img src="' + esc(src) + '"' + fuentes + ' alt="" loading="lazy" decoding="async"' + (pos ? ' style="object-position:' + esc(pos) + '"' : '') + '></div>';
   }
 
-  function tarjeta(p, i) {
-    var d = DISTRIBUCION[i] || { span: 12, filas: 1, clase: 'obra--ancha' };
+  // Tarjeta de un proyecto: portada, número, nombre, disciplina, resumen y tipo de relación
+  function tarjeta(p, n) {
     var rel = RELACIONES[p.relacion];
-    return '<article class="obra t-' + esc(p.tono) + ' ' + (p.portada ? 'obra--foto' : 'obra--tipo') + ' ' + (d.clase || '') +
-      '" style="--span:' + d.span + ';--filas:' + d.filas + '" data-cats="' + esc(p.categorias.join(' ')) + '" data-slug="' + esc(p.slug) + '">' +
-      portadaHTML(p, i) +
+    return '<article class="obra" data-slug="' + esc(p.slug) + '">' +
+      portadaHTML(p.portada, p.portadaPos) +
       '<div class="obra__info">' +
-        '<span class="obra__num">' + numero(i) + ' /</span>' +
+        '<span class="obra__num mono">' + numero(n) + '</span>' +
         '<h3><a class="obra__enlace" href="#caso/' + esc(p.slug) + '">' + esc(titulo(p)) + '</a></h3>' +
-        '<span class="obra__disc">' + esc(p.disciplina) + '</span>' +
-        (d.filas > 1 || d.span >= 12 ? '<p class="obra__resumen">' + esc(p.resumen) + '</p>' : '') +
-        (rel ? '<span class="obra__rel">' + esc(rel) + '</span>' : '') +
+        '<span class="obra__disc mono">' + esc(p.disciplina) + '</span>' +
+        '<p class="obra__resumen">' + esc(p.resumen) + '</p>' +
+        (rel ? '<span class="obra__rel mono">' + esc(rel) + '</span>' : '') +
       '</div>' +
       '<span class="obra__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>' +
-      (p.vistazo && p.vistazo.length ? '<div class="obra__vistazo" aria-hidden="true">' + p.vistazo.slice(0, 3).map(function (v, k) {
-        return '<img src="' + esc(mini(v)) + '" alt="" loading="lazy" decoding="async" style="--k:' + k + '">';
-      }).join('') + '</div>' : '') +
-      '<span class="obra__chip">' + (p.publicado === false ? '<span class="chip-borrador">Borrador</span>' : '') +
-        (p.portada ? '' : '<span class="chip-pendiente">Portada pendiente</span>') + '</span>' +
     '</article>';
   }
 
-  obras.innerHTML = PROYECTOS.map(tarjeta).join('');
+  // Tarjeta de un video: póster, botón de reproducir y datos básicos
+  function tarjetaVideo(v, n) {
+    return '<article class="obra obra--video obra--' + esc(v.formato || 'horizontal') + '" data-video="' + esc(v.slug) + '">' +
+      portadaHTML(v.poster) +
+      '<span class="obra__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>' +
+      '<div class="obra__info">' +
+        '<span class="obra__num mono">' + numero(n) + '</span>' +
+        '<h3><a class="obra__enlace" href="#caso/videos/' + esc(v.slug) + '">' + esc(v.titulo) + '</a></h3>' +
+        '<span class="obra__disc mono">' + esc([v.etiqueta, v.duracion].filter(Boolean).join(' · ')) + '</span>' +
+        '<p class="obra__resumen">' + esc(v.resumen) + '</p>' +
+      '</div>' +
+    '</article>';
+  }
 
-  filtros.innerHTML = FILTROS.map(function (f, i) {
-    var n = f.id === 'todos' ? PROYECTOS.length : PROYECTOS.filter(function (p) { return p.categorias.indexOf(f.id) > -1; }).length;
-    return '<button type="button" class="filtro" data-filtro="' + esc(f.id) + '" aria-pressed="' + (i === 0) + '">' + esc(f.nombre) + ' <sup>' + n + '</sup></button>';
+  contServicios.innerHTML = SERVICIOS.map(function (sv, k) {
+    var piezas = sv.id === 'video'
+      ? VIDEOS.map(tarjetaVideo)
+      : PROYECTOS.filter(function (p) { return p.servicio === sv.id; }).map(tarjeta);
+    if (!piezas.length) return '';
+    return '<section class="seccion servicio servicio--' + esc(sv.id) + '" id="' + esc(sv.id) + '" aria-labelledby="titulo-' + esc(sv.id) + '">' +
+      '<div class="contenedor">' +
+        '<header class="servicio__cab" data-reveal>' +
+          '<span class="servicio__num mono">' + numero(k) + '</span>' +
+          '<h2 class="titulo-seccion" id="titulo-' + esc(sv.id) + '">' + esc(sv.nombre) + '</h2>' +
+          '<p class="servicio__texto">' + esc(sv.texto) + '</p>' +
+        '</header>' +
+        '<div class="obras obras--' + esc(sv.id) + '">' + piezas.join('') + '</div>' +
+      '</div>' +
+    '</section>';
   }).join('');
-
-  filtros.addEventListener('click', function (e) {
-    var b = e.target.closest('.filtro'); if (!b) return;
-    var f = b.dataset.filtro, visibles = 0;
-    $$('.filtro', filtros).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    obras.classList.toggle('filtrado', f !== 'todos');
-    $$('.obra', obras).forEach(function (o) {
-      var ver = f === 'todos' || o.dataset.cats.split(' ').indexOf(f) > -1;
-      o.classList.toggle('oculta', !ver);
-      if (ver) { visibles++; o.style.animation = 'none'; void o.offsetWidth; o.style.animation = ''; }
-    });
-    estadoFiltro.textContent = visibles + (visibles === 1 ? ' proyecto visible' : ' proyectos visibles');
-  });
+  vigilarSecciones();
 
   /* ---------- Caso de proyecto ---------- */
   var caso = $('#caso'), cuerpo = $('#casoCuerpo'), actual = -1, origen = null;
@@ -266,8 +278,7 @@
     var p = PROYECTOS[i], sig = PROYECTOS[(i + 1) % PROYECTOS.length];
     var rel = RELACIONES[p.relacion];
     var fuerte = ['conceptual', 'personal', 'colaboracion'].indexOf(p.relacion) > -1;
-    var nombresCat = {};
-    FILTROS.forEach(function (f) { nombresCat[f.id] = f.nombre; });
+    var servicio = SERVICIOS.filter(function (sv) { return sv.id === p.servicio; })[0];
 
     var visual = (p.portada && window.Presenta) ? '<div class="caso__visual">' + window.Presenta.collage(p) + '</div>' : '';
     var paleta = p.paleta ? ' paleta-hero' : ' t-' + esc(p.tono) + ' obra--tipo';
@@ -279,7 +290,7 @@
           '<div class="caso__chips">' +
             (rel ? '<span class="chip' + (fuerte ? ' chip--fuerte' : '') + '">' + esc(rel) + '</span>' : '<span class="chip-pendiente">Relación pendiente</span>') +
             (p.agencia && porSlug(p.agencia) > -1 ? '<button type="button" class="chip chip--enlace" data-ir="' + porSlug(p.agencia) + '">Ver Ink House</button>' : '') +
-            p.categorias.map(function (c) { return '<span class="chip">' + esc(nombresCat[c] || c) + '</span>'; }).join('') +
+            (servicio ? '<span class="chip">' + esc(servicio.nombre) + '</span>' : '') +
           '</div>' +
           (p.publicado === false ? '<p class="caso__aviso-borrador mono">Borrador: no se muestra al público</p>' : '') +
           '<h2 class="caso__titulo" id="casoTitulo">' + (p.tituloFirma && p.titulo && p.titulo.slice(-p.tituloFirma.length) === p.tituloFirma
@@ -294,7 +305,6 @@
       '<span class="caso__explora" aria-hidden="true">Explora el proyecto <svg><use href="#i-abajo"/></svg></span>' +
     '</header>';
 
-    if (p.cinta && window.Presenta) html += window.Presenta.cinta(p);
 
     var fichas = ficha('Concepto creativo', p.concepto) + ficha('Entregables', p.entregables);
     var falta = faltantes(p);
@@ -356,8 +366,6 @@
         p.resultados.map(function (r) {
           return '<div class="resultado"><b>' + esc(r.dato) + '</b><p>' + esc(r.descripcion) + '</p>' + (r.fuente ? '<small>' + esc(r.fuente) + '</small>' : '') + '</div>';
         }).join('') + '</div></section>';
-    } else if (p.slug === 'moncar') {
-      html += '<section class="caso__seccion nota-pendiente">Resultados: agrégalos en <code>resultados</code> solo con cifras que puedas comprobar (periodo y fuente).</section>';
     }
 
     html += '<button type="button" class="caso__sig" data-ir="' + ((i + 1) % PROYECTOS.length) + '">' +
@@ -394,9 +402,10 @@
     if (window.Presenta) window.Presenta.detener();
     raiz.style.overflow = '';
     cuerpo.innerHTML = '';
-    history.replaceState(null, '', '#proyectos');
-    var slug = PROYECTOS[actual] && PROYECTOS[actual].slug;
-    var destino = slug && $('.obra[data-slug="' + slug + '"] .obra__enlace');
+    var pr = PROYECTOS[actual];
+    history.replaceState(null, '', '#' + ((pr && pr.servicio) || 'inicio'));
+    var slug = pr && pr.slug;
+    var destino = slug && ($('.obra[data-slug="' + slug + '"] .obra__enlace') || $('.servicio--' + pr.servicio + ' .obra__enlace'));
     (destino || origen || document.body).focus({ preventScroll: false });
     actual = -1;
   });
@@ -487,11 +496,12 @@
   });
   $('#casoVolver').addEventListener('click', cerrar);
 
-  obras.addEventListener('click', function (e) {
+  contServicios.addEventListener('click', function (e) {
     var a = e.target.closest('.obra__enlace'); if (!a) return;
     e.preventDefault();
-    var slug = a.closest('.obra').dataset.slug;
-    abrir(porSlug(slug), a);
+    var obra = a.closest('.obra');
+    if (obra.dataset.video) { window.__subproyecto = obra.dataset.video; abrir(porSlug('videos'), a); return; }
+    abrir(porSlug(obra.dataset.slug), a);
   });
 
   function desdeHash() {

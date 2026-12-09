@@ -23,6 +23,32 @@
    ========================================================== */
 window.VIDEOS = [
   {
+    slug: "reel-the-old-barber",
+    publicado: true,
+    titulo: "Reel de identidad The Old Barber",
+    etiqueta: "Reel",
+    cliente: "The Old Barber (proyecto conceptual)",
+    formato: "vertical",
+    src: "assets/proyectos/reel-the-old-barber/reel-the-old-barber.mp4",
+    poster: "assets/proyectos/reel-the-old-barber/poster.webp",
+    duracion: "0:40",
+    resumen: "Reel vertical para Instagram y TikTok que recorre la identidad de The Old Barber, desde la construcción del monograma hasta su uso en redes.",
+    contexto: "Presenta el proyecto en formato de video corto: muestra la marca en el orden en que se construyó y cierra con una invitación a contactar.",
+    participacion: "Definí el recorrido, la secuencia de escenas y el ritmo, y revisé cada versión hasta la edición final.",
+    decisiones: [
+      { titulo: "Cámara continua", texto: "Los acercamientos al perfil abren cada publicación y cada historia sin cortes, como si se navegara la cuenta." },
+      { titulo: "Interfaces fieles", texto: "Instagram y Facebook se muestran en modo oscuro con su interfaz real, así los diseños se ven como los vería el público." },
+      { titulo: "Zona segura", texto: "Textos, logotipos y piezas quedan lejos de los botones de Reels y TikTok para que nada se tape." },
+      { titulo: "Sin música", texto: "Solo efectos de sonido sutiles en las transiciones, para que el ritmo lo marque el movimiento." }
+    ],
+    cuadros: [
+      { src: "assets/proyectos/reel-the-old-barber/cuadro-1.webp", titulo: "Sistema tipográfico" },
+      { src: "assets/proyectos/reel-the-old-barber/cuadro-2.webp", titulo: "Perfil de Instagram" },
+      { src: "assets/proyectos/reel-the-old-barber/cuadro-3.webp", titulo: "Historias" },
+      { src: "assets/proyectos/reel-the-old-barber/cuadro-4.webp", titulo: "Cierre" }
+    ]
+  },
+  {
     slug: "intro-congreso",
     publicado: true,
     titulo: "Intro para congreso cristiano",

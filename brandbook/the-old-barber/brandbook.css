@@ -287,7 +287,7 @@ body[data-tono="papel"] .barra.solida { background: rgba(17, 17, 17, .88); color
 .ig-destacada__circ { width: 60px; height: 60px; border-radius: 50%; padding: 2px; box-sizing: border-box; background: linear-gradient(145deg, #FFE45C, var(--amarillo) 45%, #B89A00); transition: transform .25s var(--suave); }
 .ig-destacada__circ img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #000; box-sizing: border-box; display: block; }
 .ig-destacada:hover .ig-destacada__circ { transform: scale(1.06); }
-.ig-historias { position: absolute; inset: 0; z-index: 5; background: #000; display: flex; flex-direction: column; padding-top: 46px; animation: abrirHistoria .35s var(--suave); }
+.ig-historias { position: absolute; inset: 0; z-index: 1; background: #000; display: flex; flex-direction: column; padding-top: 46px; }
 .ig-historias[hidden] { display: none; }
 @keyframes abrirHistoria { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 .ig-historias__marco { position: relative; flex: 1; border-radius: 10px; overflow: hidden; background: #111; }
@@ -300,6 +300,7 @@ body[data-tono="papel"] .barra.solida { background: rgba(17, 17, 17, .88); color
 .ig-historias__cab { position: absolute; left: 10px; right: 6px; top: 18px; z-index: 3; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 13px; }
 .ig-historias__cab img { width: 30px; height: 30px; border-radius: 50%; }
 .ig-historias__cab span { color: rgba(255, 255, 255, .75); flex: 1; }
+.ig-historias__mas { width: 22px; height: 22px; fill: #fff; margin-right: 4px; }
 .ig-historias__cerrar { background: none; border: 0; color: #fff; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; }
 .ig-historias__cerrar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .ig-historias__zona { position: absolute; top: 60px; bottom: 0; width: 40%; background: none; border: 0; cursor: pointer; z-index: 2; }
@@ -308,7 +309,6 @@ body[data-tono="papel"] .barra.solida { background: rgba(17, 17, 17, .88); color
 .ig-historias__pie { display: flex; align-items: center; gap: 14px; padding: 10px 12px 14px; color: #fff; }
 .ig-historias__pie span { flex: 1; height: 38px; border-radius: 19px; border: 1px solid rgba(255, 255, 255, .5); display: flex; align-items: center; padding: 0 16px; font-size: 13px; color: rgba(255, 255, 255, .85); }
 .ig-historias__pie svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.ig__subtitulo { margin-top: 44px; }
 
 /* ==========================================================
    Aplicaciones de marca: mockups sobre amarillo
@@ -330,3 +330,18 @@ body[data-tono="papel"] .barra.solida { background: rgba(17, 17, 17, .88); color
   .mockup--productos, .mockup--letrero { grid-column: span 2; grid-row: auto; }
 }
 .constr__lienzo.reproducir .capa.oculta { animation: none; opacity: 0; }
+
+/* ==========================================================
+   Publicaciones en marco negro de Instagram (sin texto de publicación)
+   ========================================================== */
+.marco-ig { background: #000; border-radius: 16px; padding: 0 0 4px; box-shadow: 0 0 0 1px #262626, 0 30px 60px -30px rgba(0, 0, 0, .8); }
+.marco-ig__cab { display: flex; align-items: center; gap: 10px; padding: 12px 14px; color: #f5f5f5; font-size: 14px; }
+.marco-ig__cab img { width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 1.5px #000, 0 0 0 3px #d62976; }
+.marco-ig .pub__btn { border-radius: 0; box-shadow: none; }
+.marco-ig__acc { display: flex; align-items: center; gap: 16px; padding: 12px 14px 10px; color: #f5f5f5; }
+.marco-ig__ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
+.marco-ig__esp { flex: 1; }
+/* Historias: teléfono a la izquierda y la lista a la derecha */
+.ig--historias .ig__texto { align-self: center; }
+/* Verde de "cumple" legible sobre las fichas oscuras */
+.cx--aa em, .cx--grande em, .cx--grande.cx--aa em, [data-estado="libre"] .e-bien { color: #5fd08a; }

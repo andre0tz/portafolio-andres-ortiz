@@ -81,21 +81,6 @@ window.MINIATURAS = {
   "ancho": 900,
   "original": 1206
  },
- "assets/proyectos/revista-once-upon-a-time/pliego-2.webp": {
-  "src": "assets/miniaturas/revista-once-upon-a-time/pliego-2-320.webp",
-  "ancho": 320,
-  "original": 1400
- },
- "assets/proyectos/revista-once-upon-a-time/pliego-4.webp": {
-  "src": "assets/miniaturas/revista-once-upon-a-time/pliego-4-320.webp",
-  "ancho": 320,
-  "original": 1400
- },
- "assets/proyectos/revista-once-upon-a-time/pliego-1.webp": {
-  "src": "assets/miniaturas/revista-once-upon-a-time/pliego-1-900.webp",
-  "ancho": 900,
-  "original": 1400
- },
  "assets/proyectos/intro-congreso/cuadro-1.webp": {
   "src": "assets/miniaturas/intro-congreso/cuadro-1-320.webp",
   "ancho": 320,

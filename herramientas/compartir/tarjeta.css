@@ -5,7 +5,7 @@
 
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
 .tarjeta {
-  --fondo: #0d1733; --texto: #f3efe6; --acento: #ffc83d;
+  --fondo: #0A365F; --texto: #FFFDF7; --acento: #9DCBF1;
   box-sizing: border-box; width: 1200px; height: 630px; padding: 0 0 0 72px;
   display: grid; grid-template-columns: 1fr 520px; gap: 48px; align-items: center;
   background: var(--fondo); color: var(--texto); font-family: "Manrope", sans-serif; overflow: hidden;
