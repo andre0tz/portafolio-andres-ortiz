@@ -57,7 +57,7 @@ Cada video tiene enlace directo: `index.html#caso/videos/slug`.
 
 ## Secciones por servicio
 
-El inicio se organiza en tres secciones: Branding, Redes sociales y Video (lista `SERVICIOS` en `assets/js/proyectos.js`). Cada proyecto indica la suya con `servicio: "branding"`, `"redes"` o `"video"`. La sección Video muestra cada video de `assets/js/videos.js` como una tarjeta propia.
+El inicio se organiza en tres secciones: Branding, Redes sociales y Video (lista `SERVICIOS` en `assets/js/proyectos.js`). Branding muestra una tarjeta por cada proyecto con `brandbook: { href, disciplina, portada, resumen }` y la abre directo como página propia. Redes sociales muestra los proyectos con `servicio: "redes"` y abre su caso con publicaciones e historias. La sección Video muestra cada video de `assets/js/videos.js` como una tarjeta propia.
 
 ## Paleta
 

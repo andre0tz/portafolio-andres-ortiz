@@ -152,8 +152,8 @@ window.RELACIONES = {
 };
 
 window.SERVICIOS = [
-  { id: "branding", nombre: "Branding", texto: "Identidades completas: concepto, logotipo, color, tipografía, guía de uso y su aplicación en redes y objetos." },
-  { id: "redes", nombre: "Redes sociales", texto: "Publicaciones, historias y campañas para Instagram y Facebook, planeadas por objetivo y con una misma línea gráfica." },
+  { id: "branding", nombre: "Branding", texto: "Identidades completas presentadas como brandbooks interactivos: concepto, logotipo, construcción, color, tipografía y aplicaciones." },
+  { id: "redes", nombre: "Redes sociales", texto: "Publicaciones, historias y campañas para Instagram y Facebook, agrupadas por proyecto." },
   { id: "video", nombre: "Video", texto: "Animación tipográfica y reels: piezas cortas que presentan una idea o una marca en movimiento." }
 ];
 
@@ -191,33 +191,28 @@ window.SERVICIOS = [
 window.PROYECTOS = [
   {
     slug: "generacion-diferente",
-    servicio: "branding",
+    servicio: "redes",
     publicado: true,
     titulo: "Generación Diferente",
-    disciplina: "Identidad visual completa",
+    disciplina: "Facebook e Instagram",
     relacion: "cliente",
     tono: "sol",
     // Negro y naranja de la marca (definida en estilos.css).
     paleta: "gdi",
-    portada: "assets/proyectos/generacion-diferente/portada.webp",
-    // Portada del caso: abre el brandbook interactivo.
-    portadaEstilo: "brandbook",
+    portada: "assets/proyectos/generacion-diferente/post-2.webp",
     portadaPos: "center 30%",
-    brandbook: { href: "brandbook/generacion-diferente/", texto: "Abrir el brandbook interactivo" },
+    // En Branding la tarjeta abre directo el brandbook interactivo (resumen y portada propios)
+    brandbook: { href: "brandbook/generacion-diferente/", texto: "Ver la identidad visual", disciplina: "Identidad visual completa",
+      portada: "assets/proyectos/generacion-diferente/portada.webp",
+      resumen: "Identidad visual para un grupo de jóvenes cristianos: símbolo, logotipo, color, tipografía, guía de uso y aplicaciones en objetos." },
     vistazo: ["assets/proyectos/generacion-diferente/post-2.webp", "assets/proyectos/generacion-diferente/cuaderno-1.webp", "assets/proyectos/generacion-diferente/post-3.webp"],
     cuenta: { nombre: "generacióndiferente", iniciales: "GD", foto: "assets/proyectos/generacion-diferente/perfil-2.webp", color: "#0b0b0c", descripcion: "Grupo juvenil cristiano" },
-    resumen: "Identidad visual completa para un grupo de jóvenes cristianos: símbolo, logotipo, color, tipografía, guía de uso y aplicaciones en redes y objetos.",
+    resumen: "Portada y foto de perfil de Facebook y publicaciones para Instagram de un grupo de jóvenes cristianos, con su identidad aplicada a redes.",
     contexto: "Generación Diferente reúne a jóvenes cristianos que comparten su fe en reuniones, cultos y redes. La identidad debía transmitir energía, hablar su lenguaje y reconocerse en cualquier soporte.",
-    objetivo: "Crear un símbolo con significado para el grupo y un sistema visual que funcione en redes, impresos y objetos sin perder coherencia.",
-    participacion: "Diseñé toda la identidad: concepto, logotipo y sus versiones, retícula, paleta, tipografía, guía de uso, portada y foto de perfil, publicaciones y aplicaciones.",
-    concepto: "Una llama encendida: el fuego del Espíritu Santo que se reparte entre muchas personas y que no se apaga cuando se comparte.",
-    encabezadoDecisiones: { ante: "Decisiones de diseño", linea1: "Por qué", linea2: "arde así" },
-    decisiones: [
-      { titulo: "Trazo grueso", texto: "La llama se lee a distancia y en tamaños pequeños: en una foto de perfil, bordada en una gorra o esmaltada en un pin." },
-      { titulo: "Contraste máximo", texto: "Blanco sobre negro como base. El fuego se ve más cuando todo alrededor está oscuro." },
-      { titulo: "Dos voces en el nombre", texto: "Zing Rust, condensada y gastada, para GENERACIÓN. Edo SZ, de pincel, para DIFERENTE. Lo firme y lo espontáneo en el mismo nombre." },
-      { titulo: "Naranja como acento", texto: "Se reserva para lo que tiene que encenderse: la palabra DIFERENTE, una fecha, un llamado." }
-    ],
+    objetivo: "Que cada reunión y cada culto se anuncien con una misma imagen, reconocible en el feed antes de leer el texto.",
+    participacion: "Diseñé la portada y la foto de perfil de Facebook y las publicaciones para Instagram, a partir de la identidad visual que también desarrollé.",
+    concepto: "",
+    decisiones: [],
     entregables: [],
     resultados: [],
     secciones: [
@@ -233,30 +228,18 @@ window.PROYECTOS = [
         piezas: [
           { src: "assets/proyectos/generacion-diferente/post-1.webp", archivo: "post-1.webp", titulo: "Reunión de jóvenes", alt: "Publicación: Reunión de jóvenes", desc: "Collage de papel rasgado con fotografías del público y la fecha en grande. Retoma las tiras rasgadas de la portada de Facebook.", formato: "vertical" },
           { src: "assets/proyectos/generacion-diferente/post-2.webp", archivo: "post-2.webp", titulo: "Culto de jóvenes", alt: "Publicación: Culto de jóvenes", desc: "Invitación directa: título en blanco y naranja, y los datos organizados en tres bloques que se leen de un vistazo.", formato: "vertical" },
-          { src: "assets/proyectos/generacion-diferente/post-3.webp", archivo: "post-3.webp", titulo: "La llama como marco", alt: "Publicación con la llama como marco", desc: "La llama se convierte en un trazo naranja que envuelve la fotografía. El isotipo firma la pieza al pie.", formato: "vertical" } ] },
-      { titulo: "Aplicaciones", tipo: "objetos",
-        encabezado: { ante: "Aplicaciones", linea1: "La llama fuera", linea2: "de la pantalla" },
-        nota: "Cada objeto usa la versión del logotipo que mejor se adapta a su tamaño: la llama sola en espacios reducidos, la horizontal en soportes alargados y el logotipo completo donde hay superficie.",
-        piezas: [
-          { src: "assets/proyectos/generacion-diferente/cuaderno-1.webp", archivo: "cuaderno-1.webp", titulo: "Cuaderno", alt: "Cuaderno con la identidad de Generación Diferente", desc: "Para notas de estudio y reuniones. El logotipo ocupa el centro y las salpicaduras naranjas traducen la energía de la llama a una textura.", formato: "vertical" },
-          { src: "assets/proyectos/generacion-diferente/playeras.webp", archivo: "playeras.webp", titulo: "Playeras", alt: "Playeras con la identidad de Generación Diferente", desc: "Logotipo pequeño al frente para el uso diario y completo en la espalda, para identificar al grupo a distancia.", formato: "horizontal" },
-          { src: "assets/proyectos/generacion-diferente/gorra.webp", archivo: "gorra.webp", titulo: "Gorra bordada", alt: "Gorra bordada con el isotipo", desc: "El isotipo resuelve el espacio reducido del frente y su trazo grueso se conserva con nitidez en el bordado.", formato: "horizontal" },
-          { src: "assets/proyectos/generacion-diferente/pin.webp", archivo: "pin.webp", titulo: "Pin metálico", alt: "Pin metálico con el isotipo", desc: "La llama esmaltada en blanco: un distintivo pequeño para quien forma parte del grupo.", formato: "vertical" },
-          { src: "assets/proyectos/generacion-diferente/vaso.webp", archivo: "vaso.webp", titulo: "Vaso", alt: "Vaso con el logotipo principal", desc: "Logotipo principal sobre negro mate. Lleva la identidad a la rutina diaria.", formato: "vertical" },
-          { src: "assets/proyectos/generacion-diferente/llavero.webp", archivo: "llavero.webp", titulo: "Llavero", alt: "Llavero con el logotipo principal", desc: "Recortado siguiendo la silueta del logotipo, con un borde negro que lo separa de cualquier superficie.", formato: "vertical" },
-          { src: "assets/proyectos/generacion-diferente/sticker.webp", archivo: "sticker.webp", titulo: "Sticker", alt: "Sticker con el logotipo principal", desc: "Troquel con borde blanco que extiende la marca a laptops, cuadernos y botellas.", formato: "vertical" },
-          { src: "assets/proyectos/generacion-diferente/pulsera.webp", archivo: "pulsera.webp", titulo: "Pulsera de silicón", alt: "Pulsera con la versión horizontal", desc: "La versión horizontal se adapta a un soporte largo y estrecho.", formato: "horizontal" } ] }
+          { src: "assets/proyectos/generacion-diferente/post-3.webp", archivo: "post-3.webp", titulo: "La llama como marco", alt: "Publicación con la llama como marco", desc: "La llama se convierte en un trazo naranja que envuelve la fotografía. El isotipo firma la pieza al pie.", formato: "vertical" } ] }
     ],
     proceso: []
   },
   {
     slug: "the-old-barber",
-    servicio: "branding",
+    servicio: "redes",
     publicado: true,
     titulo: "The Old Barber",
     // Parte del título que se escribe con letra manuscrita en la portada del caso.
     tituloFirma: "Barber",
-    disciplina: "Marca y contenido",
+    disciplina: "Publicaciones, historias y Facebook",
     relacion: "conceptual",
     tono: "papel",
     // Negro, amarillo #FFD500 y blanco de la marca (definida en estilos.css).
@@ -266,16 +249,18 @@ window.PROYECTOS = [
     portadaPos: "center 18%",
     // Portada del caso: dos columnas de publicaciones en movimiento.
     portadaEstilo: "columnas",
-    brandbook: { href: "brandbook/the-old-barber/", texto: "Abrir el brandbook interactivo" },
+    brandbook: { href: "brandbook/the-old-barber/", texto: "Ver la identidad visual", disciplina: "Identidad visual",
+      portada: "assets/proyectos/the-old-barber/logotipo-presentacion.webp",
+      resumen: "Identidad visual de una barbería conceptual: monograma y su construcción, color, tipografía, usos y aplicaciones de marca." },
     collage: ["assets/proyectos/the-old-barber/post-2.webp", "assets/proyectos/the-old-barber/post-1.webp", "assets/proyectos/the-old-barber/post-5.webp", "assets/proyectos/the-old-barber/post-3.webp", "assets/proyectos/the-old-barber/post-4.webp", "assets/proyectos/the-old-barber/post-8.webp"],
     vistazo: ["assets/proyectos/the-old-barber/post-2.webp", "assets/proyectos/the-old-barber/post-4.webp", "assets/proyectos/the-old-barber/post-1.webp"],
     cuenta: { nombre: "theoldbarber", iniciales: "OB", foto: "assets/proyectos/the-old-barber/perfil.webp", color: "#000000", descripcion: "Barbería clásica",
       // Biografía del perfil de Instagram, línea por línea
       bio: ["💈 THE OLD BARBER | Barbería clásica", "✂️ Cortes con estilo, precisión y actitud.", "🥃 Tradición que nunca pasa de moda.", "📲 Agenda tu cita por DM."] },
-    resumen: "Identidad visual y línea de publicaciones para Instagram de una barbería conceptual que combina el oficio tradicional con una imagen actual.",
+    resumen: "Publicaciones, historias y Facebook para una barbería conceptual que combina el oficio tradicional con una imagen actual.",
     contexto: "The Old Barber es una barbería planteada como caso de estudio: un negocio nuevo que necesita presentarse en Instagram con una imagen propia, reconocible desde la primera publicación y capaz de convertir seguidores en citas.",
     objetivo: "Construir una presencia en redes que comunicara servicios, horarios y promociones con claridad, y que al mismo tiempo transmitiera el carácter de una barbería clásica.",
-    participacion: "Desarrollé la identidad visual y la llevé a redes: plantilla de publicaciones, jerarquía, color y tipografía. Diseñé las publicaciones, las historias, la portada y la foto de perfil de Facebook, y planeé la parrilla.",
+    participacion: "Llevé la identidad visual a redes: diseñé la plantilla y las publicaciones, las historias, la portada y la foto de perfil de Facebook, y planeé la parrilla.",
     concepto: "",
     encabezadoDecisiones: { ante: "Decisiones de diseño", linea1: "Así funciona", linea2: "en el feed" },
     decisiones: [
@@ -328,19 +313,6 @@ window.PROYECTOS = [
         piezas: [
           { src: "assets/proyectos/the-old-barber/facebook-portada.webp", archivo: "facebook-portada.webp", titulo: "Portada de Facebook", alt: "Portada de Facebook: cortes, barba y estilo", formato: "horizontal", desc: "Servicios, frase de marca y llamada a la acción en una sola franja horizontal." },
           { src: "assets/proyectos/the-old-barber/facebook-perfil.webp", archivo: "facebook-perfil.webp", titulo: "Foto de perfil", alt: "Foto de perfil con el monograma OB", formato: "cuadrado", desc: "El monograma amarillo sobre fotografía en blanco y negro de la barbería." }
-        ] },
-      { titulo: "Aplicaciones", tipo: "objetos",
-        encabezado: { ante: "Aplicaciones", linea1: "La marca fuera", linea2: "de la pantalla" },
-        nota: "Productos, uniforme, mobiliario y papelería repiten el logotipo principal en negro, amarillo y blanco, igual que en redes.",
-        piezas: [
-          { src: "assets/proyectos/the-old-barber/mockup-productos.webp", archivo: "mockup-productos.webp", titulo: "Línea de productos", alt: "Línea de productos con la identidad de The Old Barber", desc: "Rociador, champú, acondicionador, loción capilar y ceras para peinar con la misma etiqueta: logotipo arriba y filetes amarillos.", formato: "horizontal", contener: true },
-          { src: "assets/proyectos/the-old-barber/mockup-polo.webp", archivo: "mockup-polo.webp", titulo: "Polo", alt: "Polo con la identidad de The Old Barber", desc: "Polo negro con el logotipo principal a la altura del pecho.", formato: "vertical", contener: true },
-          { src: "assets/proyectos/the-old-barber/mockup-delantal.webp", archivo: "mockup-delantal.webp", titulo: "Delantal", alt: "Delantal con la identidad de The Old Barber", desc: "Delantal negro con el logotipo principal al centro del peto.", formato: "vertical", contener: true },
-          { src: "assets/proyectos/the-old-barber/mockup-capa.webp", archivo: "mockup-capa.webp", titulo: "Capa de corte", alt: "Capa de corte con la identidad de The Old Barber", desc: "Capa negra con el logotipo principal al cuello, visible durante el servicio.", formato: "vertical", contener: true },
-          { src: "assets/proyectos/the-old-barber/mockup-agenda.webp", archivo: "mockup-agenda.webp", titulo: "Agenda de citas", alt: "Agenda de citas con la identidad de The Old Barber", desc: "Agenda de espiral con el logotipo principal en la portada.", formato: "vertical", contener: true },
-          { src: "assets/proyectos/the-old-barber/mockup-letrero.webp", archivo: "mockup-letrero.webp", titulo: "Letrero de fachada", alt: "Letrero de fachada con la identidad de The Old Barber", desc: "Letrero circular de bandera con el logotipo principal sobre fondo negro.", formato: "vertical", contener: true },
-          { src: "assets/proyectos/the-old-barber/mockup-gorra.webp", archivo: "mockup-gorra.webp", titulo: "Gorra", alt: "Gorra con la identidad de The Old Barber", desc: "Gorra negra con el nombre de la marca en blanco.", formato: "vertical", contener: true },
-          { src: "assets/proyectos/the-old-barber/mockup-tapete.webp", archivo: "mockup-tapete.webp", titulo: "Tapete", alt: "Tapete con la identidad de The Old Barber", desc: "Tapete circular con el logotipo principal en amarillo y blanco.", formato: "vertical", contener: true }
         ] }
     ],
     proceso: []

@@ -208,9 +208,25 @@
     '</article>';
   }
 
+  // Tarjeta de Branding: abre directo el brandbook interactivo del proyecto (página propia)
+  function tarjetaBrandbook(p, n) {
+    var b = p.brandbook;
+    return '<article class="obra obra--brandbook" data-brandbook="' + esc(p.slug) + '">' +
+      portadaHTML(b.portada || p.portada) +
+      '<div class="obra__info">' +
+        '<span class="obra__num mono">' + numero(n) + '</span>' +
+        '<h3><a class="obra__enlace" href="' + esc(b.href) + '">' + esc(titulo(p)) + '</a></h3>' +
+        '<span class="obra__disc mono">' + esc(b.disciplina || 'Identidad visual') + '</span>' +
+        '<p class="obra__resumen">' + esc(b.resumen || p.resumen) + '</p>' +
+        '<span class="obra__rel mono">Branding interactivo</span>' +
+      '</div>' +
+      '<span class="obra__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>' +
+    '</article>';
+  }
+
   contServicios.innerHTML = SERVICIOS.map(function (sv, k) {
-    var piezas = sv.id === 'video'
-      ? VIDEOS.map(tarjetaVideo)
+    var piezas = sv.id === 'video' ? VIDEOS.map(tarjetaVideo)
+      : sv.id === 'branding' ? PROYECTOS.filter(function (p) { return p.brandbook && p.brandbook.href; }).map(tarjetaBrandbook)
       : PROYECTOS.filter(function (p) { return p.servicio === sv.id; }).map(tarjeta);
     if (!piezas.length) return '';
     return '<section class="seccion servicio servicio--' + esc(sv.id) + '" id="' + esc(sv.id) + '" aria-labelledby="titulo-' + esc(sv.id) + '">' +
@@ -498,8 +514,9 @@
 
   contServicios.addEventListener('click', function (e) {
     var a = e.target.closest('.obra__enlace'); if (!a) return;
-    e.preventDefault();
     var obra = a.closest('.obra');
+    if (obra.dataset.brandbook) return;   // el brandbook se abre como página normal
+    e.preventDefault();
     if (obra.dataset.video) { window.__subproyecto = obra.dataset.video; abrir(porSlug('videos'), a); return; }
     abrir(porSlug(obra.dataset.slug), a);
   });
