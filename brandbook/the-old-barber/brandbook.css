@@ -253,3 +253,80 @@ body[data-tono="papel"] .barra.solida { background: rgba(17, 17, 17, .88); color
 @media (min-width: 761px) and (max-width: 1100px) {
   .voz__cuerpo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+
+/* ==========================================================
+   Construcción completa: guías, círculos y reproducción paso a paso
+   ========================================================== */
+.trazo.guia { stroke: var(--amarillo); stroke-width: 2.5; stroke-opacity: .55; stroke-dasharray: none; }
+.trazo.circulo { stroke: #FFFFFF; stroke-width: 2.5; stroke-opacity: .6; }
+.trazo.borde { stroke: var(--amarillo); stroke-width: 4; }
+/* Al reproducir, cada capa aparece en su turno (--paso) y sus trazos se dibujan */
+@keyframes dibujarTrazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes aparecerCapa { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rellenarMonograma { from { fill-opacity: .08; } to { fill-opacity: .82; } }
+.constr__lienzo.reproducir .capa:not(.capa--llama) { animation: aparecerCapa .35s calc(var(--paso) * .75s) both; }
+.constr__lienzo.reproducir .capa .trazo { stroke-dasharray: 1; animation: dibujarTrazo .9s calc(var(--paso) * .75s) cubic-bezier(.65, 0, .35, 1) both; }
+.constr__lienzo.reproducir .capa--llama { animation: rellenarMonograma .9s calc(var(--paso) * .75s) ease both; }
+.constr__play { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 28px; padding: 12px 20px; border-radius: 999px;
+  background: var(--amarillo); color: #000; font-weight: 700; font-size: 15px; border: 0; cursor: pointer; transition: transform .25s var(--suave); }
+.constr__play:hover { transform: translateY(-2px); }
+.constr__play svg { width: 18px; height: 18px; fill: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  .constr__lienzo.reproducir .capa, .constr__lienzo.reproducir .capa .trazo, .constr__lienzo.reproducir .capa--llama { animation: none; }
+}
+
+/* ==========================================================
+   Instagram: anillo de historia, destacadas y visor de historias
+   ========================================================== */
+.ig-perfil__foto--historia { padding: 3px; border: 0; cursor: pointer; overflow: visible; box-shadow: none !important;
+  background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+.ig-perfil__foto--historia img { border-radius: 50%; border: 3px solid #000; box-sizing: border-box; display: block; }
+.ig-destacadas { display: flex; gap: 14px; padding: 4px 14px 14px; overflow-x: auto; scrollbar-width: none; }
+.ig-destacadas::-webkit-scrollbar { display: none; }
+.ig-destacada { flex: none; width: 62px; display: grid; justify-items: center; gap: 6px; background: none; border: 0; padding: 0; color: #f5f5f5; font-size: 11.5px; font-weight: 500; cursor: pointer; }
+.ig-destacada__circ { width: 60px; height: 60px; border-radius: 50%; padding: 2px; box-sizing: border-box; background: linear-gradient(145deg, #FFE45C, var(--amarillo) 45%, #B89A00); transition: transform .25s var(--suave); }
+.ig-destacada__circ img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #000; box-sizing: border-box; display: block; }
+.ig-destacada:hover .ig-destacada__circ { transform: scale(1.06); }
+.ig-historias { position: absolute; inset: 0; z-index: 5; background: #000; display: flex; flex-direction: column; padding-top: 46px; animation: abrirHistoria .35s var(--suave); }
+.ig-historias[hidden] { display: none; }
+@keyframes abrirHistoria { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.ig-historias__marco { position: relative; flex: 1; border-radius: 10px; overflow: hidden; background: #111; }
+.ig-historias__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+.ig-historias__img.activa { opacity: 1; }
+.ig-historias__sombra { position: absolute; left: 0; right: 0; top: 0; height: 90px; background: linear-gradient(rgba(0, 0, 0, .5), transparent); pointer-events: none; }
+.ig-historias__barras { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; gap: 3px; z-index: 2; }
+.ig-historias__barras i { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+.ig-historias__barras b { display: block; height: 100%; width: 0; background: #fff; }
+.ig-historias__cab { position: absolute; left: 10px; right: 6px; top: 18px; z-index: 3; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 13px; }
+.ig-historias__cab img { width: 30px; height: 30px; border-radius: 50%; }
+.ig-historias__cab span { color: rgba(255, 255, 255, .75); flex: 1; }
+.ig-historias__cerrar { background: none; border: 0; color: #fff; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; }
+.ig-historias__cerrar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ig-historias__zona { position: absolute; top: 60px; bottom: 0; width: 40%; background: none; border: 0; cursor: pointer; z-index: 2; }
+.ig-historias__zona--atras { left: 0; }
+.ig-historias__zona--sig { right: 0; width: 60%; }
+.ig-historias__pie { display: flex; align-items: center; gap: 14px; padding: 10px 12px 14px; color: #fff; }
+.ig-historias__pie span { flex: 1; height: 38px; border-radius: 19px; border: 1px solid rgba(255, 255, 255, .5); display: flex; align-items: center; padding: 0 16px; font-size: 13px; color: rgba(255, 255, 255, .85); }
+.ig-historias__pie svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.ig__subtitulo { margin-top: 44px; }
+
+/* ==========================================================
+   Aplicaciones de marca: mockups sobre amarillo
+   ========================================================== */
+.mockups { background: var(--amarillo); color: #000; }
+.mockups .sec__num, .mockups .sec__titulo, .mockups .sec__nota { color: #000; }
+.mockups__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: dense; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+.mockup--productos { grid-column: span 2; grid-row: span 2; }
+.mockup--letrero { grid-column: span 2; }
+.mockup button { position: relative; width: 100%; height: 100%; min-height: 240px; display: grid; place-items: center; padding: clamp(18px, 3vw, 36px) clamp(14px, 2vw, 28px) 56px;
+  border: 0; border-radius: 22px; background: rgba(255, 255, 255, .28); cursor: zoom-in; transition: background-color .3s, transform .4s var(--suave); }
+.mockup button:hover { background: rgba(255, 255, 255, .45); transform: translateY(-4px); }
+.mockup img { width: 100%; height: 100%; max-height: 380px; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(0, 0, 0, .3)); transition: transform .5s var(--suave); }
+.mockup--productos img { max-height: 640px; }
+.mockup button:hover img { transform: scale(1.04); }
+.mockup__nombre { position: absolute; left: 18px; bottom: 16px; font-size: 13px; letter-spacing: .06em; color: #000; }
+@media (max-width: 900px) {
+  .mockups__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mockup--productos, .mockup--letrero { grid-column: span 2; grid-row: auto; }
+}
+.constr__lienzo.reproducir .capa.oculta { animation: none; opacity: 0; }
