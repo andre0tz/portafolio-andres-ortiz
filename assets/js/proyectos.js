@@ -355,7 +355,7 @@ window.PROYECTOS = [
       { dato: "Pedidos por cientos", descripcion: "Durante El Buen Fin y la temporada navideña llegaron numerosos pedidos; algunos fueron de cientos de tarjetas de presentación, planillas de stickers y tazas." }
     ],
     // Clientes de la agencia que tienen su propio caso en el portafolio.
-    relacionados: ["blefaroplastia-pachuca"],
+    relacionados: ["blefaroplastia-pachuca", "nutriologa-amparo-valdez"],
     secciones: [
       { titulo: "Promociones", tipo: "feed",
         encabezado: { ante: "Promociones de temporada", linea1: "Precios que", linea2: "saltan a la vista" },
@@ -472,6 +472,60 @@ window.PROYECTOS = [
           { src: "assets/proyectos/blefaroplastia-pachuca/historia-6.webp", archivo: "historia-6.webp", titulo: "El primer paso es conocer tu caso", alt: "El primer paso es conocer tu caso", formato: "historia", sticker: { texto: "¿Qué te gustaría preguntar?", x: 54, y: 37, w: 36, escala: 0.92 } },
           { src: "assets/proyectos/blefaroplastia-pachuca/historia-7.webp", archivo: "historia-7.webp", titulo: "¿Qué quieres saber sobre la blefaroplastia?", alt: "¿Qué quieres saber sobre la blefaroplastia?", formato: "historia", sticker: { texto: "Escribe aquí tu pregunta", x: 50, y: 89, w: 60 } },
           { src: "assets/proyectos/blefaroplastia-pachuca/historia-8.webp", archivo: "historia-8.webp", titulo: "Tu mirada merece atención", alt: "Tu mirada merece atención", formato: "historia", sticker: { texto: "¿Tienes dudas antes de agendar?", x: 79, y: 64.5, w: 38 } } ] }
+    ],
+    proceso: []
+  },
+  {
+    slug: "nutriologa-amparo-valdez",
+    servicio: "redes",
+    publicado: true,
+    titulo: "Amparo Valdez",
+    disciplina: "Contenido para redes en nutrición",
+    relacion: "agencia",
+    agencia: "ink-house",
+    tono: "cielo",
+    paleta: "amparo",
+    estiloTitulos: "contorno",
+    portada: "assets/proyectos/nutriologa-amparo-valdez/publicacion-1.webp",
+    portadaPos: "center top",
+    collage: ["assets/proyectos/nutriologa-amparo-valdez/publicacion-1.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-3.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-7.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-11.webp"],
+    vistazo: ["assets/proyectos/nutriologa-amparo-valdez/publicacion-1.webp", "assets/proyectos/nutriologa-amparo-valdez/historia-2.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-7.webp"],
+    cuenta: { nombre: "Amparo Valdez Valera", iniciales: "AV", color: "#D81B4F", foto: "assets/proyectos/nutriologa-amparo-valdez/perfil.webp" },
+    // Texto corto para la tarjeta del inicio; el caso muestra la descripción completa
+    resumenCorto: "Publicaciones e historias para una nutrióloga: sus servicios y la atención a tiempo de la obesidad y la diabetes.",
+    resumen: "Durante mi etapa en Ink House, diseñé publicaciones e historias para la nutrióloga Amparo Valdez. El contenido daba a conocer sus servicios, informaba sobre la obesidad y destacaba la importancia de buscar atención nutricional a tiempo. A petición de Amparo, utilicé composiciones minimalistas y textos breves para comunicar lo esencial con claridad.",
+    decisiones: [],
+    entregables: [],
+    resultados: [],
+    secciones: [
+      { titulo: "Sistema de publicaciones", tipo: "feed",
+        encabezado: { ante: "Publicaciones para el feed", linea1: "Sistema de", linea2: "publicaciones" },
+        nota: "Fotografías en marcos redondeados, títulos en verde y rosa y los datos de contacto siempre en el mismo lugar.",
+        ayuda: "Cada publicación se amplía al seleccionarla",
+        piezas: [
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-1.webp", archivo: "publicacion-1.webp", titulo: "No se trata de peso, se trata de salud", alt: "No se trata de peso, se trata de salud", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-2.webp", archivo: "publicacion-2.webp", titulo: "La obesidad no es falta de voluntad", alt: "La obesidad no es falta de voluntad", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-3.webp", archivo: "publicacion-3.webp", titulo: "¿Cómo saber si tengo obesidad?", alt: "¿Cómo saber si tengo obesidad?", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-4.webp", archivo: "publicacion-4.webp", titulo: "Obesidad no tratada", alt: "Obesidad no tratada", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-5.webp", archivo: "publicacion-5.webp", titulo: "¿Cómo tratamos la obesidad y la diabetes?", alt: "¿Cómo tratamos la obesidad y la diabetes?", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-6.webp", archivo: "publicacion-6.webp", titulo: "No necesitas dietas extremas", alt: "No necesitas dietas extremas", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-7.webp", archivo: "publicacion-7.webp", titulo: "Diabetes tipo 2: una enfermedad silenciosa", alt: "Diabetes tipo 2: una enfermedad silenciosa", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-8.webp", archivo: "publicacion-8.webp", titulo: "La diabetes puede avanzar en silencio", alt: "La diabetes puede avanzar en silencio", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-9.webp", archivo: "publicacion-9.webp", titulo: "Señales principales de una glucosa alterada", alt: "Señales principales de una glucosa alterada", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-10.webp", archivo: "publicacion-10.webp", titulo: "¿Qué pasa si no controlas tu diabetes?", alt: "¿Qué pasa si no controlas tu diabetes?", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-11.webp", archivo: "publicacion-11.webp", titulo: "¿Tu cuerpo te está pidiendo ayuda?", alt: "¿Tu cuerpo te está pidiendo ayuda?", formato: "vertical" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-12.webp", archivo: "publicacion-12.webp", titulo: "¿Y si no es solo cansancio?", alt: "¿Y si no es solo cansancio?", formato: "vertical" } ] },
+      { titulo: "Historias", tipo: "historias",
+        encabezado: { ante: "Historias de Instagram y Facebook", linea1: "Historias", linea2: "" },
+        nota: "Una idea por historia: la consulta, la primera cita y los mitos más comunes, con fondo blanco y poco texto.",
+        ayuda: "Los lados de la pantalla permiten avanzar",
+        piezas: [
+          { src: "assets/proyectos/nutriologa-amparo-valdez/historia-1.webp", archivo: "historia-1.webp", titulo: "Agenda tu consulta de nutrición", alt: "Agenda tu consulta de nutrición", formato: "historia" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/historia-2.webp", archivo: "historia-2.webp", titulo: "¿Cómo es la primera cita?", alt: "¿Cómo es la primera cita?", formato: "historia" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/historia-3.webp", archivo: "historia-3.webp", titulo: "Un plan que se adapte a ti", alt: "Un plan que se adapte a ti", formato: "historia" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/historia-4.webp", archivo: "historia-4.webp", titulo: "No hay una sola causa", alt: "No hay una sola causa", formato: "historia" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/historia-5.webp", archivo: "historia-5.webp", titulo: "¿Todo depende de la voluntad?", alt: "¿Todo depende de la voluntad?", formato: "historia" },
+          { src: "assets/proyectos/nutriologa-amparo-valdez/historia-6.webp", archivo: "historia-6.webp", titulo: "¿Hay que eliminar los carbohidratos?", alt: "¿Hay que eliminar los carbohidratos?", formato: "historia" } ] }
     ],
     proceso: []
   },

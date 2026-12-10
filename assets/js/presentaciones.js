@@ -98,11 +98,11 @@
 
   /* ---------- Feed: muro de tres columnas ---------- */
   function feed(s, p) {
-    var cu = cuentaDe(p), cols = [[], [], []];
+    var cu = cuentaDe(p), cols = [[], [], [], []];   // cuatro columnas en escritorio
     var sec = (s.encabezado && s.encabezado.ante) || s.titulo;
-    s.piezas.forEach(function (x, k) { cols[k % 3].push(postIG(x, p, cu, ' style="--k:' + k + '"', { desc: s.nota, seccion: sec, k: k })); });
+    s.piezas.forEach(function (x, k) { cols[k % 4].push(postIG(x, p, cu, ' style="--k:' + k + '"', { desc: s.nota, seccion: sec, k: k })); });
     return '<div class="feed" data-feed data-grupo>' + cols.map(function (c, i) {
-      return '<div class="feed__col" data-vel="' + [-0.6, 1, -0.25][i] + '">' + c.join('') + '</div>';
+      return '<div class="feed__col" data-vel="' + [-0.6, 1, -0.25, 0.7][i] + '">' + c.join('') + '</div>';
     }).join('') + '</div>';
   }
 

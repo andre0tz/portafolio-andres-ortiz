@@ -187,7 +187,7 @@
         '<span class="obra__num mono">' + numero(n) + '</span>' +
         '<h3><a class="obra__enlace" href="#caso/' + esc(p.slug) + '">' + esc(titulo(p)) + '</a></h3>' +
         '<span class="obra__disc mono">' + esc(p.disciplina) + '</span>' +
-        '<p class="obra__resumen">' + esc(p.resumen) + '</p>' +
+        '<p class="obra__resumen">' + esc(p.resumenCorto || p.resumen) + '</p>' +
         (rel ? '<span class="obra__rel mono">' + esc(rel) + '</span>' : '') +
       '</div>' +
       '<span class="obra__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>' +
