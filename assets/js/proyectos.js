@@ -160,7 +160,6 @@ window.SERVICIOS = [
    tono: color de la portada tipográfica (cobalto, tinta, cielo, papel, sol)
    portada: imagen de la tarjeta. Si está vacía se usa la portada tipográfica.
    agencia: slug del proyecto de la agencia donde se hizo (ej. "ink-house").
-   relacionados: slugs de proyectos que se enlazan dentro del caso.
    secciones: bloques de piezas que aparecen dentro del caso.
    vistazo: hasta 3 imágenes que se asoman en la tarjeta al pasar el cursor.
    cuenta: { nombre, iniciales, color } para los marcos de Instagram.
@@ -176,7 +175,7 @@ window.SERVICIOS = [
    acento: color del proyecto si no tiene paleta. estiloTitulos: "contorno", "marcador" o "firma".
    aclaracion: nota breve bajo el resumen del caso.
    contexto, objetivo y participacion (Mi aportación) aparecen en la portada del caso.
-   solucion y decisiones: [{ titulo, texto }] forman la sección "Decisiones de diseño".
+   encabezadoDecisiones y decisiones: [{ titulo, texto }] forman la sección "Decisiones de diseño".
    Historias: sticker: { texto, x, y, w } agrega un sticker de preguntas sobre la
    historia; x e y son el centro en % de la historia, w su ancho en % y escala (opcional) lo reduce.
    Cada pieza: titulo (lo que se ve en el visor), alt y desc opcional; si no hay desc,
@@ -198,6 +197,7 @@ window.PROYECTOS = [
     // Negro y naranja de la marca (definida en estilos.css).
     paleta: "gdi",
     portada: "assets/proyectos/generacion-diferente/post-2.webp",
+    collage: ["assets/proyectos/generacion-diferente/post-1.webp", "assets/proyectos/generacion-diferente/post-3.webp"],
     portadaPos: "center 30%",
     // Acceso al manual independiente desde la ficha de la marca.
     brandbook: { href: "brandbook/generacion-diferente/", texto: "Ver la identidad visual", disciplina: "Identidad visual completa",
@@ -212,7 +212,6 @@ window.PROYECTOS = [
     concepto: "",
     decisiones: [],
     entregables: [],
-    resultados: [],
     secciones: [
       { titulo: "Redes sociales", tipo: "facebook",
         encabezado: { ante: "Facebook", linea1: "Portada y", linea2: "foto de perfil" },
@@ -268,7 +267,6 @@ window.PROYECTOS = [
       { titulo: "Una parrilla planeada completa", texto: "Las publicaciones con texto se alternan con fotografía en diagonal. El perfil no se satura de información y se percibe ordenado al verlo como conjunto." }
     ],
     entregables: [],
-    resultados: [],
     secciones: [
       { titulo: "Publicaciones", tipo: "escaparate",
         encabezado: { ante: "Instagram", linea1: "Del scroll", linea2: "al sillón" },
@@ -340,20 +338,7 @@ window.PROYECTOS = [
     objetivo: "Publicar con constancia, vender los servicios de la agencia y mostrarla como un estudio creativo, dentro de su identidad: dibujos animados en amarillo, naranja y azul.",
     participacion: "Planeé el contenido en Google Sheets a partir de fechas conmemorativas, escribí los textos y diseñé las piezas en Illustrator. Mis jefes aprobaban cada idea y el resultado final. Al mismo tiempo llevaba otras cuentas, así que priorizaba por fecha de entrega.",
     concepto: "",
-    encabezadoDecisiones: { ante: "Decisiones de diseño", linea1: "Por qué", linea2: "se ve así" },
-    decisiones: [
-      { titulo: "El calendario como punto de partida", texto: "Cada publicación partía de una fecha conmemorativa, como el Día del Comunicólogo o el Día de Pac-Man, y la relacionaba con el diseño gráfico. Así siempre había un motivo nuevo para publicar." },
-      { titulo: "Menos es más en las promociones", texto: "La primera propuesta mostraba los precios colgando. La cambiamos por la oferta en texto grande, porque la gente quiere saber el precio de inmediato. Cada promoción tuvo dos versiones para comparar cuál atraía más clientes." },
-      { titulo: "La IA como apoyo, no como sustituto", texto: "Las ilustraciones de los carruseles se generaron con inteligencia artificial y las adapté al estilo de la marca. La composición, la tipografía, los textos y el armado de cada pieza los hice en Illustrator." },
-      { titulo: "Un ejemplo concreto para vender tecnología", texto: "Para presentar el servicio de apps elegí los restaurantes, uno de los sectores que más las usan para reservaciones, pedidos y entregas. Un ejemplo cercano hacía fácil de entender un servicio técnico." },
-      { titulo: "Un color para cada paquete", texto: "Cada paquete de invitaciones digitales tiene un color ligado a su temática, sin repetirse, para distinguirlos antes de leer el precio." }
-    ],
     entregables: [],
-    resultados: [
-      { dato: "Pedidos por cientos", descripcion: "Durante El Buen Fin y la temporada navideña llegaron numerosos pedidos; algunos fueron de cientos de tarjetas de presentación, planillas de stickers y tazas." }
-    ],
-    // Clientes de la agencia que tienen su propio caso en el portafolio.
-    relacionados: ["blefaroplastia-pachuca", "nutriologa-amparo-valdez"],
     secciones: [
       { titulo: "Promociones", tipo: "feed",
         encabezado: { ante: "Promociones de temporada", linea1: "Precios que", linea2: "saltan a la vista" },
@@ -433,15 +418,7 @@ window.PROYECTOS = [
     contexto: "El Dr. Miguel A. García quería empezar a promover su servicio de blefaroplastia en redes sociales y la comunicación partía prácticamente de cero. Lo atendí como cliente de Ink House.",
     objetivo: "Construir una base de contenido para que alguien que escucha por primera vez la palabra «blefaroplastia» entienda de qué se trata y sepa qué considerar antes de pedir una valoración médica.",
     participacion: "Diseñé las publicaciones y las historias, y organicé el contenido según su propósito: presentar el servicio, explicar lo básico del procedimiento, responder dudas frecuentes y difundir promociones.",
-    solucion: "Todo el contenido mantiene un tono informativo y responsable. Explica, aclara dudas y cierra con una invitación a la valoración con el especialista, sin prometer resultados ni presentar los beneficios como garantía.",
-    decisiones: [
-      { titulo: "El azul como base", texto: "Es un color que se asocia con la salud, la confianza y lo profesional, y le dio a la cuenta una identidad reconocible desde la primera publicación." },
-      { titulo: "Jerarquía para leer rápido", texto: "Composiciones limpias y pocos niveles tipográficos para que la pregunta, el beneficio y el contacto se lean en ese orden." },
-      { titulo: "Fotografía natural", texto: "Imágenes editoriales con expresiones relajadas y recursos gráficos suaves para transmitir cuidado y cercanía, lejos de un tono quirúrgico." },
-      { titulo: "Dos formatos, dos funciones", texto: "Las publicaciones informan y dan a conocer las promociones; las historias conversan con la audiencia y la invitan a escribir al consultorio." }
-    ],
     entregables: [],
-    resultados: [],
     secciones: [
       { titulo: "Publicaciones", tipo: "feed",
         encabezado: { ante: "Publicaciones para el feed", linea1: "Lo que vive", linea2: "en el feed" },
@@ -486,7 +463,7 @@ window.PROYECTOS = [
     estiloTitulos: "contorno",
     portada: "assets/proyectos/nutriologa-amparo-valdez/publicacion-1.webp",
     portadaPos: "center top",
-    collage: ["assets/proyectos/nutriologa-amparo-valdez/publicacion-1.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-3.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-7.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-11.webp"],
+    collage: ["assets/proyectos/nutriologa-amparo-valdez/publicacion-5.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-3.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-7.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-11.webp"],
     vistazo: ["assets/proyectos/nutriologa-amparo-valdez/publicacion-1.webp", "assets/proyectos/nutriologa-amparo-valdez/historia-2.webp", "assets/proyectos/nutriologa-amparo-valdez/publicacion-7.webp"],
     cuenta: { nombre: "Amparo Valdez Valera", iniciales: "AV", color: "#D81B4F", foto: "assets/proyectos/nutriologa-amparo-valdez/perfil.webp" },
     // Texto corto para la tarjeta del inicio; el caso muestra la descripción completa
@@ -494,7 +471,6 @@ window.PROYECTOS = [
     resumen: "Durante mi etapa en Ink House, diseñé publicaciones e historias para la nutrióloga Amparo Valdez. El contenido daba a conocer sus servicios, informaba sobre la obesidad y destacaba la importancia de buscar atención nutricional a tiempo. A petición de Amparo, utilicé composiciones minimalistas y textos breves para comunicar lo esencial con claridad.",
     decisiones: [],
     entregables: [],
-    resultados: [],
     secciones: [
       { titulo: "Sistema de publicaciones", tipo: "feed",
         encabezado: { ante: "Publicaciones para el feed", linea1: "Sistema de", linea2: "publicaciones" },
@@ -547,7 +523,6 @@ window.PROYECTOS = [
     concepto: "",
     decisiones: [],
     entregables: [],
-    resultados: [],
     secciones: [
       { titulo: "Producción audiovisual", tipo: "videoteca",
         encabezado: { ante: "Videos", linea1: "Cada video,", linea2: "su propia historia" },

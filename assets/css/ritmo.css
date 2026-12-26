@@ -134,3 +134,78 @@ main{overflow:clip;isolation:isolate;--pulso:cubic-bezier(.18,.8,.22,1)}
  #sobre-mi .ondas i+i{right:-14vw}
  .formas i{translate:0 clamp(-8px,var(--dy,0px),8px)}
 }
+
+/* Portadas. El alto de la composición se calcula con las piezas completas. */
+#caso .caso__cabeza{padding-block:clamp(86px,7vw,100px) clamp(24px,3vw,46px)}
+#caso .caso__hero{gap:clamp(22px,3vw,52px)}
+#caso .caso__visual{container-type:inline-size;margin:0;min-width:0}
+#caso .caso__seccion+.zona-relatos{padding-top:clamp(48px,7vh,80px)}
+#caso .puente{padding-block:24px 0}
+#caso .caso__visual .ig{border-radius:2cqw;box-shadow:0 8px 26px #0002,0 0 0 1px #8883}
+#caso .caso__visual .ig__cab{padding:1.25cqw;gap:1cqw}
+#caso .caso__visual .ig__nombre{font-size:clamp(7px,2cqw,13px)}
+#caso .caso__visual .ig__avatar{width:4cqw;height:4cqw;padding:0}
+#caso .caso__visual .ig__avatar span{border:none}
+#caso .caso__visual .ig__mas{width:2.5cqw;height:2.5cqw}
+#caso .caso__visual .ig__acciones{padding:1.5cqw;gap:1.6cqw}
+#caso .caso__visual .ig__acciones .ico{width:3.2cqw;height:3.2cqw}
+#caso .caso__visual .ig__media img{object-fit:contain;transform:none;scale:1}
+#caso .caso__visual .ig__media{background:white}
+#caso .collage{aspect-ratio:auto;display:grid;grid-template-columns:26% 38% 26%;justify-content:space-between;align-items:center;padding:4cqw 2cqw;row-gap:5cqw}
+#caso .collage__p{position:relative;inset:auto;width:100%;min-width:0;transform:rotate(var(--giro));--giro:-4deg}
+#caso .collage__p:first-child{grid-area:1/2/3/3;--giro:0deg}
+#caso .collage__p:nth-child(odd):not(:first-child){--giro:4deg}
+#caso .collage--3 .collage__p{grid-row:1}
+#caso .collage--3 .collage__p:first-child{rotate:1deg}
+#caso .collage__p:is(:hover,:focus-within){transform:rotate(0) scale(1.04);z-index:8}
+#caso .collage:hover .collage__p:first-child{transform:scale(1.035)}
+#caso .columnas{width:min(100%,max(305px,52svh));height:auto;margin:0 auto;padding:4% 6%;transform:rotate(-6deg)}
+#caso .columnas__giro{position:relative;inset:auto;gap:16%;mask-image:none;transform:none}
+#caso .columnas__col{display:grid;gap:2cqw;margin:0;overflow:visible;contain:none}
+#caso .columnas__p{min-width:0}
+#caso .columnas__p:nth-child(n+3){visibility:hidden}
+#caso .poste{inset:2% auto 2% 50%;width:5cqw;transform:translateX(-50%)}
+#caso .pila-videos{display:grid;grid-template-columns:29% 65%;gap:6%;align-items:center;aspect-ratio:auto;padding:4%}
+#caso .pila-videos__p{position:relative;inset:auto;aspect-ratio:auto;border:0;border-radius:0;overflow:visible;transform:rotate(-5deg);transition:transform .5s var(--ease);box-shadow:0 8px 32px #0003,0 0 0 1px #8885}
+#caso .pila-videos__p:nth-child(2){transform:rotate(3deg)}
+#caso .pila-videos__p:hover{transform:rotate(0) scale(1.04)}
+#caso .pila-videos__p img{width:100%;height:auto;display:block;object-fit:contain}
+#caso .pila-videos figcaption{position:static;grid-column:1/-1;justify-self:center;color:white}
+@media(max-width:980px){
+ #caso .caso__visual{max-width:520px}
+ #caso .columnas{width:min(100%,440px)}
+}
+@media(max-width:540px){
+ #caso .caso__visual .ig__avatar,#caso .caso__visual .ig__mas{display:none}
+ #caso .caso__visual .ig__cab{padding:1.5cqw}
+ #caso .caso__visual .ig__acciones{padding:1.8cqw}
+ #caso .caso__visual .ig__like{position:relative}
+ #caso .caso__visual .ig__like:before{content:"";position:absolute;inset:-7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #caso .columnas__col{animation:vaiven 4s ease-in-out infinite alternate}
+ #caso .columnas__col--baja{animation-direction:alternate-reverse}
+ #caso .columnas__p:has(~ .columnas__p:nth-child(3)):first-child,
+ #caso .columnas__p:nth-child(2):has(~ .columnas__p:nth-child(4)),
+ #caso .columnas__p:nth-child(n+3){animation:turno 10s ease-in-out infinite}
+ #caso .columnas__p:nth-child(n+3){animation-delay:-5s}
+ #caso .columnas:is(:hover,:focus-within) :is(.columnas__p,.columnas__col){animation-play-state:paused}
+ #caso .pila-videos__p{animation:entradaCartel .65s var(--ease) calc(var(--k)*.14s) backwards}
+ #caso .collage__p{animation-name:entradaCartel}
+ @keyframes entradaCartel{from{opacity:0;translate:0 10px;scale:.9}}
+ @keyframes vaiven{from{translate:0 -2%}to{translate:0 2%}}
+ @keyframes turno{
+   0%,42%,100%{visibility:visible;opacity:1;scale:1}
+   50%,92%{visibility:hidden;opacity:0;scale:.93}
+ }
+}
+@media(max-width:540px){
+ #caso .portada-columnas .columnas{width:clamp(214px,34svh,90%);padding:2% 5%}
+ #caso .portada-columnas .atajos{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:14px}
+ #caso .portada-columnas .caso__brandbook{grid-column:1/-1;justify-content:center}
+ #caso .portada-columnas .caso__resumen{font-size:1rem;margin-top:15px}
+ #caso .portada-columnas .caso__hero{gap:14px}
+ #caso .caso__cabeza{padding:78px 5vw 26px}
+ #caso .caso__chips{gap:6px}
+ #caso .caso__chips .chip{font-size:.61rem;letter-spacing:.04em;padding:6px 8px}
+}

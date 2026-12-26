@@ -475,13 +475,13 @@
   function videoteca() { return window.Videoteca ? window.Videoteca.html() : ''; }
 
 
-  /* Portada del proyecto Videos: los pósters apilados dentro de un marco */
+  /* Cada cartel conserva su orientación original. */
   function portadaVideos(p) {
     var V = (window.VIDEOS || []).filter(function (v) { return v.publicado !== false; });
     var n = V.length;
     return '<figure class="pila-videos" aria-label="' + n + (n === 1 ? ' video' : ' videos') + '">' +
       V.slice(0, 3).map(function (v, k) {
-        return '<span class="pila-videos__p" style="--k:' + k + '"><img src="' + esc(v.poster) + '" alt="" loading="lazy" decoding="async"></span>';
+        return '<span class="pila-videos__p" style="--k:' + k + '"><img src="' + esc(v.posterPortada || v.poster) + '" alt="' + esc(v.titulo) + '" loading="eager" decoding="async"></span>';
       }).join('') +
       '<figcaption><span class="pila-videos__play" aria-hidden="true"></span><span>' + n + (n === 1 ? ' video' : ' videos') + '</span></figcaption>' +
     '</figure>';
@@ -499,9 +499,7 @@
   }
 
   /* ---------- Portada en columnas que suben y bajan ---------- */
-  /* Dos columnas de publicaciones que se desplazan sin fin en sentidos
-     opuestos, inclinadas, con un poste de barbería girando detrás.
-     Se activa con portadaEstilo: "columnas". */
+  // Las piezas cambian de turno en cada posición sin cruzar los bordes.
   function columnas(p) {
     var cu = cuentaDe(p), lista = [p.portada].concat(p.collage || []).filter(Boolean);
     var nombre = p.titulo || '';
@@ -511,12 +509,10 @@
     });
     var a = piezas.filter(function (_, i) { return i % 2 === 0; }), b = piezas.filter(function (_, i) { return i % 2 === 1; });
     function col(items, clase) {
-      function copia(oculta) {
-        return '<div class="columnas__copia"' + (oculta ? ' aria-hidden="true" inert' : '') + '>' + items.map(function (it) {
-          return '<div class="columnas__p">' + postIG(it.x, p, cu, '', { desc: it.x.__desc || p.resumen, seccion: it.x.__sec || nombre, k: oculta ? null : it.k }) + '</div>';
-        }).join('') + '</div>';
-      }
-      return '<div class="columnas__col ' + clase + '"><div class="columnas__pista">' + copia(false) + copia(true) + '</div></div>';
+      return '<div class="columnas__col ' + clase + '">' + items.map(function (it, i) {
+        return '<div class="columnas__p" style="grid-area:' + (i%2+1) + '/1">' +
+          postIG(it.x, p, cu, '', { desc: it.x.__desc || p.resumen, seccion: it.x.__sec || nombre, k: it.k }) + '</div>';
+      }).join('') + '</div>';
     }
     return '<div class="columnas" data-grupo>' +
       '<i class="poste" aria-hidden="true"><i></i></i>' +

@@ -382,7 +382,7 @@
         x.target.animate([{opacity:0,translate:'0 42px',scale:'.96'},{opacity:1,translate:'0 0',scale:'1'}],{duration:640,delay:Math.min(i,5)*65,easing:curva,fill:'backwards'});
       });
     },{root:cuerpo});
-    $$('.sec-cab,.ig img,.zona-relatos,.vt__tarjeta,.caso__sig',cuerpo).forEach(function(el){interior.observe(el);});
+    $$('.sec-cab,.caso__seccion .ig img,.zona-relatos,.vt__tarjeta,.caso__sig',cuerpo).forEach(function(el){interior.observe(el);});
   }
 
   function filtrar(hash, mover) {
@@ -497,10 +497,9 @@
       'nutriologa-amparo-valdez':'Combiné fotografías y textos breves para presentar la consulta de nutrición y aclarar mitos sobre alimentación.',
       'videos':'Edité un reel de identidad visual y una introducción para un congreso con animación tipográfica.'
     };
-    var visual = p.brandbook ? '<div class="marca-visual"><img src="'+esc(p.brandbook.portada)+'" alt="'+esc(titulo(p))+'"></div>' : (p.portada && window.Presenta) ? '<div class="caso__visual">' + window.Presenta.collage(p) + '</div>' : '';
+    var visual = (p.portada && window.Presenta) ? '<div class="caso__visual">' + window.Presenta.collage(p) + '</div>' : '';
     var paleta = p.paleta ? ' paleta-hero' : ' t-' + esc(p.tono) + ' obra--tipo';
     var html = '<header class="caso__cabeza' + paleta + (visual ? ' con-visual' : '') + (p.portadaEstilo ? ' portada-' + esc(p.portadaEstilo) : '') + '">' +
-      (p.paleta ? '' : '<div class="obra__portada"></div>') +
       '<div class="caso__hero">' +
         '<div class="caso__textos">' +
           '<div class="caso__chips">' +
@@ -554,9 +553,9 @@
     });
 
     var decs = (p.decisiones || []).filter(function (d) { return d && (d.titulo || typeof d === 'string'); });
-    if (decs.length || p.solucion) {
+    if (decs.length && p.encabezadoDecisiones) {
       html += '<section class="caso__seccion caso__seccion--decisiones">' +
-        cabecera({ encabezado: p.encabezadoDecisiones || { ante: 'Decisiones de diseño', linea1: 'Por qué', linea2: 'se ve así' }, nota: p.solucion }) +
+        cabecera({ encabezado: p.encabezadoDecisiones }) +
         (decs.length ? '<div class="decisiones">' + decs.map(function (d) {
           if (typeof d === 'string') d = { titulo: d, texto: '' };
           return '<article class="decision" data-aparece><h4>' + esc(d.titulo) + '</h4>' + (d.texto ? '<p>' + esc(d.texto) + '</p>' : '') + '</article>';
@@ -564,28 +563,9 @@
       '</section>';
     }
 
-    var rel2 = (p.relacionados || []).map(porSlug).filter(function (k) { return k > -1; });
-    if (rel2.length) {
-      html += '<section class="caso__seccion caso__seccion--relacionados">' +
-        cabecera({ encabezado: { ante: 'Desde la agencia', linea1: 'Clientes que', linea2: 'atendí aquí' }, nota: 'Cada uno tiene su propio caso.', unidad: rel2.length === 1 ? 'caso' : 'casos', piezas: rel2 }) +
-        '<div class="relacionados">' +
-        rel2.map(function (k) {
-          var r = PROYECTOS[k];
-          return '<button type="button" class="relacionado t-' + esc(r.tono) + '" data-ir="' + k + '"><span class="mono">' + esc(r.disciplina) + '</span><strong>' + esc(titulo(r)) +
-            '</strong><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>';
-        }).join('') + '</div></section>';
-    }
-
     if (!vacio(p.proceso)) {
       html += '<section class="caso__seccion"><div class="bloque__cab"><h3 class="bloque__titulo">Proceso</h3></div>' +
         '<div class="galeria c3">' + p.proceso.map(function (x) { return piezaHTML(x, p.slug); }).join('') + '</div></section>';
-    }
-
-    if (!vacio(p.resultados)) {
-      html += '<section class="caso__seccion"><div class="bloque__cab"><h3 class="bloque__titulo">Resultados</h3></div><div class="resultados">' +
-        p.resultados.map(function (r) {
-          return '<div class="resultado"><b>' + esc(r.dato) + '</b><p>' + esc(r.descripcion) + '</p>' + (r.fuente ? '<small>' + esc(r.fuente) + '</small>' : '') + '</div>';
-        }).join('') + '</div></section>';
     }
 
     html += relatos;
