@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="none">
 <path fill="#135af4" d="M0 0H462Q394 77 251 79C144 86 157 147 81 123S129 180 0 233Z"/>
 <ellipse fill="#135af4" cx="248" cy="111" rx="21" ry="7" transform="rotate(-24 248 111)"/>
-<path fill="#9040ff" d="M0 453C73 435 57 555 125 528S195 589 314 600H0ZM1440 112Q1401 127 1394 187T1440 331Z"/>
-<path fill="#135af4" d="M1440 371Q1414 477 1358 454T1285 521C1283 587 1174 531 1144 600H1440Z"/>
+<path fill="#9040ff" d="M1440 112Q1401 127 1394 187T1440 331Z"/>
+
 <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <path stroke="#000" d="M483 144q7 36 55 26l-14 -7m14 7 -9 13M376 424q-45 82 73 86l-21 -17m21 17 -29 13"/>
 <path stroke="#9040ff" d="M1143 182c29 -51 123 -84 135 -38 9 34 -47 37 -24 -1 26 -42 90 -21 89 40"/>
@@ -12,5 +12,5 @@
 <path stroke="#000" d="M1151 299l-21 13m10 -34 -26 4m161 -47 13 -14M114 355l-25 14m32 9 -14 17"/>
 <path stroke="#9348ff" stroke-width="8" d="M284 163q14 -24 29 -2t33 -5 30 -1M1182 432l-17 -34m38 20 5 -48m16 52 23 -27"/>
 </g>
-<path fill="#09090e" d="M23 481l6 2 -4 9 -6 -5M42 532l5 9 5 -4 -2 -7M142 559l9 -3 -2 12"/>
+
 </svg>

@@ -94,14 +94,14 @@
       b.setAttribute('aria-expanded', 'true');
       t.classList.add('abierta');
       c.hidden = false;
-      history.replaceState(null, '', '#caso/videos/' + v.slug);
+      history.replaceState({ficha:true}, '', '#caso/videos/' + v.slug);
       t.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
       if (reproducir) { var video = c.querySelector('video'); var p = video && video.play(); if (p && p.catch) p.catch(function () {}); }
     }
 
     tarjetas.forEach(function (t) {
       t.querySelector('.vt__abrir').addEventListener('click', function () {
-        if (t.classList.contains('abierta')) { cerrar(t); history.replaceState(null, '', '#caso/videos'); }
+        if (t.classList.contains('abierta')) { cerrar(t); history.replaceState({ficha:true}, '', '#caso/videos'); }
         else abrir(t, true);
       });
     });

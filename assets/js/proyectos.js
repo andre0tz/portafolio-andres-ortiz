@@ -216,13 +216,13 @@ window.PROYECTOS = [
     secciones: [
       { titulo: "Redes sociales", tipo: "facebook",
         encabezado: { ante: "Facebook", linea1: "Portada y", linea2: "foto de perfil" },
-        nota: "La portada enmarca el nombre con tres figuras: dos jóvenes en oración, contorneados en naranja y azul, y una al centro con los brazos en alto. Las tiras de papel rasgado la conectan con las publicaciones.",
+        nota: "La portada reúne tres figuras en oración sobre los colores de la marca.",
         piezas: [
           { src: "assets/proyectos/generacion-diferente/portada-facebook.webp", archivo: "portada-facebook.webp", titulo: "Portada de Facebook", alt: "Portada de Facebook de Generación Diferente", formato: "portada" },
           { src: "assets/proyectos/generacion-diferente/perfil-2.webp", archivo: "perfil-2.webp", titulo: "Foto de perfil", alt: "Foto de perfil de Generación Diferente", formato: "cuadrado" } ] },
       { titulo: "Publicaciones", tipo: "feed",
         encabezado: { ante: "Publicaciones para Instagram", linea1: "Se reconoce", linea2: "antes de leerse" },
-        nota: "Cada publicación cumple una función distinta: anunciar una reunión, invitar a un culto o compartir un momento. El negro, el naranja, la letra gastada y la llama al pie hacen que el feed se reconozca a primera vista.",
+        nota: "El negro, el naranja y la letra desgastada conectan las invitaciones con las fotos de los encuentros.",
         piezas: [
           { src: "assets/proyectos/generacion-diferente/post-1.webp", archivo: "post-1.webp", titulo: "Reunión de jóvenes", alt: "Publicación: Reunión de jóvenes", desc: "Collage de papel rasgado con fotografías del público y la fecha en grande. Retoma las tiras rasgadas de la portada de Facebook.", formato: "vertical" },
           { src: "assets/proyectos/generacion-diferente/post-2.webp", archivo: "post-2.webp", titulo: "Culto de jóvenes", alt: "Publicación: Culto de jóvenes", desc: "Invitación directa: título en blanco y naranja, y los datos organizados en tres bloques que se leen de un vistazo.", formato: "vertical" },
@@ -273,7 +273,7 @@ window.PROYECTOS = [
       { titulo: "Publicaciones", tipo: "escaparate",
         encabezado: { ante: "Instagram", linea1: "Del scroll", linea2: "al sillón" },
         unidad: "publicaciones",
-        nota: "Cada publicación cumple un objetivo distinto: llenar la agenda, presentar un servicio, generar interacción, vender, aconsejar o promocionar. En el perfil, dos diseños y una fotografía por fila mantienen el feed ordenado.",
+        nota: "Alterné fotos de cortes con servicios, promociones y consejos para el cuidado de la barba.",
         ayuda: "Toca una publicación en el perfil o en la lista para verla al frente",
         parrilla: [
           { src: "assets/proyectos/the-old-barber/post-7.webp", archivo: "post-7.webp", alt: "Fotografía de barbero trabajando", foto: true },
@@ -307,7 +307,7 @@ window.PROYECTOS = [
         ] },
       { titulo: "Facebook", tipo: "facebook",
         encabezado: { ante: "Facebook", linea1: "La misma marca", linea2: "en otro formato" },
-        nota: "La portada lleva la identidad al formato horizontal: monograma, servicios y la llamada a agendar en amarillo. La foto de perfil pone el monograma sobre la barbería en blanco y negro, para reconocerse aun en tamaño pequeño.",
+        nota: "La portada presenta los servicios y el acceso a citas. El monograma identifica el perfil.",
         piezas: [
           { src: "assets/proyectos/the-old-barber/facebook-portada.webp", archivo: "facebook-portada.webp", titulo: "Portada de Facebook", alt: "Portada de Facebook: cortes, barba y estilo", formato: "horizontal", desc: "Servicios, frase de marca y llamada a la acción en una sola franja horizontal." },
           { src: "assets/proyectos/the-old-barber/facebook-perfil.webp", archivo: "facebook-perfil.webp", titulo: "Foto de perfil", alt: "Foto de perfil con el monograma OB", formato: "cuadrado", desc: "El monograma amarillo sobre fotografía en blanco y negro de la barbería." }
@@ -357,7 +357,7 @@ window.PROYECTOS = [
     secciones: [
       { titulo: "Promociones", tipo: "feed",
         encabezado: { ante: "Promociones de temporada", linea1: "Precios que", linea2: "saltan a la vista" },
-        nota: "En El Buen Fin y Navidad, las ofertas debían entenderse en un segundo. El precio grande y en color de acento se lee primero, después el producto y al final las condiciones.",
+        nota: "En las ofertas de Buen Fin y Navidad, el precio tiene el mayor peso visual.",
         ayuda: "Cada publicación se amplía al seleccionarla",
         piezas: [
           { src: "assets/proyectos/ink-house/promocion-8.webp", archivo: "promocion-8.webp", titulo: "Playeras para parejas personalizadas", alt: "Playeras para parejas personalizadas", formato: "vertical" },
@@ -370,7 +370,7 @@ window.PROYECTOS = [
           { src: "assets/proyectos/ink-house/promocion-7.webp", archivo: "promocion-7.webp", titulo: "Tarjetas de presentación, versión Buen Fin", alt: "Tarjetas de presentación, versión Buen Fin", formato: "vertical" } ] },
       { titulo: "Carruseles para redes", tipo: "carruseles",
         encabezado: { ante: "Carruseles de diseño gráfico", linea1: "Ideas que", linea2: "se deslizan" },
-        nota: "Cada carrusel conecta una fecha conmemorativa con el diseño gráfico, con el estilo de caricatura de la agencia y frases con palabras resaltadas.",
+        nota: "Ilustraciones y frases breves conectan las fechas conmemorativas con el diseño gráfico.",
         ayuda: "Cada carrusel se desliza como en Instagram",
         carruseles: [
         { titulo: "Comunicólogos", desc: "Felicitación por el día del comunicólogo que pasa del humor al reconocimiento: sin comunicólogos no hay marcas ni medios.", piezas: [
@@ -394,7 +394,7 @@ window.PROYECTOS = [
       ] },
       { titulo: "Apps digitales", tipo: "escenario",
         encabezado: { ante: "Campaña de apps para negocios", linea1: "Del antojo", linea2: "al pedido" },
-        nota: "Para lanzar el servicio de apps para negocios, la campaña lo aterrizó en un caso concreto: un restaurante. La primera pieza presenta la idea y las otras dos muestran qué ganan el negocio y su cliente. La interfaz es una maqueta existente.",
+        nota: "Usé el ejemplo de un restaurante para mostrar cómo funciona una app para negocios.",
         ayuda: "Avanza con deslizamiento o con las flechas; la pieza central se amplía al seleccionarla",
         piezas: [
           { src: "assets/proyectos/ink-house/apps-1.webp", archivo: "apps-1.webp", titulo: "Haz que tus clientes pidan con solo un clic", alt: "Haz que tus clientes pidan con solo un clic", formato: "vertical" },
@@ -402,7 +402,7 @@ window.PROYECTOS = [
           { src: "assets/proyectos/ink-house/apps-3.webp", archivo: "apps-3.webp", titulo: "Beneficios para tus clientes", alt: "Beneficios para tus clientes", formato: "vertical" } ] },
       { titulo: "Invitaciones digitales", tipo: "abanico",
         encabezado: { ante: "Lanzamiento de invitaciones digitales", linea1: "Un paquete", linea2: "para cada fiesta" },
-        nota: "Las invitaciones digitales se presentaron como una opción práctica frente a la impresa. Cada pieza muestra una invitación de ejemplo en un celular, y los íconos resumen lo que incluye cada paquete.",
+        nota: "Mostré las invitaciones en un celular para que se apreciaran sus funciones interactivas.",
         ayuda: "Los cuatro paquetes se despliegan al pasar el cursor o al deslizar",
         piezas: [
           { src: "assets/proyectos/ink-house/invitaciones-1.webp", archivo: "invitaciones-1.webp", titulo: "Paquete Elite", alt: "Paquete Elite", formato: "vertical" },
@@ -445,7 +445,7 @@ window.PROYECTOS = [
     secciones: [
       { titulo: "Publicaciones", tipo: "feed",
         encabezado: { ante: "Publicaciones para el feed", linea1: "Lo que vive", linea2: "en el feed" },
-        nota: "Las publicaciones explican el procedimiento paso a paso: qué es, por qué se hace y quién puede ser candidato. Las promociones del Buen Fin conservan la misma estructura para reconocerse como parte de la cuenta.",
+        nota: "La serie explica en qué consiste la cirugía y quién puede ser candidato.",
         ayuda: "Cada publicación se amplía al seleccionarla",
         piezas: [
           { src: "assets/proyectos/blefaroplastia-pachuca/publicacion-1.webp", archivo: "publicacion-1.webp", titulo: "¿Por qué hacerse una blefaroplastia?", alt: "¿Por qué hacerse una blefaroplastia?", formato: "vertical" },

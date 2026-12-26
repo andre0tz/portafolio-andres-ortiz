@@ -27,6 +27,14 @@
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
+  // Evitar que el navegador y los filtros restauren dos posiciones distintas.
+  if ('scrollRestoration' in history) history.scrollRestoration='manual';
+  const entrada=performance.getEntriesByType('navigation')[0];
+  const volverDelManual = document.referrer.includes('/brandbook/') && location.hash==='#branding';
+  const recargaInicio = entrada?.type==='reload' && !/^#(caso|video)\//.test(location.hash);
+  if (recargaInicio || volverDelManual || (entrada?.type==='back_forward' && history.state?.manual)) {
+    history.replaceState(null,'',location.pathname+location.search);
+  }
   /* Tema antes de pintar, para evitar parpadeo */
   (function () {
     var d = document.documentElement, t = null;
@@ -37,8 +45,9 @@
     if (/[?&]pendientes\b/.test(location.search)) d.classList.add('ver-pendientes');
   })();
 </script>
-<link rel="stylesheet" href="assets/css/estilos.css?v=ondas5">
-<link rel="stylesheet" href="assets/css/galeria.css?v=ondas5">
+<link rel="stylesheet" href="assets/css/estilos.css?v=ritmo6">
+<link rel="stylesheet" href="assets/css/galeria.css?v=ritmo6">
+<link rel="stylesheet" href="assets/css/ritmo.css?v=ritmo6">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -88,7 +97,8 @@
 <main id="contenido">
 
 <!-- ============ PORTADA ============ -->
-<section class="inicio" id="inicio" aria-labelledby="nombre">
+<section class="inicio" tabindex="-1" id="inicio" aria-labelledby="nombre">
+  <div aria-hidden="true" class="formas"><i></i><i></i></div>
   <p class="hola">Hola, soy</p>
   <h1 id="nombre">Andres Ortiz</h1>
   <svg class="trazo" viewBox="0 0 500 36" aria-hidden="true"><path fill="#42b4ff" d="M0 31Q205 -8 500 5L478 8L496 11Q232 9 10 36L29 30Z"/></svg>
@@ -100,6 +110,7 @@
   </div>
 </section>
 <section id="proyectos" aria-labelledby="galeria">
+  <div class="ondas" aria-hidden="true"><i></i><i></i></div>
   <div class="categorias">
     <h2 id="galeria">Mis proyectos</h2>
     <nav aria-label="Filtrar por servicio">
@@ -113,12 +124,14 @@
 </section>
 
 <section id="sobre-mi" aria-labelledby="bio">
+  <div class="ondas" aria-hidden="true"><i></i><i></i></div>
   <div class="perfil-nav">
     <h2 id="bio">Sobre mí</h2>
     <div id="pestanas" role="tablist" aria-label="Perfil profesional">
       <button role="tab" id="mi" aria-controls="perfil" aria-selected="true">Perfil</button>
       <button role="tab" id="mis" aria-controls="habilidades" aria-selected="false" tabindex="-1">Habilidades</button>
       <button role="tab" id="ruta" aria-controls="trayectoria" aria-selected="false" tabindex="-1">Trayectoria</button>
+      <button role="tab" id="estudios" aria-controls="formacion" aria-selected="false" tabindex="-1">Formación académica</button>
     </div>
   </div>
   <div id="paneles">
@@ -131,7 +144,7 @@
     <div class="bio">
       <h3>De la marca <em>a la pantalla.</em></h3>
       <p>Soy Andres. Diseño identidades y las llevo a publicaciones, historias y reels. Trabajo en redes desde 2023 y hoy gestiono cinco cuentas de refaccionarias en Grupo Refaccionario Moncar.</p>
-      <details id="formacion"><summary>Formación académica</summary><ul></ul></details>
+
       <a class="btn principal" id="btnCV" href="#" hidden>Descargar CV <svg aria-hidden="true"><use href="#i-abajo"/></svg></a>
     </div>
   </div>
@@ -142,9 +155,14 @@
   <div role="tabpanel" id="trayectoria" aria-labelledby="ruta" tabindex="0" hidden>
     <ol id="listaTrayectoria"></ol>
   </div>
+  <div role="tabpanel" id="formacion" hidden aria-labelledby="estudios" tabindex="0">
+    <div class="periodo" aria-hidden="true"><span>2020</span><svg viewBox="0 0 64 60"><path d="M6 7Q18 45 57 48L43 31M57 48L34 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg><span>2024</span></div>
+    <ul></ul>
+  </div>
   </div>
 </section>
 <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="ondas" aria-hidden="true"><i></i><i></i></div>
   <div class="contacto__grid">
     <div>
       <h2 id="contacto-titulo">¿Qué tienes <em>en mente?</em></h2>
@@ -181,6 +199,7 @@
   <div class="pasos">
     <button id="anterior" aria-label="Proyecto anterior">←</button>
     <button id="siguiente" aria-label="Proyecto siguiente">→</button>
+    <button id="cerrarCaso" aria-label="Cerrar proyecto">×</button>
   </div>
   <div class="caso__cuerpo" id="casoCuerpo"></div>
   <div class="visor" id="visor" role="dialog" aria-modal="true" aria-labelledby="visorTitulo" hidden>
@@ -201,11 +220,11 @@
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="assets/js/miniaturas.js?v=ondas5"></script>
-<script src="assets/js/proyectos.js?v=ondas5"></script>
-<script src="assets/js/videos.js?v=ondas5"></script>
-<script src="assets/js/videoteca.js?v=ondas5"></script>
-<script src="assets/js/presentaciones.js?v=ondas5"></script>
-<script src="assets/js/main.js?v=ondas5"></script>
+<script src="assets/js/miniaturas.js?v=ritmo6"></script>
+<script src="assets/js/proyectos.js?v=ritmo6"></script>
+<script src="assets/js/videos.js?v=ritmo6"></script>
+<script src="assets/js/videoteca.js?v=ritmo6"></script>
+<script src="assets/js/presentaciones.js?v=ritmo6"></script>
+<script src="assets/js/main.js?v=ritmo6"></script>
 </body>
 </html>

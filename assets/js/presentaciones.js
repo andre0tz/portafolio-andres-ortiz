@@ -6,8 +6,7 @@
                   columnas desfasadas que se mueven a distinta velocidad.
    - "escenario"  Publicaciones en marcos de Instagram que pasan en un
                   carrusel con profundidad. Admite capítulos.
-   - "historias"  Historias dentro de un teléfono que las reproduce,
-                  con vista de Instagram o de Facebook.
+   - "historias"  Carrusel en perspectiva con visor ampliable.
    - "carruseles" Carruseles de Instagram que se deslizan.
    - (sin tipo)   Galería normal (la pinta main.js).
 
@@ -220,91 +219,82 @@
     });
   }
 
-  /* ---------- Historias en teléfono ---------- */
-  /* Sticker de preguntas (como el de Instagram) colocado en una zona libre
-     de cada historia. Va dentro de la historia, así se ve en ambas vistas. */
-  function sticker(x, cu, k) {
-    var st = x.sticker;
-    if (!st || !st.texto) return '';
-    return '<div class="sticker' + (k === 0 ? ' activa' : '') + '" data-sticker="' + k + '" aria-hidden="true" style="--x:' + st.x + '%;--y:' + st.y + '%;--w:' + st.w + '%;--s:' + (st.escala || 1) + '">' +
-      '<span class="sticker__avatar">' + avatar(cu, 'sticker__foto') + '</span>' +
-      '<span class="sticker__cab">' + esc(st.texto) + '</span>' +
-      '<span class="sticker__campo">Escribe algo…</span>' +
-    '</div>';
+  /* Historias: índice circular, archivos originales y visor común. */
+  function historias(s) {
+    var piezas=s.piezas.filter(function(x){return x.src;});
+    if(!piezas.length) return '';
+    return '<div class="perspectiva" data-historias role="region" aria-roledescription="carrusel" aria-label="Historias">'+
+      '<div class="perspectiva__cab"><h3>Historias</h3><span>Desliza para explorar</span></div>'+
+      '<div class="perspectiva__pista">'+piezas.map(function(x,k){
+        return '<button type="button" class="relato" '+datos(x,'','Historias',k)+'>'+
+          '<img alt="'+esc(x.alt)+'" draggable="false" loading="lazy" decoding="async" width="1080" height="1920" src="'+esc(x.src)+'"></button>';
+      }).join('')+'</div>'+
+      '<div class="perspectiva__pie"><button aria-label="Historia anterior">←</button>'+
+      '<div aria-live="polite" aria-atomic="true"><small></small><strong></strong></div>'+
+      '<button aria-label="Historia siguiente">→</button></div></div>';
   }
-
-  function historias(s, p) {
-    var cu = cuentaDe(p), con = s.piezas.filter(function (x) { return x.src; });
-    if (!con.length) return null;
-    return '<div class="historias" data-historias data-plataforma="ig">' +
-      '<div class="historias__mini" aria-label="Historias">' + con.map(function (x, k) {
-        return '<button type="button" data-ir-historia="' + k + '" aria-label="Ver historia ' + (k + 1) + '"' + (k === 0 ? ' aria-current="true"' : '') + '><img src="' + esc(x.src) + '" alt="" loading="lazy" decoding="async"></button>';
-      }).join('') + '</div>' +
-      '<div class="telefono">' +
-        '<div class="telefono__estado" aria-hidden="true"><span>9:41</span><i class="telefono__isla"></i><span class="telefono__senal"><b></b><b></b><b></b></span></div>' +
-        '<div class="historia__ui" aria-hidden="true">' +
-          '<div class="historia__progreso">' + con.map(function () { return '<span class="seg"><i></i></span>'; }).join('') + '</div>' +
-          '<div class="historia__cab">' + avatar(cu, 'historia__avatar') + '<b>' + esc(cu.nombre) + '</b>' + icono('i-ig-mas', 'ico historia__mas') + '</div>' +
-        '</div>' +
-        '<div class="historia__marco">' +
-          con.map(function (x, k) { return '<img class="historia__img' + (k === 0 ? ' activa' : '') + '" src="' + esc(x.src) + '" alt="' + esc(x.alt) + '"' + datos(x, s.nota, (s.encabezado && s.encabezado.ante) || s.titulo, k) + (k ? ' loading="lazy"' : '') + ' decoding="async">'; }).join('') +
-          con.map(function (x, k) { return sticker(x, cu, k); }).join('') +
-          '<button type="button" class="historia__zona historia__zona--prev" data-paso="-1" aria-label="Historia anterior"></button>' +
-          '<button type="button" class="historia__zona historia__zona--next" data-paso="1" aria-label="Historia siguiente"></button>' +
-        '</div>' +
-        '<div class="historia__barra" aria-hidden="true">' +
-          '<span class="historia__campo solo-ig">Enviar mensaje</span>' + icono('i-ig-corazon', 'ico solo-ig') + icono('i-ig-enviar', 'ico solo-ig') +
-          '<span class="historia__campo solo-fb">Responder…</span><span class="historia__reac solo-fb"><i class="r-like">' + icono('i-fb-like') + '</i><i class="r-love">' + icono('i-ig-corazon') + '</i></span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="historias__panel">' +
-        '<p class="historias__etq">Ver como</p>' +
-        '<div class="segmentado" role="group" aria-label="Ver como">' +
-          '<button type="button" data-plat="ig" aria-pressed="true">Instagram</button>' +
-          '<button type="button" data-plat="fb" aria-pressed="false">Facebook</button>' +
-        '</div>' +
-        '<div class="historias__ctrl">' +
-          '<button type="button" class="redondo" data-pausa aria-label="Pausar">' + icono('i-pausa', 'ico ico-pausa') + icono('i-play', 'ico ico-play') + '</button>' +
-          '<button type="button" class="enlace-mono" data-ampliar>Ver en grande</button>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }
-
   function iniciarHistorias(el) {
-    var imgs = $$('.historia__img', el), segs = $$('.seg', el), minis = $$('[data-ir-historia]', el), n = imgs.length, actual = 0;
-    var pausa = $('[data-pausa]', el);
-    function ir(k) {
-      actual = (k + n) % n;
-      imgs.forEach(function (im, i) { im.classList.toggle('activa', i === actual); });
-      $$('.sticker', el).forEach(function (sk) { sk.classList.toggle('activa', Number(sk.dataset.sticker) === actual); });
-      segs.forEach(function (sg, i) { sg.classList.remove('activa'); sg.classList.toggle('hecha', i < actual); });
-      void segs[actual].offsetWidth;
-      segs[actual].classList.add('activa');
-      minis.forEach(function (m, i) { if (i === actual) m.setAttribute('aria-current', 'true'); else m.removeAttribute('aria-current'); });
-    }
-    segs.forEach(function (sg) { $('i', sg).addEventListener('animationend', function () { if (sg.classList.contains('activa')) ir(actual + 1); }); });
-    $$('[data-paso]', el).forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); ir(actual + Number(b.dataset.paso)); }); });
-    minis.forEach(function (m) { m.addEventListener('click', function () { ir(Number(m.dataset.irHistoria)); }); });
-    $$('[data-plat]', el).forEach(function (b) {
-      b.addEventListener('click', function () {
-        el.dataset.plataforma = b.dataset.plat;
-        $$('[data-plat]', el).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var pista=$('.perspectiva__pista',el), fotos=$$('.relato',el), n=fotos.length;
+    var actual=0, inicio=null, ignorar=false;
+    function pintar(indice) {
+      actual=(indice+n)%n;
+      fotos.forEach(function(f,k){
+        var d=(k-actual+n)%n;
+        if(d>n/2) d-=n;
+        var distancia=Math.abs(d), lado=Math.sign(d);
+        f.style.setProperty('--lado',lado);
+        f.style.setProperty('--lugar',lado*[0,.92,1.66,2.4][Math.min(distancia,3)]);
+        f.style.setProperty('--escala',[1,.78,.59,.42][Math.min(distancia,3)]);
+        f.style.zIndex=String(5-distancia);
+        f.classList.toggle('central',!d);
+        f.classList.toggle('lejos',distancia>2);
+        f.tabIndex=d?-1:0;
+        f.setAttribute('aria-hidden',String(distancia>2));
+        f.setAttribute('aria-label',(d?'Seleccionar: ':'Ampliar: ')+f.dataset.titulo);
       });
-    });
-    pausa.addEventListener('click', function () {
-      var p = el.classList.toggle('pausado');
-      pausa.setAttribute('aria-label', p ? 'Reproducir' : 'Pausar');
-    });
-    $('[data-ampliar]', el).addEventListener('click', function (e) {
-      if (window.abrirVisorLista) window.abrirVisorLista(imgs.map(function (im) { return Object.assign({}, im.dataset); }), actual, e.currentTarget);
-    });
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (en) { el.classList.toggle('fuera', !en[0].isIntersecting); }, { threshold: .35 });
-      io.observe(el); limpiezas.push(function () { io.disconnect(); });
+      $('small',el).textContent=dos(actual+1)+' / '+dos(n);
+      $('strong',el).textContent=fotos[actual].dataset.titulo;
     }
-    if (reducir) el.classList.add('pausado');
-    ir(0);
+    function ampliar(){
+      window.abrirVisorLista(fotos.map(function(f){return Object.assign({},f.dataset);}),actual,fotos[actual]);
+    }
+    fotos.forEach(function(f,k){
+      f.onclick=function(e){
+        if(ignorar && e.detail) return;
+        if(k===actual) ampliar(); else pintar(k);
+      };
+    });
+    $$('.perspectiva__pie button',el).forEach(function(b,i){b.onclick=function(){pintar(actual+(i?1:-1));};});
+    el.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+      e.preventDefault();
+      pintar(actual+(e.key==='ArrowRight'?1:-1));
+      if(pista.contains(e.target)) fotos[actual].focus({preventScroll:true});
+    });
+    pista.onpointerdown=function(e){
+      if(!e.isPrimary || e.button!==0) return;
+      inicio={x:e.clientX,y:e.clientY,id:e.pointerId};
+      ignorar=false;
+    };
+    pista.onpointermove=function(e){
+      if(!inicio || inicio.id!==e.pointerId) return;
+      var dx=e.clientX-inicio.x;
+      if(!ignorar && (Math.abs(dx)<7 || Math.abs(dx)<Math.abs(e.clientY-inicio.y))) return;
+      ignorar=true;
+      pista.setPointerCapture(e.pointerId);
+      pista.classList.add('arrastrando');
+      if(!reducir) pista.style.setProperty('--avance',Math.max(-90,Math.min(90,dx*.56))+'px');
+    };
+    function soltar(e){
+      if(!inicio || inicio.id!==e.pointerId) return;
+      var dx=e.clientX-inicio.x;
+      pista.classList.remove('arrastrando');
+      pista.style.removeProperty('--avance');
+      if(ignorar && e.type==='pointerup' && Math.abs(dx)>30) pintar(actual+(dx<0?1:-1));
+      inicio=null;
+    }
+    pista.onpointerup=pista.onpointercancel=soltar;
+    pintar(0);
   }
 
   /* ---------- Carruseles de Instagram ---------- */

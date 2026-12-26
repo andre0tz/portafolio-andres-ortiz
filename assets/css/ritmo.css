@@ -1,0 +1,136 @@
+/* Las olas comparten el lienzo de la página, sin recortes entre secciones. */
+main{overflow:clip;isolation:isolate;--pulso:cubic-bezier(.18,.8,.22,1)}
+.inicio{overflow:visible;outline:none}
+#proyectos:before,#sobre-mi:after,#contacto:before{display:none}
+.formas,.ondas{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.formas i,.ondas i,.zona-relatos:before,.zona-relatos:after{
+  position:absolute;width:22vw;height:15vw;left:0;bottom:-4.6vw;
+  background:url(../perfil/ola.svg) center/100% 100% no-repeat;
+  translate:var(--dx,0px) var(--dy,0px)
+}
+.formas i+ i,.ondas i+i,.zona-relatos:after{left:auto;right:0;background-image:url(../perfil/ola-azul.svg);height:21vw;bottom:-5vw}
+.formas i{left:-2vw;width:24vw;transition:translate .45s ease-out}
+.formas i+i{right:-2vw}
+#proyectos{padding-top:calc(6vw + 30px)}
+.ondas{left:calc(50% - 50vw);right:calc(50% - 50vw)}
+.ondas i{width:14vw;left:-10.3vw;height:11vw;bottom:31%;rotate:23deg}
+.ondas i+i{width:16vw;right:-5vw;bottom:-4vw;height:10vw;rotate:9deg}
+#sobre-mi,#contacto{padding-top:calc(5vw + 32px)}
+#sobre-mi .ondas i:first-child{bottom:-4vw;left:-2vw;width:18vw;height:9vw;rotate:-8deg}
+#sobre-mi .ondas i+i{bottom:25%;right:-12vw;rotate:-26deg}
+#contacto .ondas i:first-child{bottom:2%;rotate:-35deg;left:-9vw}
+#contacto .ondas i+i{bottom:-2vw;right:-8vw;rotate:25deg}
+#nombre>span{display:inline-block;overflow:clip;overflow-clip-margin:.11em;vertical-align:bottom;white-space:nowrap}
+#nombre span span{display:inline-block}
+#servicios{position:relative;perspective:1350px}
+#servicios .obra{transform-origin:top left;transition:transform .38s,rotate .35s,box-shadow .35s}
+.categorias nav{position:relative;isolation:isolate}
+.categorias nav:before,#pestanas:before{
+  content:"";position:absolute;inset:0 auto auto 0;z-index:-1;border-radius:36px;
+  background:var(--azul);width:var(--w);height:var(--h,44px);
+  transform:translate(var(--x),var(--y));transition:transform .5s var(--pulso),width .45s var(--pulso)
+}
+.categorias [aria-current=true]{background:transparent}
+#formacion:not([hidden]){display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:4vw;padding:2rem 0}
+.periodo{display:flex;align-items:center;justify-content:space-around;font:5.7vw/1 var(--pincel);letter-spacing:-.055em;rotate:-5deg;color:var(--tinta)}
+.periodo span:nth-child(2){color:var(--taller);font-family:var(--f-texto)}
+#formacion ul{margin:0;padding:0}
+#formacion li{gap:10px}
+#formacion b{font:400 clamp(1.8rem,3vw,3.2rem)/1.1 var(--f-script)}
+#formacion .formacion__estado{justify-self:start;border-radius:24px;padding:7px 15px;background:var(--azul);font-weight:700;color:black!important}
+#caso :is(.caso__cabeza,.caso__seccion,.fichas,.vitrina__lista,.vitrina__item,.vt__decisiones li,.caso__sig,.puente){border:none}
+#caso .caso__resumen{max-width:49ch;text-wrap:pretty}
+#caso :is(.paleta-gdi,.paleta-barber) :is(.caso__titulo,.sec-cab__titulo){
+  font:400 clamp(2.4rem,5vw,5.6rem)/1 Anton,sans-serif;letter-spacing:.005em;text-transform:uppercase
+}
+#caso .paleta-barber :is(.caso__firma,.sec-cab__titulo .l2>span){
+  font:400 1.18em/1 "Great Vibes",cursive;letter-spacing:0;text-transform:none;color:var(--tinta)
+}
+#caso .paleta-barber .sec-cab__titulo .l2{overflow:visible}
+/* Perspectiva de historias. La medida maestra controla también la altura de la pista. */
+.zona-relatos{position:relative;overflow:clip;min-height:99svh;display:grid;align-content:center;isolation:isolate;scroll-margin-top:0;padding:clamp(72px,10svh,108px) 0 26px;background:var(--bg);color:var(--fg)}
+.zona-relatos:before,.zona-relatos:after{content:"";width:18vw;height:12vw;z-index:-1;bottom:1vw;left:-4vw;rotate:10deg}
+.zona-relatos:after{left:auto;right:-3vw;bottom:1vw;height:14vw;rotate:22deg}
+.perspectiva{--foto:min(22.8vw,35svh,420px);width:min(100%,1740px);margin-inline:auto;position:relative}
+.perspectiva__cab,.perspectiva__pie{display:flex;align-items:center;justify-content:space-between;margin-inline:5%}
+.perspectiva__cab h3{font:400 clamp(2.6rem,6vw,6rem)/1 var(--pincel);margin:0;letter-spacing:-.05em;text-transform:uppercase;position:relative}
+.perspectiva__cab h3:after{content:"";position:absolute;width:100%;height:6px;bottom:-5px;left:0;background:var(--tinta);border-radius:90% 10%;rotate:-4deg}
+.perspectiva__cab span{font:clamp(1rem,1.9vw,2rem) var(--f-script);color:var(--tinta);rotate:-6deg;margin-right:5%}
+.perspectiva__cab span:after{content:" ⤻";color:var(--fg);font:1.7em/1 sans-serif}
+.perspectiva__pista{position:relative;height:calc(var(--foto)*16/9);touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.relato{
+  position:absolute;left:50%;top:50%;width:var(--foto);aspect-ratio:9/16;overflow:hidden;border-radius:12px;
+  background:var(--bg);box-shadow:0 10px 36px #0003;padding:0;cursor:pointer;
+  transform:translate(-50%,-50%) translateX(calc(var(--lugar)*100% + var(--avance,0px))) perspective(calc(var(--foto)*3.6)) rotateY(calc(var(--lado)*-25deg)) scale(var(--escala));
+  transition:transform .64s cubic-bezier(.17,.8,.22,1),opacity .4s,visibility .4s,scale .32s
+}
+.relato img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.relato.central{cursor:zoom-in}
+.relato.lejos{visibility:hidden;opacity:0;pointer-events:none}
+.arrastrando .relato{transition:none;cursor:grabbing}
+.perspectiva__pie{justify-content:center;gap:20px;margin-top:14px}
+.perspectiva__pie div{width:min(46vw,310px);text-align:center}
+.perspectiva__pie small{display:block;font:700 .8rem var(--f-mono);color:var(--tinta)}
+.perspectiva__pie strong{font:600 clamp(.8rem,1.2vw,1.1rem) var(--f-texto)}
+.perspectiva__pie button{height:48px;width:48px;border-radius:100%;border:1px solid var(--borde);font-size:1.5rem}
+.perspectiva__pie button:last-child{background:var(--azul);color:black;border:none}
+@media(max-width:760px){
+ #pestanas{width:100%;display:grid;grid-template-columns:1fr 1.3fr;border-radius:26px}
+ #pestanas button{justify-content:center;padding:0 3px}
+ #formacion:not([hidden]){grid-template-columns:1fr;gap:30px;text-align:center}
+ .periodo{font-size:11vw;justify-content:center;gap:6vw}
+ #formacion .formacion__estado{justify-self:center}
+ .perspectiva{--foto:min(54vw,33svh)}
+ .perspectiva__cab{margin-bottom:26px}
+ .perspectiva__cab h3{font-size:8.6vw}
+ .perspectiva__cab span{font-size:4vw;margin:0}
+ .perspectiva__pie{gap:8px}
+ .formas i{height:18vw;bottom:-7vw}
+ .formas i+i{height:21vw;bottom:-7vw}
+ #proyectos{padding-top:calc(9vw + 30px)}
+ .ondas i+i{right:-7vw}
+ .relato{border-radius:7px}
+}
+@keyframes tintaArriba{from{transform:translateY(135%) rotate(15deg) scaleY(.6)}65%{transform:translateY(-6%) rotate(-2deg) scaleY(1.06)}to{transform:none}}
+@keyframes trazar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes aparecer{from{opacity:0;translate:0 20px;filter:blur(4px)}}
+@keyframes oleaje{from{transform:scale(.97,1.02) skewY(-3deg)}to{transform:scale(1.07,.94) skewY(3deg)}}
+@media(prefers-reduced-motion:no-preference){
+ #nombre span span{animation:tintaArriba .77s cubic-bezier(.2,.78,.24,1) calc(.14s + var(--i)*.052s) backwards}
+ .hola,.rol,.intro,.botones{animation:aparecer .68s var(--pulso) backwards}
+ .rol{animation-delay:.67s}.intro{animation-delay:.76s}.botones{animation-delay:.85s}
+ .inicio .trazo{animation:trazar .67s var(--pulso) .64s backwards}
+ .formas i,.ondas i{animation:oleaje 6s ease-in-out infinite alternate;transform-origin:left}
+ .formas i+i,.ondas i+i{animation-duration:8s;animation-delay:-5s;transform-origin:right}
+ .tema svg,.ficha-obra h3,.ficha-obra span,.obra__portada img,.muestras,.caso__volver,.perspectiva__pie button,.atajos>*{transition:scale .4s,translate .4s,rotate .38s,background .3s}
+ .tema:hover svg{rotate:32deg}
+ .obra:hover .ficha-obra h3{translate:4px -2px}
+ .obra:hover .ficha-obra span{translate:4px 0}
+ .obra:hover :is(.obra__portada img,.muestras){scale:1.05}
+ :is(.caso__volver,.atajos>*,.perspectiva__pie button):hover{scale:1.07}
+ .categorias a,#pestanas button{transition:translate .23s,color .25s,box-shadow .25s}
+ .categorias a:hover,#pestanas button:hover{translate:0 -2px}
+ :is(button,a):active:not(.relato){scale:.96}
+ #menu.abierto a{animation:aparecer .42s ease-out backwards}
+ #menu a:nth-child(2){animation-delay:.05s}
+ #menu a:nth-child(3){animation-delay:.1s}
+ #menu a:nth-child(4){animation-delay:.15s}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+#servicios{align-content:start}
+#contacto{background:transparent;overflow:visible}
+.periodo svg{width:.88em;color:var(--taller)}
+#cerrarCaso{background:var(--azul);color:black;font:32px/1 sans-serif}
+.pasos button{transition:scale .24s,background .24s}
+.pasos button:hover{scale:1.08}
+@media(min-width:761px){
+ .perspectiva__pie small{position:absolute;left:6%;top:19%;letter-spacing:.12em}
+ .perspectiva__pista:after{content:"✧";font:clamp(24px,3vw,52px)/1 var(--f-script);position:absolute;top:0;left:calc(50% + var(--foto)*.55);color:var(--tinta);rotate:14deg}
+}
+@media(max-width:760px){
+ .zona-relatos{min-height:94svh;padding-bottom:80px}
+ #sobre-mi .ondas i+i{right:-14vw}
+ .formas i{translate:0 clamp(-8px,var(--dy,0px),8px)}
+}
