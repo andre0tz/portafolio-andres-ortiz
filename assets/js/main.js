@@ -44,6 +44,7 @@
   /* ---------- Tema ---------- */
   var btnTema = $('#tema');
   function pintarTema() {
+    document.querySelector('meta[name=theme-color]').content = raiz.dataset.theme === 'oscuro' ? '#000000' : '#ffffff';
     var oscuro = raiz.dataset.theme === 'oscuro';
     btnTema.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
   }
@@ -53,18 +54,6 @@
     pintarTema();
   });
   pintarTema();
-  // Si la persona no eligió un tema, la página sigue el modo claro u oscuro del dispositivo
-  var mqOscuro = window.matchMedia('(prefers-color-scheme: dark)');
-  function alCambiarSistema(e) {
-    var elegido = null;
-    try { elegido = localStorage.getItem('tema'); } catch (err) {}
-    if (elegido) return;
-    raiz.dataset.theme = e.matches ? 'oscuro' : 'claro';
-    pintarTema();
-  }
-  if (mqOscuro.addEventListener) mqOscuro.addEventListener('change', alCambiarSistema);
-  else if (mqOscuro.addListener) mqOscuro.addListener(alCambiarSistema);
-
   /* ---------- Navegación ---------- */
   var nav = $('#nav'), menu = $('#menu'), hamb = $('#hamburguesa');
   function alScroll() { nav.classList.toggle('nav--solida', window.scrollY > 12); }
@@ -100,7 +89,7 @@
         enlaces.forEach(function (a) { a.classList.toggle('activo', a.dataset.seccion === en.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['branding', 'redes', 'video', 'sobre-mi', 'contacto'].forEach(function (id) {
+    ['inicio', 'proyectos', 'sobre-mi', 'contacto'].forEach(function (id) {
       var s = document.getElementById(id); if (s) ioSeccion.observe(s);
     });
   }
@@ -114,30 +103,51 @@
   if (PERFIL.telefono) $$('[data-perfil-href="tel"]').forEach(function (a) { a.href = 'tel:' + PERFIL.telefono; });
   $('#anio').textContent = new Date().getFullYear();
 
-  if (PERFIL.foto) {
-    var img = new Image();
-    img.alt = 'Retrato de ' + (PERFIL.nombre || 'Andres Ortiz');
-    img.decoding = 'async';
-    img.src = PERFIL.foto;
-    var foto = $('#heroFoto'); foto.innerHTML = ''; foto.appendChild(img);
-  }
   if (PERFIL.cv) { var cv = $('#btnCV'); cv.href = PERFIL.cv; cv.setAttribute('download', ''); cv.hidden = false; }
-  if (PERFIL.herramientas && PERFIL.herramientas.length) {
-    var h = $('#herramientas');
-    $('ul', h).innerHTML = PERFIL.herramientas.map(function (t) {
-      if (typeof t === 'string') t = { nombre: t };
-      return '<li>' + esc(t.nombre) + (t.nivel ? ' <small>' + esc(t.nivel) + '</small>' : '') + '</li>';
-    }).join('');
-    h.hidden = false;
+  var tabs = $$('#pestanas button');
+  function activar(tab) {
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', String(t === tab));
+      t.tabIndex = t === tab ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab;
+    });
   }
-  if (PERFIL.habilidades && PERFIL.habilidades.length) {
-    var hb = $('#habilidades');
-    $('.habilidades__grupos', hb).innerHTML = PERFIL.habilidades.map(function (g) {
-      return '<div class="habilidades__grupo"><h4>' + esc(g.grupo) + '</h4><ul>' +
-        g.lista.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
-    }).join('');
-    hb.hidden = false;
-  }
+  tabs.forEach(function (tab, i) {
+    tab.onclick = function () { activar(tab); };
+    tab.onkeydown = function (ev) {
+      var destino = {ArrowLeft:i+2, ArrowRight:i+1, Home:0, End:2}[ev.key];
+      if (destino == null) return;
+      ev.preventDefault();
+      var otro = tabs[destino % tabs.length];
+      activar(otro);
+      otro.focus();
+    };
+  });
+  $('#competencias').innerHTML = PERFIL.habilidades.map(function (grupo,i) {
+    return '<details name="competencia" '+ (i ? '' : 'open') +'><summary>'+esc(grupo.grupo)+'</summary><ul>'+
+      grupo.lista.map(function (x) { return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></details>';
+  }).join('');
+  var usos = {
+    Illustrator:['Ai','Logotipos y gráficos vectoriales'],
+    Photoshop:['Ps','Retoque y composición de imágenes'],
+    Affinity:['Af','Diseño gráfico y edición de imágenes'],
+    Lightroom:['Lr','Revelado y color fotográfico'],
+    Canva:['Ca','Plantillas y piezas para redes'],
+    'Premiere Pro':['Pr','Edición de video'],
+    CapCut:['Cc','Montaje de reels y subtítulos']
+  };
+  PERFIL.herramientas.forEach(function (app, i) {
+    var datos = usos[app.nombre] || [app.nombre.slice(0,2),app.nombre];
+    var btn = document.createElement('button');
+    btn.innerHTML = '<b aria-hidden="true">'+esc(datos[0])+'</b>'+esc(app.nombre);
+    $('.apps').appendChild(btn);
+    btn.setAttribute('aria-pressed','false');
+    btn.onclick = function () {
+      $$('.apps button').forEach(function (b) { b.setAttribute('aria-pressed',String(btn===b)); });
+      $('#uso').textContent = datos[1]+(app.nivel ? ' · '+app.nivel : '');
+    };
+    if (!i) btn.click();
+  });
   if (FORMACION.length) {
     var fo = $('#formacion');
     $('ul', fo).innerHTML = FORMACION.map(function (f) {
@@ -153,18 +163,16 @@
     tray.innerHTML = EXPERIENCIA.map(function (x, k) {
       var enlace = x.proyecto && porSlug(x.proyecto) > -1
         ? '<a class="tray__enlace" href="#caso/' + esc(x.proyecto) + '">Ver proyecto <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>' : '';
-      return '<li class="tray__item' + (k === 0 ? ' tray__item--actual' : '') + '" data-reveal>' +
-        '<div class="tray__fecha"><span class="mono">' + esc(x.periodo) + '</span>' + (x.tipo ? '<span class="tray__tipo">' + esc(x.tipo) + '</span>' : '') + '</div>' +
-        '<div class="tray__puesto"><h3>' + esc(x.empresa) + '</h3><p>' + esc(x.puesto) + '</p>' + enlace + '</div>' +
-        '<ul class="tray__tareas">' + (x.tareas || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-      '</li>';
+      return '<li><details name="empleo"><summary><span>'+esc(x.periodo)+'</span><strong>'+esc(x.empresa)+
+        '</strong><span>'+esc(x.puesto)+'</span></summary><ul>' +
+        x.tareas.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+enlace+'</details></li>';
     }).join('');
   }
   var redes = PERFIL.redes || {}, nombresRedes = { instagram: 'Instagram', behance: 'Behance', linkedin: 'LinkedIn' };
   var htmlRedes = Object.keys(redes).filter(function (k) { return redes[k]; }).map(function (k) {
     return '<a href="' + esc(redes[k]) + '" target="_blank" rel="noopener">' + esc(nombresRedes[k] || k) + '</a>';
   }).join('');
-  if (htmlRedes) { var r = $('#redes'); r.innerHTML = htmlRedes; r.hidden = false; }
+  if (htmlRedes) { var r = $('#perfiles'); r.innerHTML = htmlRedes; r.hidden = false; }
 
   /* ---------- Secciones por servicio ---------- */
   // Branding y Redes sociales muestran proyectos; Video muestra cada video de videos.js
@@ -178,68 +186,124 @@
     return '<div class="obra__portada"><img src="' + esc(src) + '"' + fuentes + ' alt="" loading="lazy" decoding="async"' + (pos ? ' style="object-position:' + esc(pos) + '"' : '') + '></div>';
   }
 
-  // Tarjeta de un proyecto: portada, número, nombre, disciplina, resumen y tipo de relación
-  function tarjeta(p, n) {
-    var rel = RELACIONES[p.relacion];
-    return '<article class="obra" data-slug="' + esc(p.slug) + '">' +
-      portadaHTML(p.portada, p.portadaPos) +
-      '<div class="obra__info">' +
-        '<span class="obra__num mono">' + numero(n) + '</span>' +
-        '<h3><a class="obra__enlace" href="#caso/' + esc(p.slug) + '">' + esc(titulo(p)) + '</a></h3>' +
-        '<span class="obra__disc mono">' + esc(p.disciplina) + '</span>' +
-        '<p class="obra__resumen">' + esc(p.resumenCorto || p.resumen) + '</p>' +
-        (rel ? '<span class="obra__rel mono">' + esc(rel) + '</span>' : '') +
-      '</div>' +
-      '<span class="obra__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>' +
-    '</article>';
+  // Piezas complementarias para las portadas de redes y del reel.
+  var muestras = {
+    'generacion-diferente': ['post-1','post-3'],
+    'the-old-barber': ['post-1','post-4'],
+    'ink-house': ['apps-1','carrusel-dali-1'],
+    'blefaroplastia-pachuca': ['publicacion-1','publicacion-5'],
+    'nutriologa-amparo-valdez': ['publicacion-2','publicacion-4'],
+    'reel-the-old-barber': ['cuadro-1','cuadro-3']
+  };
+  function tarjeta(p, servicio) {
+    var libro = servicio === 'branding' && p.brandbook;
+    var video = servicio === 'video';
+    var enlace = libro ? libro.href : '#caso/' + (video ? 'videos/' : '') + p.slug;
+    var tipo = libro ? 'brandbook' : video ? 'video' : 'slug';
+    var foto = libro ? libro.portada : video ? p.poster : p.portada;
+    var texto = libro ? 'Branding interactivo' : video ? p.etiqueta + ' · ' + p.duracion : 'Redes sociales';
+    var extras = !libro && muestras[p.slug];
+    var imagenes = extras ? [extras[0], null, extras[1]].map(function (nombre) {
+      var ruta = nombre ? 'assets/proyectos/' + p.slug + '/' + nombre + '.webp' : foto;
+      return '<img loading="lazy" decoding="async" alt="" src="' + esc(mini(ruta)) + '">';
+    }).join('') : '';
+    return '<article class="obra" data-grupo-obra="' + servicio + '" data-' + tipo + '="' + esc(p.slug) + '">' +
+      (extras ? '<div class="muestras">' + imagenes + '</div>' : portadaHTML(foto)) +
+      (video ? '<video class="avance" muted playsinline loop preload="none" aria-hidden="true" src="'+esc(p.src)+'"></video><button class="play" aria-label="Vista previa de '+esc(titulo(p))+'" aria-pressed="false">▶</button>' : '') +
+      '<div class="ficha-obra"><h3><a class="obra__enlace" href="' + esc(enlace) + '">' + esc(titulo(p)) +
+      '</a></h3><span>' + esc(texto) + '</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></div></article>';
   }
 
-  // Tarjeta de un video: póster, botón de reproducir y datos básicos
-  function tarjetaVideo(v, n) {
-    return '<article class="obra obra--video obra--' + esc(v.formato || 'horizontal') + '" data-video="' + esc(v.slug) + '">' +
-      portadaHTML(v.poster) +
-      '<span class="obra__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>' +
-      '<div class="obra__info">' +
-        '<span class="obra__num mono">' + numero(n) + '</span>' +
-        '<h3><a class="obra__enlace" href="#caso/videos/' + esc(v.slug) + '">' + esc(v.titulo) + '</a></h3>' +
-        '<span class="obra__disc mono">' + esc([v.etiqueta, v.duracion].filter(Boolean).join(' · ')) + '</span>' +
-        '<p class="obra__resumen">' + esc(v.resumen) + '</p>' +
-      '</div>' +
-    '</article>';
-  }
-
-  // Tarjeta de Branding: abre directo el brandbook interactivo del proyecto (página propia)
-  function tarjetaBrandbook(p, n) {
-    var b = p.brandbook;
-    return '<article class="obra obra--brandbook" data-brandbook="' + esc(p.slug) + '">' +
-      portadaHTML(b.portada || p.portada) +
-      '<div class="obra__info">' +
-        '<span class="obra__num mono">' + numero(n) + '</span>' +
-        '<h3><a class="obra__enlace" href="' + esc(b.href) + '">' + esc(titulo(p)) + '</a></h3>' +
-        '<span class="obra__disc mono">' + esc(b.disciplina || 'Identidad visual') + '</span>' +
-        '<p class="obra__resumen">' + esc(b.resumen || p.resumen) + '</p>' +
-        '<span class="obra__rel mono">Branding interactivo</span>' +
-      '</div>' +
-      '<span class="obra__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>' +
-    '</article>';
-  }
-
-  contServicios.innerHTML = SERVICIOS.map(function (sv, k) {
-    var piezas = sv.id === 'video' ? VIDEOS.map(tarjetaVideo)
-      : sv.id === 'branding' ? PROYECTOS.filter(function (p) { return p.brandbook && p.brandbook.href; }).map(tarjetaBrandbook)
-      : PROYECTOS.filter(function (p) { return p.servicio === sv.id; }).map(tarjeta);
-    if (!piezas.length) return '';
-    return '<section class="seccion servicio servicio--' + esc(sv.id) + '" id="' + esc(sv.id) + '" aria-labelledby="titulo-' + esc(sv.id) + '">' +
-      '<div class="contenedor">' +
-        '<header class="servicio__cab" data-reveal>' +
-          '<span class="servicio__num mono">' + numero(k) + '</span>' +
-          '<h2 class="titulo-seccion" id="titulo-' + esc(sv.id) + '">' + esc(sv.nombre) + '</h2>' +
-          '<p class="servicio__texto">' + esc(sv.texto) + '</p>' +
-        '</header>' +
-        '<div class="obras obras--' + esc(sv.id) + '">' + piezas.join('') + '</div>' +
-      '</div>' +
-    '</section>';
+  var grupos = SERVICIOS.map(function (sv) {
+    var lista = sv.id === 'video' ? VIDEOS : PROYECTOS.filter(function (p) {
+      return sv.id === 'branding' ? p.brandbook && p.brandbook.href : p.servicio === sv.id;
+    });
+    return { servicio: sv, lista: lista };
+  });
+  contServicios.innerHTML = grupos.map(function (g) {
+    return g.lista.map(function (p) { return tarjeta(p, g.servicio.id); }).join('');
   }).join('');
+  // El mismo catálogo se puede recorrer por servicio o por marca.
+  var cliente = $('#cliente');
+  var fichas = $$('.obra',contServicios);
+  var secuencia = ['ink-house','b-the-old-barber','generacion-diferente','blefaroplastia-pachuca','intro-congreso','the-old-barber','b-generacion-diferente','nutriologa-amparo-valdez','reel-the-old-barber'];
+  function clave(el) {
+    return el.dataset.brandbook ? 'b-'+el.dataset.brandbook : el.dataset.slug || el.dataset.video;
+  }
+  fichas.sort(function(a,b){return secuencia.indexOf(clave(a))-secuencia.indexOf(clave(b));});
+  fichas.forEach(function (el) {
+    contServicios.appendChild(el);
+    var marca = el.dataset.brandbook || el.dataset.slug || (el.dataset.video==='reel-the-old-barber' ? 'the-old-barber' : el.dataset.video);
+    el.dataset.marca = marca;
+    if (!Array.from(cliente.options).some(function(o){return o.value === marca;})) {
+      cliente.add(new Option(marca==='intro-congreso' ? 'Congreso cristiano' : $('h3',el).textContent, marca));
+    }
+    var v = $('video',el);
+    if (!v) return;
+    var play = $('.play', el);
+    function pausa() {
+      v.pause();
+      play.setAttribute('aria-pressed','false');
+      play.textContent='▶';
+    }
+    function iniciar() {
+      pausarVideos();
+      v.muted=true;
+      v.play().then(function(){
+        if (!v.paused) { play.setAttribute('aria-pressed','true'); play.textContent='Ⅱ'; }
+      }).catch(pausa);
+    }
+    play.onclick=function(){ if (v.paused) iniciar(); else pausa(); };
+    v.onpause=pausa;
+    el.onpointerenter=function(e){
+      if(e.pointerType==='mouse' && !reducirMovimiento) iniciar();
+    };
+    el.onpointerleave=function(e){ if(e.pointerType==='mouse') pausa(); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(entries){
+      if (!entries[0].isIntersecting) pausa();
+    }).observe(el);
+  });
+  function pausarVideos(){ $$('.avance').forEach(function(v){v.pause();}); }
+  function filtrar(hash, mover) {
+    var grupo = hash.slice(1);
+    if (grupo==='herramientas' || grupo==='trayectoria') {
+      activar(tabs[grupo==='herramientas'?1:2]);
+      $('#sobre-mi').scrollIntoView();
+      return;
+    }
+    if (grupo!=='proyectos' && grupo!=='marca' && !SERVICIOS.some(function(s){return s.id===grupo;})) return;
+    if(grupo!=='marca') cliente.value='';
+    pausarVideos();
+    $$('.categorias a').forEach(function(a){a.setAttribute('aria-current',String(a.hash===hash));});
+    var visibles=fichas.filter(function(el){
+      el.hidden=grupo==='marca' ? el.dataset.marca!==cliente.value : grupo!=='proyectos' && el.dataset.grupoObra!==grupo;
+      return !el.hidden;
+    });
+    contServicios.dataset.cantidad=visibles.length;
+    visibles.forEach(function(el,i){
+      el.style.setProperty('--columnas',visibles.length===9 ? [5,3,4,3,5,4,4,5,3][i] : visibles.length===5 ? [7,5,4,4,4][i] : 12/visibles.length);
+      if(!reducirMovimiento && mover) el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:280,delay:i*24,fill:'backwards'});
+    });
+    $('#cuenta').textContent=visibles.length+' proyectos';
+    if(mover) $('#proyectos').scrollIntoView();
+  }
+  cliente.onchange=function(){
+    var hash=cliente.value ? '#marca' : '#proyectos';
+    history.replaceState(null,'',cliente.value ? '#marca/'+cliente.value : hash);
+    filtrar(hash,true);
+  };
+  function desdeFiltro(){
+    if(location.hash.startsWith('#marca/')){
+      cliente.value=location.hash.slice(7);
+      filtrar(cliente.value ? '#marca' : '#proyectos',true);
+    }else filtrar(location.hash,true);
+  }
+  window.addEventListener('hashchange',desdeFiltro);
+  $$('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){ if(location.hash===a.hash) filtrar(a.hash,true); });
+  });
+  filtrar('#proyectos',false);
+  desdeFiltro();
   vigilarSecciones();
 
   /* ---------- Caso de proyecto ---------- */
@@ -296,9 +360,17 @@
     var fuerte = ['conceptual', 'personal', 'colaboracion'].indexOf(p.relacion) > -1;
     var servicio = SERVICIOS.filter(function (sv) { return sv.id === p.servicio; })[0];
 
+    var breve = {
+      'generacion-diferente':'De la identidad visual al perfil de Facebook y las publicaciones de Instagram.',
+      'the-old-barber':'El oficio de la barbería llevado a publicaciones e historias.',
+      'ink-house':'Campañas de temporada y lanzamiento de dos servicios de la agencia.',
+      'blefaroplastia-pachuca':'Historias y publicaciones que explican el procedimiento y resuelven dudas.',
+      'nutriologa-amparo-valdez':'Piezas de educación nutricional y difusión de servicios.'
+    };
     var visual = (p.portada && window.Presenta) ? '<div class="caso__visual">' + window.Presenta.collage(p) + '</div>' : '';
     var paleta = p.paleta ? ' paleta-hero' : ' t-' + esc(p.tono) + ' obra--tipo';
     var fichasHero = ficha('Contexto', p.contexto) + ficha('Objetivo', p.objetivo) + ficha('Mi aportación', p.participacion);
+    if (!fichasHero && breve[p.slug]) fichasHero = ficha('Sobre el proyecto',p.resumen);
     var html = '<header class="caso__cabeza' + paleta + (visual ? ' con-visual' : '') + (p.portadaEstilo ? ' portada-' + esc(p.portadaEstilo) : '') + '">' +
       (p.paleta ? '' : '<div class="obra__portada"></div>') +
       '<div class="caso__hero">' +
@@ -312,8 +384,8 @@
           '<h2 class="caso__titulo" id="casoTitulo">' + (p.tituloFirma && p.titulo && p.titulo.slice(-p.tituloFirma.length) === p.tituloFirma
             ? esc(p.titulo.slice(0, -p.tituloFirma.length).trim()) + ' <span class="caso__firma">' + esc(p.tituloFirma) + '</span>'
             : esc(titulo(p))) + '</h2>' +
-          '<p class="caso__resumen">' + esc(p.resumen) + '</p>' +
-          (fichasHero ? '<dl class="caso__fichas">' + fichasHero + '</dl>' : '') +
+          '<p class="caso__resumen">' + esc(breve[p.slug] || p.resumen) + '</p>' +
+          (fichasHero ? '<details><summary>Acerca del proyecto</summary><dl class="caso__fichas">' + fichasHero + '</dl></details>' : '') +
           (p.aclaracion ? '<p class="caso__aclaracion">' + esc(p.aclaracion) + '</p>' : '') +
           (p.brandbook && p.brandbook.href ? '<a class="caso__brandbook" href="' + esc(p.brandbook.href) + '">' + esc(p.brandbook.texto || 'Abrir brandbook') + ' <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>' : '') +
         '</div>' + visual +
@@ -396,12 +468,20 @@
     var conVideo = !!window.__subproyecto;
     cuerpo.innerHTML = casoHTML(actual);
     if (window.Presenta) window.Presenta.iniciar(cuerpo);
-    cuerpo.scrollTop = 0;
+    cuerpo.scrollTo({top:0,behavior:'instant'});
+    $$('.sec-cab__nota', cuerpo).forEach(function(nota){
+      if (nota.textContent.length<115) return;
+      var info=document.createElement('details');
+      info.innerHTML='<summary>Ver contexto</summary>';
+      nota.replaceWith(info);
+      info.appendChild(nota);
+    });
     // Si se pidió un video concreto (#caso/videos/slug), videoteca.js actualiza el enlace al abrirlo
     if (!conVideo) history.replaceState(null, '', '#caso/' + PROYECTOS[actual].slug);
   }
 
   function abrir(i, desde) {
+    pausarVideos();
     origen = desde || document.activeElement;
     mostrar(i);
     if (!caso.open) {
@@ -411,6 +491,12 @@
     $('#casoVolver').focus();
   }
 
+  function pasar(d){
+    window.__subproyecto=null;
+    mostrar(actual+d);
+  }
+  $('#anterior').onclick=function(){pasar(-1);};
+  $('#siguiente').onclick=function(){pasar(1);};
   function cerrar() { if (caso.open) caso.close(); }
 
   caso.addEventListener('close', function () {
@@ -418,11 +504,9 @@
     if (window.Presenta) window.Presenta.detener();
     raiz.style.overflow = '';
     cuerpo.innerHTML = '';
-    var pr = PROYECTOS[actual];
-    history.replaceState(null, '', '#' + ((pr && pr.servicio) || 'inicio'));
-    var slug = pr && pr.slug;
-    var destino = slug && ($('.obra[data-slug="' + slug + '"] .obra__enlace') || $('.servicio--' + pr.servicio + ' .obra__enlace'));
-    (destino || origen || document.body).focus({ preventScroll: false });
+    var filtro = $('.categorias [aria-current="true"]');
+    history.replaceState(null, '', cliente.value ? '#marca/'+cliente.value : filtro.hash);
+    (origen && origen.isConnected ? origen : filtro).focus();
     actual = -1;
   });
   /* ---------- Visor de piezas ---------- */
@@ -480,6 +564,14 @@
   $('#visorMinis').addEventListener('click', function (e) {
     var b = e.target.closest('[data-v]'); if (!b) return;
     visorPos = Number(b.dataset.v); pintarVisor();
+  });
+  var toque;
+  $('#visorImg').addEventListener('touchstart',function(e){toque=e.touches.length===1 ? e.touches[0] : null;},{passive:true});
+  $('#visorImg').addEventListener('touchend',function(e){
+    if(!toque) return;
+    var final=e.changedTouches[0], dx=final.clientX-toque.clientX;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(final.clientY-toque.clientY)*1.5) moverVisor(dx<0?1:-1);
+    toque=null;
   });
   $('#visorCerrar').addEventListener('click', cerrarVisor);
   $('#visorPrev').addEventListener('click', function () { moverVisor(-1); });

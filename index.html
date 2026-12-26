@@ -3,24 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Andres Ortiz · Diseñador gráfico y creador de contenido para redes sociales</title>
-<meta name="description" content="Portafolio de Andres Ortiz, diseñador gráfico en Pachuca, Hidalgo: branding, redes sociales y video.">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#06223D" media="(prefers-color-scheme: dark)">
+<title>Andrés Ortiz · Diseñador gráfico y creador de contenido para redes sociales</title>
+<meta name="description" content="Portafolio de Andrés Ortiz, diseñador gráfico en Pachuca, Hidalgo: branding, redes sociales y video.">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://andre0tz.github.io/portafolio-andres-ortiz/">
 <!-- Vista al compartir el enlace (Facebook, WhatsApp, LinkedIn, X). Cada proyecto tiene la suya en p/<slug>/ -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Andres Ortiz · Portafolio">
+<meta property="og:site_name" content="Andrés Ortiz · Portafolio">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://andre0tz.github.io/portafolio-andres-ortiz/">
-<meta property="og:title" content="Andres Ortiz · Diseñador gráfico y creador de contenido para redes sociales">
+<meta property="og:title" content="Andrés Ortiz · Diseñador gráfico y creador de contenido para redes sociales">
 <meta property="og:description" content="Branding, redes sociales y video: identidades de marca, publicaciones, historias y reels.">
 <meta property="og:image" content="https://andre0tz.github.io/portafolio-andres-ortiz/assets/compartir/portafolio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portafolio de Andres Ortiz con tres de sus proyectos">
+<meta property="og:image:alt" content="Portafolio de Andrés Ortiz con tres de sus proyectos">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Andres Ortiz · Diseñador gráfico y creador de contenido para redes sociales">
+<meta name="twitter:title" content="Andrés Ortiz · Diseñador gráfico y creador de contenido para redes sociales">
 <meta name="twitter:description" content="Branding, redes sociales y video: identidades de marca, publicaciones, historias y reels.">
 <meta name="twitter:image" content="https://andre0tz.github.io/portafolio-andres-ortiz/assets/compartir/portafolio.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -33,12 +32,13 @@
     var d = document.documentElement, t = null;
     d.classList.remove('no-js'); d.classList.add('js');
     try { t = localStorage.getItem('tema'); } catch (e) {}
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    if (!t) t = 'oscuro';
     d.dataset.theme = t;
     if (/[?&]pendientes\b/.test(location.search)) d.classList.add('ver-pendientes');
   })();
 </script>
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261209f">
+<link rel="stylesheet" href="assets/css/estilos.css?v=azul4">
+<link rel="stylesheet" href="assets/css/galeria.css?v=azul4">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -69,14 +69,11 @@
 <!-- ============ NAVEGACIÓN ============ -->
 <header class="nav" id="nav">
   <div class="contenedor nav__in">
-    <a class="marca" href="#inicio" aria-label="Andres Ortiz, ir al inicio">
-      <span class="marca__txt">ANDRES<br>ORTIZ</span>
-      <svg class="marca__icono" aria-hidden="true"><use href="#i-estallido"/></svg>
-    </a>
+    <a class="marca" href="#inicio" aria-label="Andrés Ortiz, ir al inicio">
+      Andrés Ortiz<span>.</span></a>
     <nav class="nav__links" id="menu" aria-label="Principal">
-      <a href="#branding" data-seccion="branding">Branding</a>
-      <a href="#redes" data-seccion="redes">Redes sociales</a>
-      <a href="#video" data-seccion="video">Video</a>
+      <a href="#inicio" data-seccion="inicio">Inicio</a>
+      <a href="#proyectos" data-seccion="proyectos">Proyectos</a>
       <a href="#sobre-mi" data-seccion="sobre-mi">Sobre mí</a>
       <a href="#contacto" data-seccion="contacto">Contacto</a>
     </nav>
@@ -85,7 +82,6 @@
         <svg class="tema__sol" aria-hidden="true"><use href="#i-sol"/></svg>
         <svg class="tema__luna" aria-hidden="true"><use href="#i-luna"/></svg>
       </button>
-      <a class="nav__cta" href="#contacto">Hablemos <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
       <button class="hamburguesa" id="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
     </div>
   </div>
@@ -94,85 +90,65 @@
 <main id="contenido">
 
 <!-- ============ PORTADA ============ -->
-<section class="hero" id="inicio" aria-labelledby="hero-titulo">
-  <div class="contenedor hero__grid">
-    <div class="hero__texto">
-      <p class="hero__firma" data-anim="1"><span class="hero__etiqueta">Diseñador gráfico</span><span class="hero__lugar mono" data-perfil="ubicacion"></span></p>
-      <h1 class="hero__titulo" id="hero-titulo">
-        <span class="linea"><span>Ideas claras,</span></span>
-        <span class="linea linea--acento"><span>bien diseñadas<i class="punto">.</i></span></span>
-      </h1>
-      <p class="hero__intro" data-anim="2">Soy <strong>Andres Ortiz</strong>. Diseño identidades de marca, contenido para redes sociales y video corto.</p>
-      <div class="botones" data-anim="2">
-        <a class="btn btn--solido" href="#branding">Ver proyectos <svg aria-hidden="true"><use href="#i-abajo"/></svg></a>
-        <a class="btn btn--linea" href="#contacto">Contactarme <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-      </div>
-    </div>
-
-    <div class="hero__visual" data-anim="3" aria-hidden="true">
-      <div class="hero__panel">
-        <img class="hero__pieza hero__pieza--1" src="assets/proyectos/generacion-diferente/post-2.webp" alt="" decoding="async">
-        <img class="hero__pieza hero__pieza--2" src="assets/proyectos/the-old-barber/post-1.webp" alt="" decoding="async">
-        <img class="hero__pieza hero__pieza--3" src="assets/proyectos/blefaroplastia-pachuca/historia-8.webp" alt="" decoding="async">
-        <svg class="hero__chispa" aria-hidden="true"><use href="#i-chispa"/></svg>
-      </div>
-    </div>
-  </div>
-
-  <!-- Índice de servicios: lleva a cada sección -->
-  <nav class="contenedor indice" aria-label="Servicios" data-anim="4">
-    <a class="indice__item" href="#branding"><span class="indice__num mono">01</span><strong>Branding</strong><span class="indice__txt">Identidad visual completa</span><svg aria-hidden="true"><use href="#i-abajo"/></svg></a>
-    <a class="indice__item" href="#redes"><span class="indice__num mono">02</span><strong>Redes sociales</strong><span class="indice__txt">Publicaciones, historias y campañas</span><svg aria-hidden="true"><use href="#i-abajo"/></svg></a>
-    <a class="indice__item" href="#video"><span class="indice__num mono">03</span><strong>Video</strong><span class="indice__txt">Animación tipográfica y reels</span><svg aria-hidden="true"><use href="#i-abajo"/></svg></a>
-  </nav>
-</section>
-
-<!-- ============ SERVICIOS: las tres secciones se llenan desde proyectos.js y videos.js ============ -->
-<div id="servicios">
-  <noscript><p class="contenedor">Activa JavaScript para ver los proyectos.</p></noscript>
-</div>
-
-<!-- ============ SOBRE MÍ Y TRAYECTORIA ============ -->
-<section class="seccion sobre" id="sobre-mi" aria-labelledby="sobre-titulo">
-  <div class="contenedor">
-    <div class="sobre__grid">
-      <div class="sobre__izq" data-reveal>
-        <p class="kicker">Sobre mí</p>
-        <h2 class="titulo-seccion" id="sobre-titulo">Hola, soy Andres.</h2>
-        <p class="sobre__entrada">Diseño para que una marca se entienda al primer vistazo y se pueda sostener mes con mes.</p>
-        <p>Estudié Comunicación en la UAEH y desde 2023 trabajo con redes sociales: primero en una editorial y en una fundación, después un año en una agencia de publicidad y, desde marzo de 2026, en Grupo Refaccionario Moncar, donde llevo las redes de cinco refaccionarias.</p>
-        <a class="btn btn--linea btn--cv" id="btnCV" href="#" hidden>Descargar CV <svg aria-hidden="true"><use href="#i-abajo"/></svg></a>
-      </div>
-      <div class="sobre__der" data-reveal>
-        <div class="panel formacion" id="formacion" hidden>
-          <h3 class="panel__titulo mono">Formación</h3>
-          <ul></ul>
-        </div>
-        <div class="panel herramientas" id="herramientas" hidden>
-          <h3 class="panel__titulo mono">Herramientas</h3>
-          <ul></ul>
-        </div>
-        <div class="panel habilidades" id="habilidades" hidden>
-          <h3 class="panel__titulo mono">Habilidades</h3>
-          <div class="habilidades__grupos"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="trayectoria" id="trayectoria">
-      <h3 class="trayectoria__titulo" data-reveal>Trayectoria</h3>
-      <ol class="tray" id="listaTrayectoria"></ol>
-    </div>
+<section class="inicio" id="inicio" aria-labelledby="nombre">
+  <p class="hola">¡Hola! Soy</p>
+  <h1 id="nombre">Andrés Ortiz</h1>
+  <svg class="trazo" viewBox="0 0 500 36" aria-hidden="true"><path fill="#42b4ff" d="M0 31Q205 -8 500 5L478 8L496 11Q232 9 10 36L29 30Z"/></svg>
+  <p class="rol">Diseñador gráfico <span>•</span> <span data-perfil="ubicacion"></span></p>
+  <p class="intro">Identidad visual, contenido para redes y video corto.</p>
+  <div class="botones">
+    <a class="btn principal" href="#proyectos">Ver proyectos <svg aria-hidden="true"><use href="#i-abajo"/></svg></a>
+    <a class="btn btn--linea" href="#contacto">Contactarme <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
   </div>
 </section>
+<section id="proyectos" aria-labelledby="galeria">
+  <div class="categorias">
+    <h2 id="galeria">Mis proyectos</h2>
+    <nav aria-label="Filtrar por servicio">
+      <a href="#proyectos" aria-current="true">Todos</a>
+      <a href="#branding">Branding</a><a href="#redes">Redes sociales</a><a href="#video">Video</a>
+    </nav>
+    <select id="cliente" aria-label="Explorar por marca"><option value="">Todas las marcas</option></select>
+  </div>
+  <div id="servicios"><noscript>Activa JavaScript para ver los proyectos.</noscript></div>
+  <p role="status" class="sr-only" id="cuenta"></p>
+</section>
 
-<!-- ============ CONTACTO ============ -->
+<section id="sobre-mi" aria-labelledby="bio">
+  <div class="perfil-nav">
+    <h2 id="bio">Sobre mí</h2>
+    <div id="pestanas" role="tablist" aria-label="Perfil profesional">
+      <button role="tab" id="mi" aria-controls="perfil" aria-selected="true">Perfil</button>
+      <button role="tab" id="mis" aria-controls="habilidades" aria-selected="false" tabindex="-1">Habilidades</button>
+      <button role="tab" id="ruta" aria-controls="trayectoria" aria-selected="false" tabindex="-1">Trayectoria</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="perfil" aria-labelledby="mi" tabindex="0">
+    <div class="recortes" aria-hidden="true">
+      <img loading="lazy" src="assets/proyectos/generacion-diferente/multitud.webp" alt="">
+      <img loading="lazy" src="assets/proyectos/the-old-barber/mockup-letrero.webp" alt="">
+      <span>Pachuca, MX</span>
+    </div>
+    <div class="bio">
+      <h3>De la marca <em>a la pantalla.</em></h3>
+      <p>Soy Andrés. Diseño identidades y las llevo a publicaciones, historias y reels. Trabajo en redes desde 2023 y hoy gestiono cinco cuentas de refaccionarias en Grupo Refaccionario Moncar.</p>
+      <details id="formacion"><summary>Formación académica</summary><ul></ul></details>
+      <a class="btn principal" id="btnCV" href="#" hidden>Descargar CV <svg aria-hidden="true"><use href="#i-abajo"/></svg></a>
+    </div>
+  </div>
+  <div role="tabpanel" id="habilidades" aria-labelledby="mis" tabindex="0" hidden>
+    <div id="competencias"></div>
+    <div id="herramientas"><h3>Mi caja de herramientas</h3><div class="apps"></div><p id="uso" aria-live="polite"></p></div>
+  </div>
+  <div role="tabpanel" id="trayectoria" aria-labelledby="ruta" tabindex="0" hidden>
+    <ol id="listaTrayectoria"></ol>
+  </div>
+</section>
 <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
-  <div class="contenedor contacto__grid">
-    <div data-reveal>
-      <p class="kicker kicker--claro">Contacto</p>
-      <h2 class="contacto__titulo" id="contacto-titulo">¿Tienes una idea que necesita tomar forma?</h2>
-      <p class="contacto__texto">Escríbeme si tienes un proyecto o una oportunidad de trabajo. Respondo por correo o por WhatsApp.</p>
+  <div class="contacto__grid">
+    <div>
+      <h2 id="contacto-titulo">¿Qué tienes <em>en mente?</em></h2>
+      <p>Cuéntame sobre tu proyecto o vacante.</p>
     </div>
     <div class="contacto__tarjeta" data-reveal>
       <a class="contacto__correo" data-perfil-href="mailto" href="mailto:ortizjuanandres787@gmail.com">
@@ -180,7 +156,7 @@
         <b data-perfil="correo">ortizjuanandres787@gmail.com</b>
       </a>
       <a class="contacto__tel" data-perfil-href="tel" href="tel:+527711837883"><span class="mono">Teléfono</span><b data-perfil="telefonoVisible">771 183 7883</b></a>
-      <div class="redes" id="redes" hidden></div>
+      <div class="redes" id="perfiles" hidden></div>
       <a class="btn btn--wa" href="https://wa.me/527711837883" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Escribirme por WhatsApp</a>
     </div>
   </div>
@@ -189,11 +165,10 @@
 
 <footer class="pie">
   <div class="contenedor">
-    <p class="pie__gigante" aria-hidden="true">ANDRES ORTIZ<svg><use href="#i-estallido"/></svg></p>
     <div class="pie__fila">
       <span>Diseñador gráfico</span>
       <nav aria-label="Pie de página"><a href="#branding">Branding</a><a href="#redes">Redes sociales</a><a href="#video">Video</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
-      <span>© <span id="anio">2026</span> Andres Ortiz</span>
+      <span>© <span id="anio">2026</span> Andrés Ortiz</span>
     </div>
   </div>
 </footer>
@@ -203,6 +178,10 @@
   <button type="button" class="caso__volver" id="casoVolver" aria-label="Volver al portafolio">
     <svg aria-hidden="true"><use href="#i-flecha"/></svg><span>Volver</span>
   </button>
+  <div class="pasos">
+    <button id="anterior" aria-label="Proyecto anterior">←</button>
+    <button id="siguiente" aria-label="Proyecto siguiente">→</button>
+  </div>
   <div class="caso__cuerpo" id="casoCuerpo"></div>
   <div class="visor" id="visor" role="dialog" aria-modal="true" aria-labelledby="visorTitulo" hidden>
     <button type="button" class="visor__btn visor__cerrar" id="visorCerrar" aria-label="Cerrar vista ampliada"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
@@ -222,11 +201,11 @@
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="assets/js/miniaturas.js?v=20261209f"></script>
-<script src="assets/js/proyectos.js?v=20261209f"></script>
-<script src="assets/js/videos.js?v=20261209f"></script>
-<script src="assets/js/videoteca.js?v=20261209f"></script>
-<script src="assets/js/presentaciones.js?v=20261209f"></script>
-<script src="assets/js/main.js?v=20261209f"></script>
+<script src="assets/js/miniaturas.js?v=azul4"></script>
+<script src="assets/js/proyectos.js?v=azul4"></script>
+<script src="assets/js/videos.js?v=azul4"></script>
+<script src="assets/js/videoteca.js?v=azul4"></script>
+<script src="assets/js/presentaciones.js?v=azul4"></script>
+<script src="assets/js/main.js?v=azul4"></script>
 </body>
 </html>

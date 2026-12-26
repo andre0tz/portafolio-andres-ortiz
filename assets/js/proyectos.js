@@ -19,11 +19,9 @@ window.PERFIL = {
   correo: "ortizjuanandres787@gmail.com",
   telefono: "+527711837883",
   telefonoVisible: "771 183 7883",
-  // Ruta de tu foto para la portada, por ejemplo "assets/perfil/andres.webp"
-  foto: "",
   ubicacion: "Pachuca, Hidalgo",
   // Enlace a tu CV en PDF, por ejemplo "assets/perfil/cv-andres-ortiz.pdf"
-  cv: "",
+  cv: "assets/perfil/cv-andres-ortiz.pdf",
   redes: {
     instagram: "",
     behance: "",

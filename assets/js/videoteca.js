@@ -47,7 +47,7 @@
             (v.contexto ? '<div><dt>Contexto</dt><dd>' + esc(v.contexto) + '</dd></div>' : '') +
             (v.participacion ? '<div><dt>Mi aportación</dt><dd>' + esc(v.participacion) + '</dd></div>' : '') +
           '</dl>' +
-          (decisiones ? '<p class="vt__sub">Decisiones de diseño</p><ol class="vt__decisiones">' + decisiones + '</ol>' : '') +
+          (decisiones ? '<details><summary>Decisiones de diseño</summary><ol class="vt__decisiones">' + decisiones + '</ol></details>' : '') +
         '</div>' +
       '</div>' +
       (cuadros ? '<div class="vt__cuadros" data-grupo><p class="vt__sub">Cuadros clave</p><div class="vt__cuadros-fila">' + cuadros + '</div></div>' : '');

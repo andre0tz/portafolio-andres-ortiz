@@ -36,7 +36,7 @@ Todo el contenido está en `assets/js/proyectos.js`.
 ```
 
 3. Para la portada de una tarjeta, llena `portada` con la ruta de la imagen.
-4. Para tu foto, llena `PERFIL.foto`. Se muestra en blanco y negro sobre el panel azul. Funciona mejor con fondo recortado (PNG o WebP con transparencia).
+4. Las dos fotos del perfil se eligen en el bloque .recortes de index.html. La composición usa fotografías de proyectos.
 
 Formatos de pieza: `cuadrado` (1:1), `vertical` (4:5), `horizontal` (3:2), `ancho` (ocupa toda la fila) e `historia` (9:16, para videos y stories).
 
@@ -57,11 +57,11 @@ Cada video tiene enlace directo: `index.html#caso/videos/slug`.
 
 ## Secciones por servicio
 
-El inicio se organiza en tres secciones: Branding, Redes sociales y Video (lista `SERVICIOS` en `assets/js/proyectos.js`). Branding muestra una tarjeta por cada proyecto con `brandbook: { href, disciplina, portada, resumen }` y la abre directo como página propia. Redes sociales muestra los proyectos con `servicio: "redes"` y abre su caso con publicaciones e historias. La sección Video muestra cada video de `assets/js/videos.js` como una tarjeta propia.
+La galería se puede filtrar por marca o por tres disciplinas. Branding, Redes sociales y Video (lista `SERVICIOS` en `assets/js/proyectos.js`). Branding muestra una tarjeta por cada proyecto con `brandbook: { href, disciplina, portada, resumen }` y la abre directo como página propia. Redes sociales muestra los proyectos con `servicio: "redes"` y abre su caso con publicaciones e historias. La sección Video muestra cada video de `assets/js/videos.js` como una tarjeta propia.
 
 ## Paleta
 
-Blanco `#FFFFFF` de fondo en modo claro; azul cielo `#9DCBF1` y azul marino `#0A365F` como acentos principales; azul `#1365AB`, crema `#FFFDF7` y amarillo `#FDC42F` como apoyo (el amarillo solo en detalles). Las variables están al inicio de `assets/css/estilos.css`. Los casos con `paleta` y los brandbooks conservan los colores de cada marca.
+La interfaz usa fondos sólidos blanco y negro, azul principal y violeta secundario, y recuerda la preferencia local. El selector y los paneles de perfil se controlan desde assets/js/main.js. Las variables de tema viven en assets/css/galeria.css.
 
 ## Tipos de presentación
 
@@ -124,7 +124,7 @@ assets/js/videos.js        datos de la sección Videos
 assets/js/videoteca.js     reproductor y lista de la sección Videos
 assets/fonts/              Anton, Manrope, Caveat Brush, Great Vibes, JetBrains Mono (OFL)
 assets/proyectos/<slug>/   imágenes y videos de cada proyecto
-assets/perfil/             tu foto y CV
+assets/perfil/             trazos y CV
 ```
 
 Cada caso tiene un enlace directo, por ejemplo `index.html#caso/ink-house`, útil para mandar un proyecto específico a un reclutador.
@@ -136,3 +136,7 @@ Sube la carpeta completa a Netlify (arrastrar y soltar), GitHub Pages o Vercel. 
 ## Al publicar cambios
 
 En `index.html` los archivos de estilos y scripts llevan `?v=` con un número de versión. Cuando cambies `proyectos.js`, `main.js` o `estilos.css`, sube ese número (por ejemplo de `20261028b` a `20261028c`). Así los visitantes reciben la versión nueva en lugar de la que su navegador tenía guardada.
+
+## Galería
+
+La interfaz se define en assets/css/galeria.css. Los dos manuales son páginas independientes y conservan sus propios estilos y scripts. Sustituye assets/perfil/cv-andres-ortiz.pdf por el CV definitivo con el mismo nombre. Los datos proceden de assets/js/proyectos.js y assets/js/videos.js. Las imágenes auxiliares de las tarjetas se configuran en muestras en assets/js/main.js.
