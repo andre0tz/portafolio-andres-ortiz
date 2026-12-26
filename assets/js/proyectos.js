@@ -188,6 +188,7 @@ window.SERVICIOS = [
 window.PROYECTOS = [
   {
     slug: "generacion-diferente",
+    fondoBanner: "assets/proyectos/generacion-diferente/multitud.webp",
     servicio: "redes",
     publicado: true,
     titulo: "Generación Diferente",
@@ -231,6 +232,7 @@ window.PROYECTOS = [
   },
   {
     slug: "the-old-barber",
+    fondoBanner: "assets/proyectos/the-old-barber/escena-1.webp",
     servicio: "redes",
     publicado: true,
     titulo: "The Old Barber",
@@ -315,6 +317,7 @@ window.PROYECTOS = [
   },
   {
     slug: "ink-house",
+    fondoBanner: "assets/proyectos/ink-house/promocion-8.webp",
     servicio: "redes",
     publicado: true,
     titulo: "Ink House",
@@ -399,6 +402,7 @@ window.PROYECTOS = [
   },
   {
     slug: "blefaroplastia-pachuca",
+    fondoBanner: "assets/proyectos/blefaroplastia-pachuca/publicacion-9.webp",
     servicio: "redes",
     publicado: true,
     titulo: "Blefaroplastia Pachuca",
@@ -452,6 +456,7 @@ window.PROYECTOS = [
   },
   {
     slug: "nutriologa-amparo-valdez",
+    fondoBanner: "assets/proyectos/nutriologa-amparo-valdez/publicacion-6.webp",
     servicio: "redes",
     publicado: true,
     titulo: "Nutrióloga Amparo Valdez",
@@ -507,6 +512,7 @@ window.PROYECTOS = [
     // Proyecto contenedor: cada video vive en assets/js/videos.js y se
     // muestra como una tarjeta dentro de este caso (ver videoteca.js).
     slug: "videos",
+    fondoBanner: "assets/proyectos/intro-congreso/cuadro-2.webp",
     servicio: "video",
     publicado: true,
     titulo: "Producción audiovisual",

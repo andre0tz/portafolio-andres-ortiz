@@ -500,6 +500,7 @@
     var visual = (p.portada && window.Presenta) ? '<div class="caso__visual">' + window.Presenta.collage(p) + '</div>' : '';
     var paleta = p.paleta ? ' paleta-hero' : ' t-' + esc(p.tono) + ' obra--tipo';
     var html = '<header class="caso__cabeza' + paleta + (visual ? ' con-visual' : '') + (p.portadaEstilo ? ' portada-' + esc(p.portadaEstilo) : '') + '">' +
+      (p.fondoBanner ? '<div class="caso__fondo" aria-hidden="true"><img src="' + esc(p.fondoBanner) + '" alt="" decoding="async"></div>' : '') +
       '<div class="caso__hero">' +
         '<div class="caso__textos">' +
           '<div class="caso__chips">' +
