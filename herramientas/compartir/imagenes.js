@@ -41,7 +41,7 @@ const PLANTILLA = 'file://' + path.join(__dirname, 'tarjeta.html');
 
   // Una imagen por proyecto con su portada
   for (const p of proyectos) {
-    const ancha = /pliego|poster|portada\.webp$/.test(p.portada);
+    const ancha = /pliego|poster|congreso|portada\.webp$/.test(p.portada);
     await tarjeta(p.titulo, p.disciplina || '', [ruta(p.portada)], p.slug + '.jpg', ancha);
   }
   await navegador.close();

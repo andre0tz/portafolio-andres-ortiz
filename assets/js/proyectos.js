@@ -199,7 +199,7 @@ window.PROYECTOS = [
     paleta: "gdi",
     portada: "assets/proyectos/generacion-diferente/post-2.webp",
     portadaPos: "center 30%",
-    // En Branding la tarjeta abre directo el brandbook interactivo (resumen y portada propios)
+    // Acceso al manual independiente desde la ficha de la marca.
     brandbook: { href: "brandbook/generacion-diferente/", texto: "Ver la identidad visual", disciplina: "Identidad visual completa",
       portada: "assets/proyectos/generacion-diferente/portada.webp",
       resumen: "Identidad visual para un grupo de jóvenes cristianos: símbolo, logotipo, color, tipografía, guía de uso y aplicaciones en objetos." },
@@ -477,7 +477,7 @@ window.PROYECTOS = [
     slug: "nutriologa-amparo-valdez",
     servicio: "redes",
     publicado: true,
-    titulo: "Amparo Valdez",
+    titulo: "Nutrióloga Amparo Valdez",
     disciplina: "Contenido para redes en nutrición",
     relacion: "agencia",
     agencia: "ink-house",
@@ -533,11 +533,11 @@ window.PROYECTOS = [
     slug: "videos",
     servicio: "video",
     publicado: true,
-    titulo: "Videos",
+    titulo: "Producción audiovisual",
     disciplina: "Edición y animación",
     relacion: "coleccion",
     tono: "tinta",
-    portada: "assets/proyectos/intro-congreso/poster.webp",
+    portada: "assets/portadas/congreso.webp",
     portadaEstilo: "videos",
     vistazo: ["assets/proyectos/intro-congreso/cuadro-1.webp", "assets/proyectos/intro-congreso/cuadro-3.webp", "assets/proyectos/intro-congreso/cuadro-4.webp"],
     resumen: "Animación tipográfica y reels: piezas cortas para eventos y redes sociales.",
@@ -549,9 +549,9 @@ window.PROYECTOS = [
     entregables: [],
     resultados: [],
     secciones: [
-      { titulo: "Videos", tipo: "videoteca",
+      { titulo: "Producción audiovisual", tipo: "videoteca",
         encabezado: { ante: "Videos", linea1: "Cada video,", linea2: "su propia historia" },
-        nota: "Cada video se abre con su contexto, mi aportación, sus decisiones de diseño y sus cuadros clave.",
+        nota: "Elige una pieza para reproducirla y conocer el proceso.",
         piezas: [] }
     ],
     proceso: []

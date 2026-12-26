@@ -105,11 +105,46 @@
 
   if (PERFIL.cv) { var cv = $('#btnCV'); cv.href = PERFIL.cv; cv.setAttribute('download', ''); cv.hidden = false; }
   var tabs = $$('#pestanas button');
+  var paneles = $('#paneles');
+  function indicador(tab) {
+    var barra = $('#pestanas');
+    barra.style.setProperty('--x',tab.offsetLeft+'px');
+    barra.style.setProperty('--w',tab.offsetWidth+'px');
+  }
+  function actualizarIndicador(){ indicador($('#pestanas [aria-selected=true]')); }
+  document.fonts.ready.then(actualizarIndicador);
+  window.addEventListener('resize',actualizarIndicador);
+  actualizarIndicador();
+  function ocultarSalida(el) {
+    el.hidden=true;
+    el.inert=false;
+    el.classList.remove('salida');
+  }
   function activar(tab) {
-    tabs.forEach(function (t) {
-      t.setAttribute('aria-selected', String(t === tab));
-      t.tabIndex = t === tab ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab;
+    $$('.salida',paneles).forEach(ocultarSalida);
+    var saliente = $('#paneles [role=tabpanel]:not([hidden])');
+    var entrante = document.getElementById(tab.getAttribute('aria-controls'));
+    if (saliente===entrante) return;
+    var alto = paneles.getBoundingClientRect().height;
+    var direccion = tabs.indexOf(tab)>tabs.indexOf($('#pestanas [aria-selected=true]')) ? 1 : -1;
+    paneles.getAnimations({subtree:true}).forEach(function(a){a.cancel();});
+    tabs.forEach(function(t){
+      t.setAttribute('aria-selected',String(t===tab));
+      t.tabIndex=t===tab?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=t!==tab;
+    });
+    indicador(tab);
+    if(reducirMovimiento) return;
+    saliente.inert=true;
+    saliente.classList.add('salida');
+    saliente.hidden=false;
+    var fin = paneles.getBoundingClientRect().height;
+    var anim = saliente.animate([{opacity:1},{opacity:0,transform:'translateX('+(-direccion*30)+'px)'}],{duration:155,fill:'forwards'});
+    anim.onfinish=function(){if(saliente.classList.contains('salida')) ocultarSalida(saliente); anim.cancel();};
+    paneles.animate([{height:alto+'px',overflow:'clip'},{height:fin+'px',overflow:'clip'}],{duration:410,easing:'ease-in-out'});
+    Array.from(entrante.children).concat($$('button, #listaTrayectoria>li, .bio>*',entrante)).forEach(function(el,i){
+      el.animate([{opacity:0,transform:'translateX('+(direccion*18)+'px)'},{opacity:1,transform:'none'}],
+        {duration:290,delay:110+Math.min(i,8)*28,easing:'ease-out',fill:'backwards'});
     });
   }
   tabs.forEach(function (tab, i) {
@@ -144,6 +179,7 @@
     btn.setAttribute('aria-pressed','false');
     btn.onclick = function () {
       $$('.apps button').forEach(function (b) { b.setAttribute('aria-pressed',String(btn===b)); });
+      if(!reducirMovimiento) $('b',btn).animate([{transform:'scale(.86)'},{transform:'translateY(-7px) rotate(8deg)'},{transform:'translateY(-5px) rotate(-6deg)'}],330);
       $('#uso').textContent = datos[1]+(app.nivel ? ' · '+app.nivel : '');
     };
     if (!i) btn.click();
@@ -175,7 +211,6 @@
   if (htmlRedes) { var r = $('#perfiles'); r.innerHTML = htmlRedes; r.hidden = false; }
 
   /* ---------- Secciones por servicio ---------- */
-  // Branding y Redes sociales muestran proyectos; Video muestra cada video de videos.js
   var contServicios = $('#servicios');
   function mini(src) { var m = window.MINIATURAS && window.MINIATURAS[src]; return m ? m.src : src; }
 
@@ -193,58 +228,42 @@
     'ink-house': ['apps-1','carrusel-dali-1'],
     'blefaroplastia-pachuca': ['publicacion-1','publicacion-5'],
     'nutriologa-amparo-valdez': ['publicacion-2','publicacion-4'],
-    'reel-the-old-barber': ['cuadro-1','cuadro-3']
   };
-  function tarjeta(p, servicio) {
-    var libro = servicio === 'branding' && p.brandbook;
-    var video = servicio === 'video';
-    var enlace = libro ? libro.href : '#caso/' + (video ? 'videos/' : '') + p.slug;
-    var tipo = libro ? 'brandbook' : video ? 'video' : 'slug';
-    var foto = libro ? libro.portada : video ? p.poster : p.portada;
-    var texto = libro ? 'Branding interactivo' : video ? p.etiqueta + ' · ' + p.duracion : 'Redes sociales';
-    var extras = !libro && muestras[p.slug];
+  function tarjeta(p) {
+    var video=p.slug==='videos';
+    var enlace='#caso/'+p.slug;
+    var foto=p.portada;
+    var texto=p.brandbook ? 'Branding · Redes sociales' : video ? 'Reels · Animación tipográfica' : 'Redes sociales';
+    var extras=muestras[p.slug];
     var imagenes = extras ? [extras[0], null, extras[1]].map(function (nombre) {
       var ruta = nombre ? 'assets/proyectos/' + p.slug + '/' + nombre + '.webp' : foto;
       return '<img loading="lazy" decoding="async" alt="" src="' + esc(mini(ruta)) + '">';
     }).join('') : '';
-    return '<article class="obra" data-grupo-obra="' + servicio + '" data-' + tipo + '="' + esc(p.slug) + '">' +
-      (extras ? '<div class="muestras">' + imagenes + '</div>' : portadaHTML(foto)) +
-      (video ? '<video class="avance" muted playsinline loop preload="none" aria-hidden="true" src="'+esc(p.src)+'"></video><button class="play" aria-label="Vista previa de '+esc(titulo(p))+'" aria-pressed="false">▶</button>' : '') +
+    var visual=extras ? '<div class="muestras">'+imagenes+'</div>' : portadaHTML(foto);
+    if(video){
+      visual='<div class="cine">'+VIDEOS.slice(0,2).map(function(v){return '<img src="'+esc(v.poster)+'" alt="" loading="lazy">';}).join('')+'</div>'+
+        '<video class="avance" muted playsinline loop preload="none" aria-hidden="true" src="'+esc(VIDEOS[0].src)+'"></video><button class="play" aria-label="Vista previa de producción audiovisual" aria-pressed="false">▶︎</button>';
+    }
+    return '<article class="obra" data-grupo-obra="'+esc(p.servicio)+(p.brandbook?' branding':'')+'" data-slug="'+esc(p.slug)+'">'+visual+
       '<div class="ficha-obra"><h3><a class="obra__enlace" href="' + esc(enlace) + '">' + esc(titulo(p)) +
       '</a></h3><span>' + esc(texto) + '</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></div></article>';
   }
 
-  var grupos = SERVICIOS.map(function (sv) {
-    var lista = sv.id === 'video' ? VIDEOS : PROYECTOS.filter(function (p) {
-      return sv.id === 'branding' ? p.brandbook && p.brandbook.href : p.servicio === sv.id;
-    });
-    return { servicio: sv, lista: lista };
-  });
-  contServicios.innerHTML = grupos.map(function (g) {
-    return g.lista.map(function (p) { return tarjeta(p, g.servicio.id); }).join('');
-  }).join('');
-  // El mismo catálogo se puede recorrer por servicio o por marca.
   var cliente = $('#cliente');
-  var fichas = $$('.obra',contServicios);
-  var secuencia = ['ink-house','b-the-old-barber','generacion-diferente','blefaroplastia-pachuca','intro-congreso','the-old-barber','b-generacion-diferente','nutriologa-amparo-valdez','reel-the-old-barber'];
-  function clave(el) {
-    return el.dataset.brandbook ? 'b-'+el.dataset.brandbook : el.dataset.slug || el.dataset.video;
-  }
-  fichas.sort(function(a,b){return secuencia.indexOf(clave(a))-secuencia.indexOf(clave(b));});
-  fichas.forEach(function (el) {
-    contServicios.appendChild(el);
-    var marca = el.dataset.brandbook || el.dataset.slug || (el.dataset.video==='reel-the-old-barber' ? 'the-old-barber' : el.dataset.video);
-    el.dataset.marca = marca;
-    if (!Array.from(cliente.options).some(function(o){return o.value === marca;})) {
-      cliente.add(new Option(marca==='intro-congreso' ? 'Congreso cristiano' : $('h3',el).textContent, marca));
-    }
+  var secuencia=['ink-house','the-old-barber','generacion-diferente','blefaroplastia-pachuca','videos','nutriologa-amparo-valdez'];
+  var catalogo=PROYECTOS.filter(function(p){return p.slug!=='videos'||VIDEOS.length;});
+  catalogo.sort(function(a,b){return secuencia.indexOf(a.slug)-secuencia.indexOf(b.slug);});
+  contServicios.innerHTML=catalogo.map(tarjeta).join('');
+  var fichas=$$('.obra',contServicios);
+  fichas.forEach(function(el){
+    cliente.add(new Option($('h3',el).textContent,el.dataset.slug));
     var v = $('video',el);
     if (!v) return;
     var play = $('.play', el);
     function pausa() {
       v.pause();
       play.setAttribute('aria-pressed','false');
-      play.textContent='▶';
+      play.textContent='▶︎';
     }
     function iniciar() {
       pausarVideos();
@@ -276,12 +295,12 @@
     pausarVideos();
     $$('.categorias a').forEach(function(a){a.setAttribute('aria-current',String(a.hash===hash));});
     var visibles=fichas.filter(function(el){
-      el.hidden=grupo==='marca' ? el.dataset.marca!==cliente.value : grupo!=='proyectos' && el.dataset.grupoObra!==grupo;
+      el.hidden=grupo==='marca' ? el.dataset.slug!==cliente.value : grupo!=='proyectos' && !el.dataset.grupoObra.split(' ').includes(grupo);
       return !el.hidden;
     });
     contServicios.dataset.cantidad=visibles.length;
     visibles.forEach(function(el,i){
-      el.style.setProperty('--columnas',visibles.length===9 ? [5,3,4,3,5,4,4,5,3][i] : visibles.length===5 ? [7,5,4,4,4][i] : 12/visibles.length);
+      el.style.setProperty('--columnas',visibles.length===6 ? [5,3,4,3,5,4][i] : visibles.length===5 ? [7,5,4,4,4][i] : 12/visibles.length);
       if(!reducirMovimiento && mover) el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:280,delay:i*24,fill:'backwards'});
     });
     $('#cuenta').textContent=visibles.length+' proyectos';
@@ -367,7 +386,7 @@
       'blefaroplastia-pachuca':'Historias y publicaciones que explican el procedimiento y resuelven dudas.',
       'nutriologa-amparo-valdez':'Piezas de educación nutricional y difusión de servicios.'
     };
-    var visual = (p.portada && window.Presenta) ? '<div class="caso__visual">' + window.Presenta.collage(p) + '</div>' : '';
+    var visual = p.brandbook ? '<div class="marca-visual"><img src="'+esc(p.brandbook.portada)+'" alt="'+esc(titulo(p))+'"></div>' : (p.portada && window.Presenta) ? '<div class="caso__visual">' + window.Presenta.collage(p) + '</div>' : '';
     var paleta = p.paleta ? ' paleta-hero' : ' t-' + esc(p.tono) + ' obra--tipo';
     var fichasHero = ficha('Contexto', p.contexto) + ficha('Objetivo', p.objetivo) + ficha('Mi aportación', p.participacion);
     if (!fichasHero && breve[p.slug]) fichasHero = ficha('Sobre el proyecto',p.resumen);
@@ -378,16 +397,16 @@
           '<div class="caso__chips">' +
             (rel ? '<span class="chip' + (fuerte ? ' chip--fuerte' : '') + '">' + esc(rel) + '</span>' : '<span class="chip-pendiente">Relación pendiente</span>') +
             (p.agencia && porSlug(p.agencia) > -1 ? '<button type="button" class="chip chip--enlace" data-ir="' + porSlug(p.agencia) + '">Ver Ink House</button>' : '') +
-            (servicio ? '<span class="chip">' + esc(servicio.nombre) + '</span>' : '') +
+            (servicio ? '<span class="chip">' + esc(p.brandbook ? 'Branding · Redes sociales' : servicio.nombre) + '</span>' : '') +
           '</div>' +
           (p.publicado === false ? '<p class="caso__aviso-borrador mono">Borrador: no se muestra al público</p>' : '') +
           '<h2 class="caso__titulo" id="casoTitulo">' + (p.tituloFirma && p.titulo && p.titulo.slice(-p.tituloFirma.length) === p.tituloFirma
             ? esc(p.titulo.slice(0, -p.tituloFirma.length).trim()) + ' <span class="caso__firma">' + esc(p.tituloFirma) + '</span>'
             : esc(titulo(p))) + '</h2>' +
-          '<p class="caso__resumen">' + esc(breve[p.slug] || p.resumen) + '</p>' +
+          '<p class="caso__resumen">' + esc(p.brandbook ? p.brandbook.resumen : breve[p.slug] || p.resumen) + '</p>' +
           (fichasHero ? '<details><summary>Acerca del proyecto</summary><dl class="caso__fichas">' + fichasHero + '</dl></details>' : '') +
           (p.aclaracion ? '<p class="caso__aclaracion">' + esc(p.aclaracion) + '</p>' : '') +
-          (p.brandbook && p.brandbook.href ? '<a class="caso__brandbook" href="' + esc(p.brandbook.href) + '">' + esc(p.brandbook.texto || 'Abrir brandbook') + ' <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>' : '') +
+          (p.brandbook ? '<nav class="atajos" aria-label="Apartados de la marca"><a class="caso__brandbook" href="'+esc(p.brandbook.href)+'">Brandbook interactivo ↗</a><button data-salto="redes">Redes sociales ↓</button><button data-salto="aplicaciones">Aplicaciones ↓</button></nav>' : '') +
         '</div>' + visual +
       '</div>' +
       '<span class="caso__explora" aria-hidden="true">Explora el proyecto <svg><use href="#i-abajo"/></svg></span>' +
@@ -407,6 +426,7 @@
       return window.Presenta ? window.Presenta.encabezado(s) :
         '<div class="bloque__cab"><h3 class="bloque__titulo">' + esc(s.titulo) + '</h3></div>';
     }
+    if(p.brandbook) html+='<div class="puente" data-parte="redes">De la identidad a las redes <span>↘</span></div>';
     (p.secciones || []).forEach(function (s) {
       var especial = window.Presenta && window.Presenta.html(s, p);
       if (especial) {
@@ -421,6 +441,15 @@
       '</section>';
     });
 
+    if(p.brandbook){
+      var objetos=p.slug==='the-old-barber' ? [['mockup-letrero','Letrero'],['mockup-delantal','Delantal'],['mockup-productos','Productos'],['mockup-gorra','Gorra']] :
+        [['cuaderno-1','Cuaderno'],['playeras','Playeras'],['gorra','Gorra'],['pin','Pin']];
+      html+='<section class="objetos-marca" data-parte="aplicaciones"><h3>Aplicaciones gráficas</h3><div data-grupo>'+
+        objetos.map(function(obj){
+          var ruta='assets/proyectos/'+p.slug+'/'+obj[0]+'.webp';
+          return '<button class="pieza__btn" data-src="'+ruta+'" data-titulo="'+obj[1]+'" data-alt="'+obj[1]+'"><img loading="lazy" src="'+ruta+'" alt="'+obj[1]+'"></button>';
+        }).join('')+'</div></section>';
+    }
     var decs = (p.decisiones || []).filter(function (d) { return d && (d.titulo || typeof d === 'string'); });
     if (decs.length || p.solucion) {
       html += '<section class="caso__seccion caso__seccion--decisiones">' +
@@ -465,7 +494,12 @@
   function mostrar(i) {
     actual = (i + PROYECTOS.length) % PROYECTOS.length;
     if (window.Presenta) window.Presenta.detener();
-    var conVideo = !!window.__subproyecto;
+    var destino=window.__subproyecto;
+    var conVideo=destino && PROYECTOS[actual].slug==='videos';
+    if(!conVideo) window.__subproyecto=null;
+    cuerpo.replaceChildren();
+    cuerpo.scrollTop=0;
+    caso.scrollTop=0;
     cuerpo.innerHTML = casoHTML(actual);
     if (window.Presenta) window.Presenta.iniciar(cuerpo);
     cuerpo.scrollTo({top:0,behavior:'instant'});
@@ -478,6 +512,20 @@
     });
     // Si se pidió un video concreto (#caso/videos/slug), videoteca.js actualiza el enlace al abrirlo
     if (!conVideo) history.replaceState(null, '', '#caso/' + PROYECTOS[actual].slug);
+    var vista=cuerpo.firstElementChild;
+    requestAnimationFrame(function(){
+      if(!vista.isConnected || conVideo) return;
+      cuerpo.scrollTop=0;
+      caso.scrollTop=0;
+      if(destino) salto(destino);
+    });
+  }
+  function salto(parte){
+    var seccion=$$('[data-parte]',cuerpo).find(function(el){return el.dataset.parte===parte;});
+    if (!seccion) return;
+    seccion.scrollIntoView({block:'start',behavior:'instant'});
+    history.replaceState(null,'','#caso/'+PROYECTOS[actual].slug+'/'+parte);
+
   }
 
   function abrir(i, desde) {
@@ -488,7 +536,7 @@
       if (typeof caso.showModal === 'function') caso.showModal(); else caso.setAttribute('open', '');
       raiz.style.overflow = 'hidden';
     }
-    $('#casoVolver').focus();
+    $('#casoVolver').focus({preventScroll:true});
   }
 
   function pasar(d){
@@ -588,6 +636,8 @@
     if (e.target === caso) cerrar();
     var z = e.target.closest('.pieza__btn');
     if (z && z.dataset.src) { e.preventDefault(); abrirVisor(z); return; }
+    var enlace=e.target.closest('[data-salto]');
+    if(enlace) salto(enlace.dataset.salto);
     var ir = e.target.closest('[data-ir]');
     if (ir) mostrar(Number(ir.dataset.ir));
   });
@@ -607,9 +657,6 @@
   contServicios.addEventListener('click', function (e) {
     var a = e.target.closest('.obra__enlace'); if (!a) return;
     var obra = a.closest('.obra');
-    if (obra.dataset.brandbook) return;   // el brandbook se abre como página normal
-    e.preventDefault();
-    if (obra.dataset.video) { window.__subproyecto = obra.dataset.video; abrir(porSlug('videos'), a); return; }
     abrir(porSlug(obra.dataset.slug), a);
   });
 
@@ -623,7 +670,7 @@
     var i = PROYECTOS.findIndex(function (p) { return p.slug === slug; });
     if (i < 0) return;
     if (sub) window.__subproyecto = sub;
-    if (i === actual && sub) mostrar(i); else abrir(i);
+    if (caso.open) mostrar(i); else abrir(i);
   }
   window.addEventListener('hashchange', desdeHash);
   desdeHash();

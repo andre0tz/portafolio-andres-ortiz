@@ -2,8 +2,7 @@
    VIDEOTECA
    Dentro del proyecto "Videos", cada video es una tarjeta.
    Al abrir una tarjeta, se expande y dentro aparecen el video,
-   su información (contexto, aportación, decisiones) y sus cuadros
-   clave. Los datos vienen de window.VIDEOS (videos.js).
+   su información (contexto, aportación, decisiones). Los datos vienen de window.VIDEOS (videos.js).
    Enlace directo a un video: index.html#caso/videos/slug
    presentaciones.js llama a Videoteca.html() para pintar la sección
    y a Videoteca.iniciar() cuando el caso se abre.
@@ -31,11 +30,6 @@
     var decisiones = (v.decisiones || []).map(function (d, i) {
       return '<li><span class="vt__num">' + dos(i + 1) + '</span><div><strong>' + esc(d.titulo) + '</strong><p>' + esc(d.texto) + '</p></div></li>';
     }).join('');
-    var cuadros = (v.cuadros || []).map(function (c, i) {
-      return '<button type="button" class="pieza__btn vt__cuadro" data-src="' + esc(c.src) + '" data-alt="' + esc('Cuadro del video: ' + c.titulo) +
-        '" data-titulo="' + esc(c.titulo) + '" data-desc="' + esc(v.resumen || '') + '" data-seccion="' + esc(v.titulo) + '" data-k="' + i + '" aria-label="Ampliar: ' + esc(c.titulo) + '">' +
-        '<img src="' + esc(c.src) + '" alt="" loading="lazy" decoding="async"></button>';
-    }).join('');
     return '<div class="vt__principal">' +
         '<figure class="vt__pantalla' + (v.formato === 'vertical' ? ' vt__pantalla--vertical' : '') + '">' +
           '<div class="vt__marco"><video class="vt__video" src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') +
@@ -49,8 +43,7 @@
           '</dl>' +
           (decisiones ? '<details><summary>Decisiones de diseño</summary><ol class="vt__decisiones">' + decisiones + '</ol></details>' : '') +
         '</div>' +
-      '</div>' +
-      (cuadros ? '<div class="vt__cuadros" data-grupo><p class="vt__sub">Cuadros clave</p><div class="vt__cuadros-fila">' + cuadros + '</div></div>' : '');
+      '</div>';
   }
 
   /* ---------- Una tarjeta por video ---------- */
@@ -117,7 +110,7 @@
     var pedido = window.__subproyecto; window.__subproyecto = null;
     if (pedido) {
       var t = tarjetas.filter(function (x) { return V[Number(x.dataset.v)].slug === pedido; })[0];
-      if (t) setTimeout(function () { abrir(t, false); }, 80);
+      if (t) requestAnimationFrame(function () { if (t.isConnected) abrir(t, false); });
     }
   }
 

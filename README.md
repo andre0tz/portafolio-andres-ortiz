@@ -46,10 +46,10 @@ Recomendación de peso: exporta en WebP a 1600 px del lado mayor (portadas) y 12
 
 ## Videos
 
-"Videos" es un proyecto más de la galería. Al abrirlo, cada video es una tarjeta; al abrir la tarjeta aparecen dentro el video, su información y sus cuadros clave. Para agregar uno:
+Producción audiovisual reúne los videos en tarjetas con portada, descripción y reproductor. Para agregar uno:
 
 1. Copia el MP4 (H.264) y una imagen de póster a `assets/proyectos/<nombre-del-video>/`.
-2. En `assets/js/videos.js`, copia un bloque `{ ... }` completo, pégalo al principio de la lista y cambia sus datos. El primero de la lista es el que se abre por defecto y su póster puede usarse como portada del proyecto (`portada` del proyecto "videos" en `proyectos.js`).
+2. En `assets/js/videos.js`, copia un bloque `{ ... }` completo, pégalo al principio de la lista y cambia sus datos. Las portadas de los dos primeros videos se combinan en la galería.
 3. Usa `formato: "vertical"` para Reels e historias (9:16) y `formato: "horizontal"` para 16:9.
 4. Sube el número de versión de `videos.js` en `index.html`.
 
@@ -57,7 +57,7 @@ Cada video tiene enlace directo: `index.html#caso/videos/slug`.
 
 ## Secciones por servicio
 
-La galería se puede filtrar por marca o por tres disciplinas. Branding, Redes sociales y Video (lista `SERVICIOS` en `assets/js/proyectos.js`). Branding muestra una tarjeta por cada proyecto con `brandbook: { href, disciplina, portada, resumen }` y la abre directo como página propia. Redes sociales muestra los proyectos con `servicio: "redes"` y abre su caso con publicaciones e historias. La sección Video muestra cada video de `assets/js/videos.js` como una tarjeta propia.
+Cada proyecto tiene una sola tarjeta. Una marca con brandbook figura tanto en Branding como en Redes sociales. En su ficha se puede abrir el manual independiente o saltar a las redes y las aplicaciones. Producción audiovisual agrupa todos los videos publicados.
 
 ## Paleta
 

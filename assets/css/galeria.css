@@ -1,9 +1,6 @@
 @font-face{font-family:Marker;src:url(../fonts/permanent-marker-latin-400-normal.woff2);font-display:swap}
 .nav{margin-bottom:-79px}
 .nav__in{height:78px}
-.nav .marca{font:1.55rem var(--pincel);color:white;transform:rotate(-4deg);text-transform:uppercase;gap:0}
-.marca span{color:var(--azul)}
-.nav--solida .marca{color:var(--texto)}
 .nav__links a{font:700 .95rem var(--f-texto);text-transform:none;letter-spacing:0}
 .nav__links a.activo,.nav__links a:hover{color:var(--tinta)}
 .nav__links a:after{background:var(--tinta);border-radius:100%;bottom:0}
@@ -163,7 +160,7 @@ details li{margin-bottom:5px}
 .pasos button{border-radius:50%;width:44px;height:44px;background:var(--violeta);color:white;font-size:22px}
 .pasos button:hover{background:var(--azul);color:#000}
 @media(prefers-reduced-motion:no-preference){
- [role=tabpanel],#caso .caso__hero{animation:subir .36s ease-out}
+ #caso .caso__hero{animation:subir .36s ease-out}
  @keyframes subir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 @media(max-width:1020px){
@@ -173,7 +170,6 @@ details li{margin-bottom:5px}
  .categorias nav{gap:5px}
  .categorias h2{font-size:1.7rem}
  #servicios .obra{grid-column:span 6}
- #servicios[data-cantidad="9"] .obra:first-child{grid-column:span 12}
  #servicios{--alto:24vw}
  #contacto .contacto__grid{grid-template-columns:1fr 1fr;gap:20px}
  #contacto .contacto__tarjeta{padding:18px}
@@ -181,7 +177,6 @@ details li{margin-bottom:5px}
 @media(max-width:760px){
  .nav__in{height:64px}
  .nav{margin-bottom:-65px}
- .nav .marca{font-size:1.03rem}
  .nav__acciones{gap:6px}
  .nav__links a{padding:13px}
  .inicio{background-image:var(--movil);background-size:100% 100%;padding:84px 0 49px}
@@ -201,7 +196,6 @@ details li{margin-bottom:5px}
  .categorias a,#pestanas button{font-size:clamp(.71rem,3.25vw,.9rem);padding-inline:2vw}
  .categorias a{justify-content:center;flex:1 0 auto}
  #servicios{--alto:31vw;gap:10px;margin-top:14px}
- #servicios[data-cantidad="9"] .obra:first-child{grid-column:span 6}
  #servicios .obra{border-radius:13px}
  #servicios .obra h3{font-size:clamp(.81rem,3.2vw,1.02rem)}
  .ficha-obra{padding:10px;gap:5px}
@@ -224,30 +218,21 @@ details li{margin-bottom:5px}
  .pasos{top:12px;right:12px}
  #caso .caso__volver{top:12px;left:12px}
 }
-.nav:not(.nav--solida) .marca{text-shadow:0 1px 3px #6711df,0 0 5px #6711df}
-.nav--solida .marca span{color:var(--tinta)}
 .inicio .botones .btn{flex:none}
 #contacto h2:after{content:"✧";position:absolute;top:0;right:10%;color:#42acff;transform:rotate(14deg);font:1.35em/1 var(--f-script)}
 #contacto h2{position:relative}
 #contacto h2 em:after{content:"";display:inline-block;vertical-align:middle;width:1em;height:.16em;background:#9149ff;transform:rotate(-12deg);margin-left:.24em;border-radius:100%}
-#sobre-mi .perfil-nav h2:before{content:"✳︎";color:var(--taller)}
+#sobre-mi .perfil-nav h2:before{content:"✧";color:var(--taller)}
 #servicios .obra:focus-within{outline:3px solid var(--tinta);outline-offset:3px}
 @media(min-width:761px) and (max-width:1020px){
- .nav .marca{font-size:1.05rem}
  .inicio{background-size:111% 100%}
  .categorias nav{order:3}
  #cliente{max-width:160px}
- #servicios[data-cantidad="9"] .obra:first-child{grid-column:span 6}
- #servicios[data-cantidad="9"] .obra:last-child{grid-column:span 12}
  #servicios .muestras img{max-width:calc(var(--alto)*.85)}
 }
 @media(max-width:760px){
  .inicio .botones{padding-inline:10px}
  .inicio .botones .btn{padding-inline:14px}
- .nav .marca{font-size:.95rem}
- #servicios[data-cantidad="9"] .obra:last-child{grid-column:span 12;display:grid;grid-template-columns:1fr 1fr;align-items:center}
- #servicios[data-cantidad="9"] .obra:last-child .avance{width:50%}
- #servicios[data-cantidad="9"] .obra:last-child .play{left:25%}
  #contacto h2:after{right:15%}
  .nav__in{gap:8px}
 }
@@ -265,7 +250,73 @@ details li{margin-bottom:5px}
 #caso .caso__seccion .vitrina__num{color:transparent}
 #caso .caso__seccion .vt__tarjeta{scroll-margin-top:80px}
 @media(min-width:761px) and (max-width:1020px){
- #servicios[data-cantidad="9"] .obra:last-child{display:grid;grid-template-columns:1fr 1fr;align-items:center}
- #servicios[data-cantidad="9"] .obra:last-child .avance{width:50%}
- #servicios[data-cantidad="9"] .obra:last-child .play{left:25%}
+}
+
+/* Navegación y gestos gráficos */
+.nav__in{justify-content:center}
+.nav__links{margin:0;gap:24px}
+.nav__acciones{margin:0}
+.nav--solida,.pie__fila,#proyectos,#sobre-mi,#contacto{border:0;box-shadow:none}
+#proyectos,#sobre-mi,#contacto{position:relative}
+main{overflow:clip;isolation:isolate}
+#proyectos:before,#sobre-mi:after,#contacto:before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ width:min(15vw,245px);aspect-ratio:2.1;background:var(--violeta);
+ border-radius:40% 60% 32% 68% / 48% 53% 47% 52%;opacity:.62;
+}
+#proyectos:before{right:101%;top:42%;transform:rotate(47deg);box-shadow:65px 18px 0 -20px #9040ff}
+#sobre-mi:after{left:100.8%;top:5%;background:#135af4;transform:rotate(-35deg);box-shadow:46px -36px 0 -22px var(--azul)}
+#contacto:before{bottom:-8%;right:95%;transform:rotate(22deg);opacity:.45}
+#contacto .contacto__grid{position:relative}
+#pestanas{position:relative;isolation:isolate}
+#pestanas:before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:var(--w);transform:translateX(var(--x));border-radius:36px;background:var(--azul);z-index:-1;transition:transform .38s var(--ease),width .38s var(--ease)}
+#pestanas button[aria-selected=true]{background:none}
+#pestanas button{transition:color .25s,box-shadow .25s}
+#paneles{position:relative;overflow-anchor:none}
+#paneles .salida{position:absolute;inset:0 0 auto;pointer-events:none}
+
+#paneles summary{transition:color .24s,transform .24s}
+#paneles summary:hover{transform:translateX(4px);color:var(--tinta)}
+@media(prefers-reduced-motion:no-preference){
+ #paneles details[open]>ul{animation:subir .32s ease-out}
+ .apps button:active b{transform:scale(.88)}
+}
+#casoCuerpo{min-height:0;scroll-behavior:auto;overflow-anchor:none}
+#caso .marca-visual{background:black;border:1px solid #333;border-radius:24px;overflow:hidden}
+.marca-visual img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.atajos{display:flex;gap:16px;flex-wrap:wrap;margin-top:25px;align-items:center}
+.atajos button{font-weight:700;min-height:44px}
+.atajos button:hover{color:var(--tinta)}
+.atajos .caso__brandbook{margin-top:0}
+.puente,.objetos-marca{width:min(90%,1280px);margin:auto;padding:42px 0;scroll-margin-top:70px}
+.puente,.objetos-marca h3{font:clamp(1.7rem,4vw,4rem)/1.1 var(--pincel);letter-spacing:-.04em}
+.puente span{color:var(--tinta)}
+.objetos-marca>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.objetos-marca .pieza__btn{background:white;aspect-ratio:1;height:auto;border-radius:18px;overflow:hidden;padding:6%;border:1px solid #ccc}
+.objetos-marca img{width:100%;height:100%;object-fit:contain;transition:transform .32s}
+.objetos-marca button:hover img{transform:scale(1.08)}
+.cine{display:grid;grid-template-columns:28% 72%;height:var(--alto);background:#000;position:relative;overflow:hidden}
+.cine img{min-width:0;min-height:0;width:100%;height:var(--alto);object-fit:cover}
+.cine:after{content:"";position:absolute;inset:0;pointer-events:none;border-block:8px dashed black;box-shadow:inset 0 0 0 3px #000}
+#servicios .avance{object-fit:contain}
+#caso .videoteca{grid-template-columns:repeat(2,minmax(0,1fr))}
+#caso .vt__mini{background:#000}
+#caso .vt__tarjeta--vertical .vt__mini img{object-fit:cover;object-position:center}
+#caso .vt__resumen{display:block}
+#caso .vt__tarjeta.abierta .vt__mini{display:none}
+#caso .pila-videos__p img{object-position:center}
+@media(max-width:980px){
+ .nav__in{justify-content:flex-end}
+ .nav__links{gap:0}
+ .objetos-marca>div{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ #paneles .salida{gap:20px}
+ #caso .videoteca{grid-template-columns:1fr}
+ #proyectos:before,#sobre-mi:after,#contacto:before{width:95px;opacity:.45}
+ #contacto:before{right:96%;bottom:0}
+ #proyectos:before{right:103%}
+ #sobre-mi:after{left:103%}
+ .atajos{gap:10px;font-size:.9rem}
+ #servicios .cine img:first-child{object-fit:cover}
 }
