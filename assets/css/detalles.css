@@ -11,22 +11,8 @@
 #caso .columnas{margin-block:3cqw}
 .fragmento{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080808;opacity:0;pointer-events:none;transition:opacity .25s}
 .fragmento.activo{opacity:1}
-.vistas [hidden]{display:none!important}
-.vistas [role=group]{display:flex;gap:4px;width:fit-content;padding:4px;border-radius:38px;border:1px solid var(--borde);margin:0 auto clamp(28px,4vw,56px)}
-.vistas [role=group] button,.compartir{padding:12px 18px;border-radius:32px;font:750 .94rem var(--f-texto);color:var(--fg)}
-.vistas [aria-pressed=true]:not(.ig__like){background:var(--azul);color:#071225}
-.vistas .mosaico{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-#caso .mosaico button{aspect-ratio:4/5;display:grid;place-items:center;border-radius:0;background:var(--borde);height:auto}
-#caso .mosaico img{height:100%;width:100%;object-fit:contain;min-height:0}
-#caso .mosaico button:hover{outline:3px solid var(--azul);z-index:1}
+.compartir{padding:12px 18px;border-radius:32px;font:750 .94rem var(--f-texto);color:var(--fg)}
 .ig__pie{display:none}
-.feed .ig__pie{display:block;margin:0;padding:0 14px 16px;font-size:.87rem;line-height:1.45}
-.feed .ig__pie strong{margin-right:.3em}
-.feed .ig__cab{padding-block:12px}
-.feed .ig__media img{object-fit:contain}
-.feed .ig__acciones{padding-bottom:9px}
-.feed .ig__nombre{font-size:.88rem}
-.feed .ig__avatar{width:34px;height:34px}
 .contactar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px;padding:clamp(32px,6vw,90px) 5%}
 .contactar .btn{color:#080910;text-align:center}
 .compartir{border:1px solid var(--taller)}
@@ -45,8 +31,6 @@
  #servicios .obra h3{font-size:clamp(1rem,4.2vw,1.18rem);line-height:1.24;overflow-wrap:anywhere}
  .ficha-obra span{font-size:.89rem;line-height:1.35;color:var(--muted)}
  .ficha-obra{padding:13px 11px}
- #caso .vistas .feed{grid-template-columns:1fr;max-width:410px;gap:25px}
- .vistas [role=group] button{padding-inline:13px}
  #visor.vertical .visor__escena{display:flex;justify-content:center}
  #visor.vertical .visor__marco{width:100%}
  #visor.vertical :is(.visor__prev,.visor__next){position:absolute;bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -72,10 +56,7 @@
  @keyframes flotar{from{translate:0 -1.1%}to{translate:0 1.1%}}
  .dibujado:is(h2,h3):after,.dibujado:is(svg,span){animation:tintaEntra .88s ease-out .18s backwards}
  @keyframes tintaEntra{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
- .mosaico:not([hidden]){animation:revelarMosaico .36s ease-out}
- @keyframes revelarMosaico{from{opacity:.1;translate:0 12px}}
 }
-#caso .vistas .feed .ig__pie{color:inherit}
 #visor .visor__btn{color:white}
 .vt__mini:has(.activo) .vt__play{opacity:0}
 /* Reserva para que los controles fijos nunca oculten la galería en móvil. */
@@ -100,7 +81,6 @@
 #servicios .muestras,#servicios .cine{overflow:hidden;border-radius:10px}
 .muestras img,.principal:hover,.recortes img{box-shadow:none}
 .recortes,.recortes img,.recortes img+img{background:none;border:0;border-radius:0}
-#caso :is(.ig,.vt__tarjeta,.relato,.visor__marco img,.pila-videos__p,.fbcaso,.vitrina__ig,.caso__volver),#caso .feed .ig.visto:hover,#caso .caso__visual .ig{
  box-shadow:none;border:0
 }
 #caso .vt__tarjeta{border-radius:0}
@@ -120,7 +100,6 @@
 #caso .caso__fondo{opacity:.37}
 [data-theme=claro] #caso .caso__fondo{opacity:.24}
 #caso .caso__visual .ig__media{background:transparent}
-#caso .vistas [role=group]{border:0}
 #caso .caso__lienzo{--marca:var(--tinta)}
 #caso .paleta-barber{--marca:#ffdb21}
 #caso .paleta-gdi{--marca:#ff863f}
@@ -174,3 +153,22 @@ html:has(#caso[open]) main :is(.ondas,.formas) i,.en-pausa,.en-pausa *,
 .atajos a svg,.puente span svg{width:1em;height:1em;display:inline-block;vertical-align:middle}
 .atajos a svg{margin-left:.4em}
 .puente span svg{transform:rotate(-45deg)}
+
+/* Índice de proyectos */
+#servicios,#servicios[data-cantidad="1"]{--alto:clamp(166px,19vw,276px);--ancho:43%;display:flex;flex-direction:column;gap:0;counter-reset:obra}
+#servicios .obra,#servicios[data-cantidad="1"] .obra{display:flex;flex-direction:row;align-items:center;gap:6%;max-width:none;width:100%;counter-increment:obra;padding-block:clamp(16px,2.2vw,36px);border-top:1px solid var(--linea)}
+#servicios .obra[hidden]{display:none}
+#servicios :is(.muestras,.cine,.obra__portada,.avance){width:var(--ancho);height:var(--alto);flex:none}
+#servicios .avance{top:50%;translate:0 -50%}
+#servicios .play{left:calc(var(--ancho)/2);top:50%}
+#servicios .ficha-obra{display:flex;flex-direction:column-reverse;gap:12px;padding:0 44px 0 0;min-width:0}
+#servicios .obra h3{font:400 clamp(1.75rem,4vw,4.3rem)/1.13 Anton,sans-serif;text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+#servicios .ficha-obra span:before{content:counter(obra,decimal-leading-zero) " / ";font-weight:800;color:var(--tinta);margin-right:6px}
+#servicios .ficha-obra svg{top:50%;translate:0 -50%;width:34px;height:34px;transition:rotate .25s}
+#servicios .obra:hover svg{rotate:45deg}
+@media(max-width:700px){
+ #servicios,#servicios[data-cantidad="1"]{--alto:30vw;--ancho:40%}
+ #servicios .ficha-obra{padding:0;gap:6px}
+ #servicios .obra h3{font-size:clamp(1rem,5.55vw,2rem)}
+ #servicios .ficha-obra span{font-size:clamp(.8rem,3.55vw,1rem)}
+}

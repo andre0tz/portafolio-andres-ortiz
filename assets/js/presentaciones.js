@@ -75,53 +75,75 @@
     return '<article class="ig"' + (extra || '') + '>' + cabeceraIG(cu) + media + accionesIG() + (d.seccion && x.titulo ? '<p class="ig__pie"><strong>'+esc(cu.nombre)+'</strong> '+esc(x.titulo)+'</p>' : '') + '</article>';
   }
 
-  /* ---------- Encabezado de sección ---------- */
-  function contar(s) {
-    if (s.capitulos) return s.capitulos.reduce(function (a, c) { return a + c.piezas.length; }, 0);
-    if (s.carruseles) return s.carruseles.length;
-    return (s.piezas || []).length;
-  }
+  // La cabecera y la obra comparten una misma composición.
   function encabezado(s) {
-    var e = s.encabezado || {};
-    var l1 = e.linea1 || s.titulo || '', l2 = e.linea2 || '';
-    var n = contar(s), unidad = s.unidad || (n === 1 ? 'pieza' : 'piezas');
-    return '<header class="sec-cab" data-aparece>' +
-      '<div class="sec-cab__texto">' +
-        (e.ante ? '<p class="sec-cab__ante">' + esc(e.ante) + '</p>' : '') +
-        '<h3 class="sec-cab__titulo"><span class="l1"><span>' + esc(l1) + '</span></span>' + (l2 ? '<span class="l2"><span>' + esc(l2) + '</span></span>' : '') + '</h3>' +
-      '</div>' +
-      (s.nota || s.ayuda ? '<div class="sec-cab__lado">' + (s.nota ? '<p class="sec-cab__nota">' + esc(s.nota) + '</p>' : '') +
-        (s.ayuda ? '<p class="sec-cab__ayuda">' + esc(s.ayuda) + '</p>' : '') + '</div>' : '') +
-    '</header>';
+    const e = s.encabezado || {};
+    const trazo = '<svg class="gesto" viewBox="0 0 188 58" aria-hidden="true"><path pathLength="1" d="M5 21 Q65 4 105 21 T179 19 M156 12 L181 18 165 41"/></svg>';
+    const accesos = s.temas ? '<div class="consultas">'+s.temas.map(t=>
+      '<button type="button" data-oficio="'+t.inicio+'">'+esc(t.nombre)+'</button>'
+    ).join('')+'</div>' : s.tipo==='escaparate' ? '<div class="oficio">'+s.parrilla.map((x,i)=>{
+      const pieza=s.piezas.find(y=>y.src===x.src);
+      return pieza ? '<button data-oficio="'+i+'">'+esc(pieza.etiqueta)+'</button>' : '';
+    }).join('')+'</div>' : '';
+    const temas = (s.carruseles || []).map((c,j)=>
+      '<button type="button" aria-pressed="'+(j===0)+'" data-tema="'+j+'"><b>'+dos(j+1)+'</b><span>'+esc(c.titulo)+'</span>'+icono('i-flecha')+'</button>'
+    ).join('');
+    return '<header class="rotulo" data-aparece><h3>'+esc(e.linea1 || s.titulo)+
+      (e.linea2?' <em>'+esc(e.linea2)+'</em>':'')+'</h3>'+
+      (s.nota?'<p>'+esc(s.nota)+'</p>':'')+
+      (s.tipo==='feed'&&!s.temas?trazo:'')+accesos+
+      (temas?'<div class="temario" role="group" aria-label="Elegir carrusel">'+temas+'</div>':'')+'</header>';
   }
 
-  /* ---------- Feed: muro de tres columnas ---------- */
-  function feed(s, p) {
-    var cu = cuentaDe(p), cols = [[], [], [], []];   // cuatro columnas en escritorio
-    var sec = (s.encabezado && s.encabezado.ante) || s.titulo;
-    s.piezas.forEach(function (x, k) { cols[k % 4].push(postIG(x, p, cu, ' style="--k:' + k + '"', { desc: s.nota, seccion: sec, k: k })); });
-    return '<div class="feed" data-feed data-grupo>' + cols.map(function (c, i) {
-      return '<div class="feed__col" data-vel="' + [-0.6, 1, -0.25, 0.7][i] + '">' + c.join('') + '</div>';
-    }).join('') + '</div>';
+  // Pila de publicaciones. Los controles y el visor usan el mismo orden.
+  function feed(s,p) {
+    const cuenta=cuentaDe(p);
+    const piezas=s.tipo==='escaparate'?s.parrilla.map(x=>s.piezas.find(y=>y.src===x.src)||x):s.piezas;
+    return '<div class="edicion" data-edicion role="region" aria-roledescription="carrusel" aria-label="'+esc(s.titulo)+'">'+
+      '<div class="pliegos" data-grupo>'+piezas.map((x,i)=>
+        postIG(x,p,cuenta,' data-lugar="'+Math.min(i,3)+'"',{seccion:s.titulo,k:i})
+      ).join('')+'</div>'+
+      '<div class="hojeo"><button type="button" aria-label="Publicación anterior">'+icono('i-flecha','ico gira-izq')+'</button>'+
+      '<span aria-live="polite"></span><button type="button" aria-label="Publicación siguiente">'+icono('i-flecha','ico gira-der')+'</button></div></div>';
   }
 
-  function iniciarFeed(el, raiz) {
-    if (reducir) return;
-    var cols = $$('.feed__col', el), pendiente = 0, visible=false;
-    var grande=matchMedia('(min-width:1101px)');
-    var io=new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible) alMover();},{root:raiz});
-    io.observe(el);
-    function mover() {
-      pendiente = false;
-      var r = el.getBoundingClientRect(), vh = innerHeight;
-      if (r.bottom < 0 || r.top > vh) return;
-      var t = (vh - r.top) / (vh + r.height) - 0.5;
-      cols.forEach(function (c) { c.style.transform = 'translate3d(0,' + (t * 120 * Number(c.dataset.vel)).toFixed(1) + 'px,0)'; });
+  function iniciarEdicion(el) {
+    const pila=$('.pliegos',el), piezas=$$('.ig',pila), n=piezas.length;
+    const accesos=$$('[data-oficio]',el.parentElement);
+    accesos.forEach(b=>b.onclick=()=>ir(Number(b.dataset.oficio)));
+    let actual=0, toque;
+    function ir(k){
+      actual=(k+n)%n;
+      accesos.forEach((b,i)=>{
+        const fin=b.closest('.consultas') ? Number(accesos[i+1]?.dataset.oficio ?? n) : Number(b.dataset.oficio)+1;
+        b.setAttribute('aria-pressed',String(actual>=Number(b.dataset.oficio) && actual<fin));
+      });
+      piezas.forEach((pieza,i)=>{
+        const lugar=(i-actual+n)%n;
+        pieza.dataset.lugar=Math.min(lugar,3);
+        pieza.setAttribute('aria-hidden',String(lugar!==0));
+        $$('button',pieza).forEach(b=>b.tabIndex=lugar?-1:0);
+      });
+      $('.hojeo span',el).textContent=dos(actual+1)+' / '+dos(n);
     }
-    function alMover() { if (visible && grande.matches && !pendiente) pendiente=requestAnimationFrame(mover); }
-    raiz.addEventListener('scroll', alMover, { passive: true });
-    limpiezas.push(function () { io.disconnect();cancelAnimationFrame(pendiente);raiz.removeEventListener('scroll', alMover); });
-    alMover();
+    const [prev,next]=$$('.hojeo button',el);
+    prev.onclick=()=>ir(actual-1);
+    next.onclick=()=>ir(actual+1);
+    el.onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      ir(actual+(e.key==='ArrowRight'?1:-1));
+      if(pila.contains(e.target)) $('[data-lugar="0"] .ig__media',pila).focus({preventScroll:true});
+    };
+    pila.addEventListener('touchstart',e=>{toque=e.touches.length===1?e.touches[0]:null;},{passive:true});
+    pila.ontouchcancel=()=>{toque=null;};
+    pila.addEventListener('touchend',e=>{
+      if(!toque)return;
+      const fin=e.changedTouches[0], x=fin.clientX-toque.clientX, y=fin.clientY-toque.clientY;
+      toque=null;
+      if(Math.abs(x)>42 && Math.abs(x)>Math.abs(y)*1.4) ir(actual+(x<0?1:-1));
+    },{passive:true});
+    ir(0);
   }
 
   /* ---------- Escenario: carrusel con profundidad ---------- */
@@ -304,11 +326,9 @@
   /* ---------- Carruseles de Instagram ---------- */
   function carruseles(s, p) {
     var cu = cuentaDe(p), sec = (s.encabezado && s.encabezado.ante) || s.titulo;
-    return '<div class="fila" data-fila>' +
-      '<button type="button" class="fila__flecha fila__flecha--prev" data-fila-paso="-1" aria-label="Carruseles anteriores">' + icono('i-flecha', 'ico gira-izq') + '</button>' +
-      '<div class="carruseles">' + (s.carruseles || []).map(function (c, j) {
+    return '<div class="series">'+s.carruseles.map(function(c,j){
       var n = c.piezas.length;
-      return '<figure class="carrusel-pieza" style="--j:' + j + '">' +
+      return '<figure class="carrusel-pieza" ' + (j ? 'hidden' : '') + '>' +
         '<article class="ig ig--carrusel">' + cabeceraIG(cu) +
           '<div class="ig__media carrusel" data-carrusel>' +
             '<div class="carrusel__pista" data-grupo tabindex="0" aria-label="Carrusel: ' + esc(c.titulo) + '">' +
@@ -323,11 +343,18 @@
           '</div>' +
           accionesIG('<span class="carrusel__puntos" aria-hidden="true">' + c.piezas.map(function (_, k) { return '<i' + (k === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</span>') +
         '</article>' +
-        '<figcaption><b>' + esc(c.titulo) + '</b>' + (c.desc ? '<span>' + esc(c.desc) + '</span>' : '') + '</figcaption>' +
-      '</figure>';
-    }).join('') + '</div>' +
-      '<button type="button" class="fila__flecha fila__flecha--next" data-fila-paso="1" aria-label="Más carruseles">' + icono('i-flecha', 'ico gira-der') + '</button>' +
-    '</div>';
+        '<figcaption>'+esc(c.desc)+'</figcaption></figure>';
+    }).join('')+'</div>';
+  }
+  function iniciarSeries(el){
+    const piezas=$$('.carrusel-pieza',el);
+    const temas=$$('[data-tema]',el.parentElement);
+    temas.forEach((b,j)=>b.onclick=()=>{
+      piezas.forEach((p,i)=>{
+        p.hidden=i!==j;
+        temas[i].setAttribute('aria-pressed',String(i===j));
+      });
+    });
   }
 
   function iniciarCarrusel(el) {
@@ -369,27 +396,6 @@
     return hallada;
   }
 
-  /* ---------- Fila horizontal con flechas ---------- */
-  function iniciarFila(el) {
-    var pista = $('.carruseles', el), prev = $('[data-fila-paso="-1"]', el), next = $('[data-fila-paso="1"]', el);
-    function pintar() {
-      var max = pista.scrollWidth - pista.clientWidth - 2;
-      el.classList.toggle('sin-desborde', max <= 0);
-      prev.disabled = pista.scrollLeft <= 2; next.disabled = pista.scrollLeft >= max;
-    }
-    [prev, next].forEach(function (b) {
-      b.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var item = $('.carrusel-pieza', pista), paso = item ? item.offsetWidth + 32 : pista.clientWidth * .8;
-        pista.scrollBy({ left: Number(b.dataset.filaPaso) * paso, behavior: reducir ? 'auto' : 'smooth' });
-      });
-    });
-    pista.addEventListener('scroll', function () { requestAnimationFrame(pintar); }, { passive: true });
-    addEventListener('resize', pintar);
-    limpiezas.push(function () { removeEventListener('resize', pintar); });
-    pintar();
-  }
-
   /* ---------- Collage de portada ---------- */
   function collage(p) {
     var cu = cuentaDe(p), lista = [p.portada].concat(p.collage || p.vistazo || []).filter(Boolean).slice(0, 5);
@@ -427,52 +433,6 @@
         '<figcaption><span class="objeto__num">' + String(k + 1).padStart(2, '0') + '</span><strong>' + esc(x.titulo) + '</strong>' + (x.desc ? '<span class="objeto__desc">' + esc(x.desc) + '</span>' : '') + '</figcaption>' +
       '</figure>';
     }).join('') + '</div>';
-  }
-
-  /* ---------- Parrilla de Instagram ---------- */
-  /* Teléfono con el perfil de Instagram: barra de estado, cabecera, biografía,
-     pestañas y la cuadrícula de tres columnas. Las piezas con foto: true son
-     fotografías de apoyo y no se amplían.
-     modo "escaparate": cada diseño de la cuadrícula selecciona su publicación
-     en la vitrina de al lado en lugar de abrir el visor. */
-  function telefonoParrilla(piezas, p, s, modo, vitrinaPiezas) {
-    var cu = cuentaDe(p), sec = (s.encabezado && s.encabezado.ante) || s.titulo, k = 0;
-    var usuario = (p.cuenta && p.cuenta.usuario) || cu.nombre.toLowerCase().replace(/[^a-z0-9]+/g, '');
-    var bio = (p.cuenta && p.cuenta.bio) || [];
-    var celdas = piezas.map(function (x) {
-      if (x.foto) return '<li class="parrilla__celda parrilla__celda--foto"><img src="' + esc(x.src) + '" alt="' + esc(x.alt) + '" loading="lazy" decoding="async"></li>';
-      if (modo === 'escaparate') {
-        // Busca la misma publicación en la vitrina para poder seleccionarla
-        var i = -1;
-        vitrinaPiezas.forEach(function (v, j) { if (v.src === x.src) i = j; });
-        return '<li class="parrilla__celda"><button type="button" class="parrilla__elegir" data-vitrina-celda="' + i + '" aria-label="Ver en la vitrina: ' + esc(x.titulo || x.alt) + '"' + (i === 0 ? ' aria-current="true"' : '') + '>' + imagen(x) + '</button></li>';
-      }
-      return '<li class="parrilla__celda"><button type="button" class="pieza__btn"' + datos(x, s.nota, sec, k++) + ' aria-label="Ampliar: ' + esc(x.titulo || x.alt) + '">' + imagen(x) + '</button></li>';
-    }).join('');
-    return '<div class="telefono parrilla__telefono">' +
-        '<div class="telefono__estado" aria-hidden="true"><span>9:41</span><i class="telefono__isla"></i><span class="telefono__senal"><b></b><b></b><b></b></span></div>' +
-        '<div class="parrilla__barra" aria-hidden="true"><strong>' + esc(usuario) + '</strong>' + icono('i-ig-mas', 'ico') + '</div>' +
-        '<div class="parrilla__cab">' + avatar(cu, 'parrilla__avatar') +
-          '<div class="parrilla__datos"><strong>' + esc(p.titulo || cu.nombre) + '</strong><span><b>' + piezas.length + '</b> publicaciones</span></div></div>' +
-        (bio.length ? '<div class="parrilla__bio">' + bio.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' : '') +
-        '<div class="parrilla__pestanas" aria-hidden="true"><span class="activa"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>' +
-        '<ul class="parrilla__rejilla">' + celdas + '</ul>' +
-        '<div class="parrilla__inicio" aria-hidden="true"><i></i></div>' +
-      '</div>';
-  }
-
-  function parrilla(s, p) {
-    return '<div class="parrilla" data-grupo>' + telefonoParrilla(s.piezas, p, s) + '</div>';
-  }
-
-  /* ---------- Escaparate: perfil completo junto a la vitrina de publicaciones ---------- */
-  /* A la izquierda, el teléfono con toda la parrilla; a la derecha, la vitrina.
-     Tocar un diseño en la cuadrícula lo pone al frente en la vitrina. */
-  function escaparate(s, p) {
-    return '<div class="escaparate">' +
-      '<div class="escaparate__perfil parrilla">' + telefonoParrilla(s.parrilla || s.piezas, p, s, 'escaparate', s.piezas) + '</div>' +
-      '<div class="escaparate__vitrina">' + vitrina(s, p) + '</div>' +
-    '</div>';
   }
 
   /* ---------- Videos: una tarjeta por video (ver videoteca.js) ---------- */
@@ -543,88 +503,8 @@
     return '<div class="franja" aria-hidden="true"><div class="franja__pista"><div>' + uno + '</div><div>' + uno + '</div></div></div>';
   }
 
-  /* ---------- Vitrina: una publicación al frente y el índice al lado ---------- */
-  /* Cada pieza puede llevar "etiqueta" (Servicio, Promoción...). La pieza
-     del frente cambia con un corte diagonal, como una navaja. */
-  function vitrina(s, p) {
-    var cu = cuentaDe(p), n = s.piezas.length, sec = (s.encabezado && s.encabezado.ante) || s.titulo;
-    var media = s.piezas.map(function (x, k) {
-      var activa = k === 0 ? ' activa' : '';
-      return x.src
-        ? '<button type="button" class="pieza__btn vitrina__img' + activa + '"' + datos(x, s.nota, sec, k) + ' aria-label="Ampliar: ' + esc(x.titulo || x.alt) + '"' + (k ? ' tabindex="-1" aria-hidden="true"' : '') + '>' + imagen(x) + '</button>'
-        : '<div class="vitrina__img' + activa + '">' + hueco(x, p.slug) + '</div>';
-    }).join('');
-    var lista = s.piezas.map(function (x, k) {
-      return '<li><button type="button" class="vitrina__item" data-ir-vitrina="' + k + '" aria-pressed="' + (k === 0) + '">' +
-        '<span class="vitrina__n">' + dos(k + 1) + '</span>' +
-        '<span class="vitrina__txt">' + (x.etiqueta ? '<span class="vitrina__etq">' + esc(x.etiqueta) + '</span>' : '') +
-          '<b>' + esc(x.titulo || x.alt) + '</b>' + (x.desc ? '<span class="vitrina__desc"><span>' + esc(x.desc) + '</span></span>' : '') + '</span>' +
-        '<i class="vitrina__barra" aria-hidden="true"><i></i></i>' +
-      '</button></li>';
-    }).join('');
-    return '<div class="vitrina" data-vitrina data-grupo>' +
-      '<div class="vitrina__escena">' +
-        '<p class="vitrina__num" aria-hidden="true"><b>01</b><span>/' + dos(n) + '</span></p>' +
-        '<article class="ig vitrina__ig">' + cabeceraIG(cu) +
-          '<div class="ig__media vitrina__media">' + media + '<i class="vitrina__navaja" aria-hidden="true"></i></div>' +
-          accionesIG() +
-        '</article>' +
-      '</div>' +
-      '<ol class="vitrina__lista" aria-label="Publicaciones">' + lista + '</ol>' +
-    '</div>';
-  }
-
-  function iniciarVitrina(el) {
-    var imgs = $$('.vitrina__img', el), items = $$('.vitrina__item', el), num = $('.vitrina__num b', el);
-    var escena = $('.vitrina__escena', el), n = imgs.length, actual = 0;
-    var envoltura = el.closest('.escaparate');
-    var celdas = envoltura ? $$('[data-vitrina-celda]', envoltura) : [];
-    function ir(k, foco) {
-      k = (k + n) % n;
-      if (k === actual) { if (foco) items[k].focus(); return; }
-      imgs.forEach(function (im, i) {
-        im.classList.remove('previa', 'entra');
-        if (i === actual) { im.classList.remove('activa'); im.classList.add('previa'); }
-        if (i === k) { void im.offsetWidth; im.classList.add('activa', 'entra'); }
-        if (im.matches('button')) { im.tabIndex = i === k ? 0 : -1; if (i === k) im.removeAttribute('aria-hidden'); else im.setAttribute('aria-hidden', 'true'); }
-      });
-      items.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === k)); });
-      // Marca en la cuadrícula del teléfono la publicación que está al frente
-      celdas.forEach(function (c) { if (Number(c.dataset.vitrinaCelda) === k) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
-      el.classList.remove('corta'); void el.offsetWidth; el.classList.add('corta');
-      num.textContent = dos(k + 1);
-      num.classList.remove('cambia'); void num.offsetWidth; num.classList.add('cambia');
-      actual = k;
-      if (foco) items[k].focus();
-    }
-    celdas.forEach(function (c) {
-      c.addEventListener('click', function () { var k = Number(c.dataset.vitrinaCelda); if (k >= 0) ir(k); });
-    });
-    items.forEach(function (b, i) {
-      b.addEventListener('click', function () { ir(i); });
-      b.addEventListener('keydown', function (e) {
-        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (d) { e.preventDefault(); e.stopPropagation(); ir(actual + d, true); }
-      });
-      // La barra del elemento activo marca el tiempo; al llenarse pasa a la siguiente.
-      $('.vitrina__barra i', b).addEventListener('animationend', function () { if (i === actual) ir(actual + 1); });
-    });
-    if (!reducir) {
-      escena.addEventListener('pointermove', function (e) {
-        var r = escena.getBoundingClientRect();
-        escena.style.setProperty('--rx', (((e.clientY - r.top) / r.height - .5) * -8).toFixed(2) + 'deg');
-        escena.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + 'deg');
-      });
-      escena.addEventListener('pointerleave', function () { escena.style.setProperty('--rx', '0deg'); escena.style.setProperty('--ry', '0deg'); });
-    } else el.classList.add('quieta');
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (en) { el.classList.toggle('fuera', !en[0].isIntersecting); }, { threshold: .3 });
-      io.observe(el); limpiezas.push(function () { io.disconnect(); });
-    }
-  }
-
   /* ---------- Interfaz pública ---------- */
-  var TIPOS = { feed: feed, escenario: escenario, historias: historias, carruseles: carruseles, abanico: abanico, vitrina: vitrina, facebook: facebook, objetos: objetos, videoteca: videoteca, parrilla: parrilla, escaparate: escaparate };
+  var TIPOS = { feed: feed, escenario: escenario, historias: historias, carruseles: carruseles, abanico: abanico, facebook: facebook, objetos: objetos, videoteca: videoteca, escaparate: feed };
 
   window.Presenta = {
     html: function (s, p) { var f = TIPOS[s.tipo]; return f ? f(s, p) : null; },
@@ -633,14 +513,13 @@
     cinta: cinta,
     postIG: function (x, p) { return postIG(x, p, cuentaDe(p)); },
     iniciar: function (raiz) {
-      $$('[data-feed]', raiz).forEach(function (el) { iniciarFeed(el, raiz); });
+      $$('[data-edicion]', raiz).forEach(iniciarEdicion);
       $$('[data-escenario]', raiz).forEach(iniciarEscenario);
       $$('[data-historias]', raiz).forEach(iniciarHistorias);
       $$('[data-carrusel]', raiz).forEach(iniciarCarrusel);
-      $$('[data-fila]', raiz).forEach(iniciarFila);
-      $$('[data-vitrina]', raiz).forEach(iniciarVitrina);
+      $$('.series',raiz).forEach(iniciarSeries);
       if (window.Videoteca) $$('[data-videoteca]', raiz).forEach(window.Videoteca.iniciar);
-      var aparecen = $$('[data-aparece], .feed .ig', raiz);
+      var aparecen = $$('[data-aparece]', raiz);
       if ('IntersectionObserver' in window && !reducir) {
         var io = new IntersectionObserver(function (en) {
           en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } });

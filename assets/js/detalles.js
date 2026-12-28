@@ -37,11 +37,6 @@ window.Detalles = (function () {
     const previa=src.replace('assets/', 'assets/previas/');
     return 'sizes="(max-width:700px) 19vw, 190px" srcset="'+previa+' 240w'+(ahorrar()?'':', '+src.replace('proyectos/',window.ANCHOS[src]?'ligeros/':'proyectos/')+' 480w')+'"';
   }
-  function vistas(s, html, escapar) {
-    const grilla = s.piezas.map((x,k) => x.src ?
-      '<button class="pieza__btn" data-k="'+k+'" data-src="'+escapar(x.src)+'" data-seccion="Publicaciones" data-alt="'+escapar(x.alt)+'" data-titulo="'+escapar(x.titulo)+'" data-desc="'+escapar(x.desc||s.nota)+'"><img loading="lazy" '+imagen(x.src)+' src="'+escapar(x.src)+'" alt="'+escapar(x.alt||x.titulo)+'"></button>' : '').join('');
-    return '<div class="vistas"><div role="group" aria-label="Vista de Instagram"><button aria-pressed="true">Publicaciones</button><button aria-pressed="false">Cuadrícula</button></div><div>'+html+'</div><div hidden class="mosaico" data-grupo>'+grilla+'</div></div>';
-  }
   function dibujar(raiz) {
     if (reducir.matches || !window.IntersectionObserver) return;
     const io = new IntersectionObserver(entradas => entradas.forEach(e=>{
@@ -51,15 +46,6 @@ window.Detalles = (function () {
     return ()=>io.disconnect();
   }
   function iniciar(raiz,p) {
-    raiz.querySelectorAll('.vistas').forEach(v=>{
-      const [grupo,feed,cuadros] = v.children;
-      Array.from(grupo.children).forEach((b,i)=> b.onclick=()=>{
-        feed.hidden = !!i;
-        cuadros.hidden = !i;
-        for (const btn of grupo.children) btn.setAttribute('aria-pressed', String(btn===b));
-        if (!i) raiz.dispatchEvent(new Event('scroll'));
-      });
-    });
     const banner = raiz.querySelector('.caso__cabeza');
     let fotograma=0, puntero;
     banner.onpointermove = e=>{
@@ -114,5 +100,5 @@ window.Detalles = (function () {
       raiz.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});
     };
   }
-  return {ahorrar,imagen,video,miniatura,vistas,iniciar,dibujar};
+  return {ahorrar,imagen,video,miniatura,iniciar,dibujar};
 })();

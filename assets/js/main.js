@@ -420,9 +420,6 @@
       return !el.hidden;
     });
     contServicios.dataset.cantidad=visibles.length;
-    visibles.forEach(function(el,i){
-      el.style.setProperty('--columnas',visibles.length===6 ? [5,3,4,3,5,4][i] : visibles.length===5 ? [7,5,4,4,4][i] : 12/visibles.length);
-    });
     if(animar){
       reorganizar(antes);
       var delta=altoAnterior-contServicios.offsetHeight;
@@ -508,12 +505,12 @@
     var servicio = SERVICIOS.filter(function (sv) { return sv.id === p.servicio; })[0];
 
     var breve = {
-      'generacion-diferente':'Diseñé una identidad para este grupo juvenil cristiano y la llevé a Facebook e Instagram para anunciar sus encuentros.',
-      'the-old-barber':'Diseñé el monograma y las redes de esta barbería conceptual con fotos de cortes y caligrafía clásica.',
-      'ink-house':'Diseñé campañas de temporada y piezas para presentar dos nuevos servicios de la agencia en redes.',
-      'blefaroplastia-pachuca':'Convertí dudas sobre la cirugía de párpados en publicaciones e historias para explicar el procedimiento a posibles pacientes.',
-      'nutriologa-amparo-valdez':'Combiné fotografías y textos breves para presentar la consulta de nutrición y aclarar mitos sobre alimentación.',
-      'videos':'Edité un reel de identidad visual y una introducción para un congreso con animación tipográfica.'
+      'generacion-diferente':'Creé la identidad de este grupo juvenil cristiano. La llama del logotipo aparece en las invitaciones a sus encuentros.',
+      'the-old-barber':'Para esta barbería conceptual diseñé un monograma y una identidad en negro y amarillo que llevé a Instagram y Facebook.',
+      'ink-house':'Diseñé anuncios para la imprenta y dos campañas de lanzamiento, una para apps de pedidos y otra para invitaciones digitales.',
+      'blefaroplastia-pachuca':'Diseñé una serie de preguntas y respuestas sobre la cirugía de párpados para quienes están considerando una valoración.',
+      'nutriologa-amparo-valdez':'Diseñé para Amparo una serie sobre diabetes, obesidad y los mitos que llegan a consulta.',
+      'videos':'Animé la identidad de The Old Barber en formato vertical y diseñé la apertura de un congreso para proyección en pantalla.'
     };
     var visual = (p.portada && window.Presenta) ? '<div class="caso__visual">' + window.Presenta.collage(p) + '</div>' : '';
     var paleta = p.paleta ? ' paleta-hero' : ' t-' + esc(p.tono) + ' obra--tipo';
@@ -550,17 +547,15 @@
       return window.Presenta ? window.Presenta.encabezado(s) :
         '<div class="bloque__cab"><h3 class="bloque__titulo">' + esc(s.titulo) + '</h3></div>';
     }
-    if(p.brandbook) html+='<div class="puente" data-parte="redes">De la identidad a las redes <span aria-hidden="true"><svg><use href="#i-abajo"/></svg></span></div>';
     var relatos='', secciones=p.secciones || [];
-    secciones.forEach(function (s) {
+    secciones.forEach(function (s, indice) {
       var especial = window.Presenta && window.Presenta.html(s, p);
       if (s.tipo==='historias' && especial) {
         relatos+='<section class="zona-relatos" data-parte="historias">'+especial+'</section>';
         return;
       }
-      if (s.tipo==='feed'||s.tipo==='escaparate') especial=Detalles.vistas(s,especial,esc);
       if (especial) {
-        html += '<section class="caso__seccion caso__seccion--' + esc(s.tipo) + '">' + cabecera(s) + especial + '</section>';
+        html += '<section class="caso__seccion caso__seccion--' + esc(s.tipo) + '"' + (indice===0 && p.brandbook ? ' data-parte="redes"' : '') + '>' + cabecera(s) + especial + '</section>';
         return;
       }
       var normales = s.piezas.filter(function (x) { return x.formato !== 'ancho'; }).length;
@@ -570,17 +565,6 @@
         '<div class="galeria ' + cols + '" data-grupo>' + s.piezas.map(function (x) { return piezaHTML(x, p.slug, s.nota, (s.encabezado && s.encabezado.ante) || s.titulo); }).join('') + '</div>' +
       '</section>';
     });
-
-    var decs = (p.decisiones || []).filter(function (d) { return d && (d.titulo || typeof d === 'string'); });
-    if (decs.length && p.encabezadoDecisiones) {
-      html += '<section class="caso__seccion caso__seccion--decisiones">' +
-        cabecera({ encabezado: p.encabezadoDecisiones }) +
-        (decs.length ? '<div class="decisiones">' + decs.map(function (d) {
-          if (typeof d === 'string') d = { titulo: d, texto: '' };
-          return '<article class="decision" data-aparece><h4>' + esc(d.titulo) + '</h4>' + (d.texto ? '<p>' + esc(d.texto) + '</p>' : '') + '</article>';
-        }).join('') + '</div>' : '') +
-      '</section>';
-    }
 
     if (!vacio(p.proceso)) {
       html += '<section class="caso__seccion"><div class="bloque__cab"><h3 class="bloque__titulo">Proceso</h3></div>' +
@@ -640,13 +624,13 @@
     document.fonts.load('400 32px "Great Vibes"');
     var css = document.createElement('link');
     css.rel='stylesheet';
-    css.href='assets/css/casos.css?v=fluido10';
+    css.href='assets/css/casos.css?v=autor11';
     var estilos = new Promise(function(resolve,reject){
       css.onload=resolve;
       css.onerror=reject;
       document.querySelector('link[href*="galeria.css"]').before(css);
     });
-    carga=Promise.all([estilos,import('./presentaciones.js?v=fluido10'),import('./videoteca.js?v=fluido10')]);
+    carga=Promise.all([estilos,import('./presentaciones.js?v=autor11'),import('./videoteca.js?v=autor11')]);
     carga.catch(function(){css.remove();carga=null;});
     return carga;
   }

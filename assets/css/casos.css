@@ -442,17 +442,7 @@
 .fila__flecha--next{right:max(10px,calc((100vw - 1280px) / 2 - 70px))}
 .fila.sin-desborde .fila__flecha{display:none}
 
-/* Decisiones de diseño */
-.decisiones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
-.decision{position:relative;padding:26px 24px 24px;border-radius:var(--radio);background:var(--superficie,var(--fondo));border:1.5px solid var(--linea);overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.decision.visto{opacity:1;transform:none}
-.decision:nth-child(2){transition-delay:.08s}.decision:nth-child(3){transition-delay:.16s}.decision:nth-child(4){transition-delay:.24s}
-.decision::before{content:"";position:absolute;left:24px;top:0;width:44px;height:4px;border-radius:0 0 4px 4px;background:var(--proy,var(--acento))}
-.decision h4{margin:6px 0 10px;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:1.35rem;line-height:1.05;letter-spacing:.01em;color:var(--texto)}
-.decision p{margin:0;color:var(--texto-suave);font-size:.93rem;line-height:1.6}
-
 @media (prefers-reduced-motion:reduce){
-  .decision{opacity:1;transform:none}
   .visor.cambia .visor__marco img,.visor.cambia .visor__info>*{animation:none}
 }
 @media (max-width:980px){
@@ -1037,4 +1027,128 @@ html:not(.ver-pendientes) .hueco--foto{display:none}
 @media (max-width:620px){
   .caso__lienzo .caso__cabeza{min-height:0}
   .caso__lienzo .sec-cab__titulo{font-size:clamp(2rem,10vw,2.8rem)}
+}
+
+/* Composiciones de las series. */
+#caso .caso__lienzo .caso__seccion{
+ padding-block:clamp(50px,7vw,108px);align-items:center
+}
+#caso .caso__seccion:is(.caso__seccion--feed,.caso__seccion--escaparate,.caso__seccion--carruseles,.caso__seccion--facebook){
+ display:flex;gap:6%;justify-content:space-between
+}
+#caso .caso__seccion--carruseles,#caso .paleta-blef .caso__seccion--feed,#caso .paleta-barber .caso__seccion--facebook{flex-direction:row-reverse}
+.rotulo{position:relative;flex:1;min-width:0;color:var(--fg)}
+.rotulo h3{font:400 clamp(3rem,6.6vw,7.1rem)/1.12 Anton,sans-serif;text-transform:uppercase;letter-spacing:-.02em;position:relative;width:fit-content}
+.rotulo h3 em{font:400 1em/1.06 "Great Vibes",cursive;text-transform:none;color:var(--marca);display:block;transform:rotate(-6deg);margin:-.19em 0 0 .65em;letter-spacing:-.025em}
+.rotulo p{font:500 clamp(1rem,1.32vw,1.25rem)/1.6 var(--f-texto);max-width:37ch;color:var(--muted);text-wrap:pretty;margin:1.55em 0 0}
+.gesto{position:absolute;left:64%;width:30%;top:108%;stroke:var(--marca);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none;transform:rotate(-15deg)}
+.paleta-blef .gesto{left:0;transform:scaleX(-1) rotate(-14deg)}
+.paleta-ink .caso__seccion--feed .rotulo h3{transform:rotate(-4deg);margin-left:.05em;font-size:clamp(4rem,8.6vw,9rem)}
+.paleta-ink .caso__seccion--feed .rotulo em{font-size:.76em;transform:rotate(-3deg);margin-top:-.23em;text-shadow:2px 2px var(--bg)}
+.paleta-ink .caso__seccion--feed .rotulo h3:after{
+ content:"%";position:absolute;top:-14%;left:102%;width:1.95em;height:1.95em;font:400 .43em/1 Anton;
+ color:var(--bg);background:var(--marca);display:grid;place-items:center;transform:rotate(16deg);
+ clip-path:polygon(50% 0,59% 13%,73% 4%,76% 20%,93% 18%,89% 35%,100% 43%,88% 53%,99% 68%,82% 70%,82% 88%,65% 83%,56% 100%,46% 87%,30% 98%,27% 81%,9% 83%,13% 66%,0 56%,12% 45%,1% 31%,18% 28%,18% 11%,36% 16%)
+}
+.paleta-ink .caso__seccion--feed .rotulo p{margin-top:2.3em}
+.paleta-gdi .rotulo h3{rotate:-3deg}
+.paleta-gdi .rotulo h3 em{font:400 .72em/1.18 Marker,sans-serif;margin-left:.6em;rotate:3deg}
+.paleta-barber .rotulo h3 em{margin:-.24em 0 0 .4em;font-size:1.3em}
+.paleta-amparo .rotulo em{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.caso__seccion--facebook .fbcaso{flex:0 1 54%;min-width:0;margin:0}
+.caso__seccion--facebook .rotulo h3{font-size:clamp(2.4rem,5vw,5rem)}
+.caso__seccion--facebook .rotulo h3 em{font-size:1.2em}
+.caso__seccion--escenario .rotulo,.caso__seccion--videoteca .rotulo{display:flex;align-items:end;gap:7%;margin-bottom:3rem}
+.caso__seccion--escenario .rotulo h3,.caso__seccion--abanico .rotulo h3,.caso__seccion--videoteca .rotulo h3{font-size:clamp(2.5rem,5vw,5.6rem)}
+.caso__seccion--escenario .rotulo em,.caso__seccion--abanico .rotulo em,.caso__seccion--videoteca .rotulo em{display:inline-block;margin-left:.1em}
+.caso__seccion--abanico .rotulo h3{margin:0 auto 4vw;transform:rotate(-3deg)}
+.caso__seccion--videoteca .rotulo h3{margin-left:auto}
+.caso__seccion--escenario .rotulo p{margin:0;max-width:34ch}
+
+/* La pieza frontal siempre se ve completa. Las dos siguientes asoman por detrás. */
+.edicion{width:49%;padding:3% 0 0;position:relative}
+.pliegos{position:relative;width:min(67%,365px);margin:auto;isolation:isolate;touch-action:pan-y pinch-zoom}
+#caso .pliegos .ig{width:100%;border-radius:12px;transition:transform .49s var(--ease),opacity .3s;outline:1px solid #8883}
+.pliegos .ig:not([data-lugar="0"]){position:absolute;inset:0;pointer-events:none;user-select:none}
+.pliegos .ig[data-lugar="1"]{transform:translate(17%,-1%) rotate(10deg) scale(.92);z-index:-1}
+.pliegos .ig[data-lugar="2"]{transform:translate(-17%,1%) rotate(-9deg) scale(.9);z-index:-2}
+.pliegos .ig[data-lugar="3"]{visibility:hidden;opacity:0;z-index:-3;transform:scale(.78)}
+.pliegos .ig__media img{object-fit:contain}
+.hojeo{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:clamp(24px,3vw,50px)}
+.hojeo span,.temario b{font:500 .88rem var(--f-mono);letter-spacing:.08em}
+.hojeo button{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--borde);border-radius:50%;color:var(--marca);transition:background .22s,color .22s}
+.hojeo button:hover{background:var(--marca);color:var(--bg)}
+.oficio{display:flex;gap:8px 20px;flex-wrap:wrap;max-width:340px;margin-top:24px}
+.oficio button{font:400 1.22rem Anton;text-transform:uppercase;padding:8px 0}
+.oficio button:is(:hover,[aria-pressed=true]){color:var(--marca);text-decoration:underline;text-underline-offset:.3em}
+
+/* Carruseles de Ink House, índice de temas frente a la ilustración. */
+.series{width:46%;min-width:0}
+#caso .series figure{width:min(90%,380px);margin:auto;transform:none}
+#caso .series figcaption{font:500 1rem/1.55 var(--f-texto);color:var(--muted);margin-top:16px;text-transform:none}
+.caso__seccion--carruseles .rotulo h3{font-size:clamp(2.9rem,6vw,6.3rem)}
+.caso__seccion--carruseles .rotulo h3 em{margin-left:1.25em;transform:rotate(-7deg)}
+.temario{margin-top:clamp(30px,4vw,64px)}
+.temario button{display:flex;align-items:center;text-align:left;width:100%;gap:1.2em;padding:1em 0;border-bottom:1px solid var(--borde);font-weight:700;color:var(--muted)}
+.temario span{font-size:clamp(1.05rem,1.65vw,1.5rem);transition:transform .3s}
+.temario svg{margin-left:auto;opacity:0;transform:rotate(-135deg)}
+.temario button:is(:hover,[aria-pressed=true]){color:var(--marca)}
+.temario button[aria-pressed=true] svg{opacity:1}
+.temario button[aria-pressed=true] span{transform:translateX(.3em)}
+#caso .videoteca{display:flex;flex-direction:column;gap:3rem}
+#caso .vt__tarjeta{width:100%}
+#caso .vt__tarjeta:not(.abierta) .vt__abrir{grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:0}
+#caso .vt__tarjeta:nth-child(even):not(.abierta) .vt__mini{order:2}
+#caso .vt__cuadros-fila{display:flex;overflow:auto;scroll-snap-type:x mandatory}
+#caso .vt__cuadros-fila>*{flex:0 0 max(23%,148px);scroll-snap-align:start}
+@media(max-width:800px){
+ #caso .caso__seccion:is(.caso__seccion--feed,.caso__seccion--escaparate,.caso__seccion--carruseles,.caso__seccion--facebook){flex-direction:column;align-items:stretch;gap:36px}
+ .rotulo h3,.caso__seccion--carruseles .rotulo h3{font-size:min(12vw,5rem)}
+ .paleta-ink .caso__seccion--feed .rotulo h3{font-size:min(15vw,6rem)}
+ .rotulo p,.paleta-ink .caso__seccion--feed .rotulo p{margin-top:1.3em}
+ .gesto{left:auto;right:2%;width:18%;top:15%;transform:rotate(58deg)}
+ .paleta-ink .gesto{display:none}
+ .paleta-blef .gesto{left:auto;transform:rotate(65deg)}
+ .edicion,.series{width:100%}
+ .pliegos{width:min(68%,330px)}
+ .pliegos .ig__cab{padding:7px 10px}
+ .hojeo{margin-top:24px}
+ .temario{margin-top:22px}
+ .temario button{padding:.72em 0;gap:.9em}
+ .temario svg{transform:rotate(45deg)}
+ .caso__seccion--escenario .rotulo{display:block;margin-bottom:24px}
+ .caso__seccion--escenario .rotulo p{margin-top:1em}
+ .caso__seccion--abanico .rotulo h3{margin-bottom:24px}
+ .caso__seccion--facebook .fbcaso{width:100%;flex:auto}
+ .oficio{margin-top:12px}
+ #caso .vt__tarjeta:not(.abierta) .vt__abrir{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+ #caso .vt__tarjeta:nth-child(even):not(.abierta) .vt__mini{order:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rotulo.visto h3,.series figure:not([hidden]),.pliegos .ig[data-lugar="0"]{animation:desplegar .52s var(--ease) both}
+ .rotulo.visto .gesto path{stroke-dasharray:1;animation:anotar .7s .25s ease-out backwards}
+ @keyframes desplegar{from{translate:0 16px;opacity:0}to{translate:0 0;opacity:1}}
+ @keyframes anotar{from{stroke-dashoffset:1}}
+}
+
+/* Los temas sirven de acceso a cada serie de salud. */
+.consultas{margin-top:2rem;max-width:24rem;display:flex;flex-direction:column}
+.consultas button{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--borde);font-weight:700}
+.consultas button:is([aria-pressed=true],:hover){color:var(--marca)}
+.consultas button[aria-pressed=true]::after{content:"←";font-size:1.4rem}
+.paleta-amparo .consultas button[aria-pressed=true]::after{content:"→"}
+.paleta-amparo .caso__seccion--feed .rotulo h3{margin:auto}
+.paleta-amparo .consultas{margin-inline:auto}
+@media(max-width:800px){
+ .consultas{margin-top:1.25rem}
+ #caso .consultas button[aria-pressed=true]::after{content:"↓"}
+}
+
+#caso .vt__tarjeta:not(.abierta) .vt__txt{padding:clamp(16px,2vw,32px);gap:12px}
+#caso .vt__tarjeta:not(.abierta) .vt__titulo{font-size:clamp(1.5rem,2.8vw,3rem);text-wrap:balance}
+#caso .vt__tarjeta:not(.abierta) .vt__resumen{display:block;max-width:42ch}
+@media(max-width:800px){
+ #caso .vt__tarjeta:not(.abierta) .vt__abrir{gap:0}
+ .caso__seccion--videoteca .rotulo h3{font-size:clamp(2rem,10vw,4.5rem);margin-inline:auto}
+ .caso__seccion--videoteca .rotulo em{display:block;margin-left:1em}
 }

@@ -175,7 +175,6 @@ window.SERVICIOS = [
    acento: color del proyecto si no tiene paleta. estiloTitulos: "contorno", "marcador" o "firma".
    aclaracion: nota breve bajo el resumen del caso.
    contexto, objetivo y participacion (Mi aportación) aparecen en la portada del caso.
-   encabezadoDecisiones y decisiones: [{ titulo, texto }] forman la sección "Decisiones de diseño".
    Historias: sticker: { texto, x, y, w } agrega un sticker de preguntas sobre la
    historia; x e y son el centro en % de la historia, w su ancho en % y escala (opcional) lo reduce.
    Cada pieza: titulo (lo que se ve en el visor), alt y desc opcional; si no hay desc,
@@ -211,18 +210,17 @@ window.PROYECTOS = [
     objetivo: "Que cada reunión y cada culto se anuncien con una misma imagen, reconocible en el feed antes de leer el texto.",
     participacion: "Diseñé la portada y la foto de perfil de Facebook y las publicaciones para Instagram, a partir de la identidad visual que también desarrollé.",
     concepto: "",
-    decisiones: [],
     entregables: [],
     secciones: [
       { titulo: "Redes sociales", tipo: "facebook",
-        encabezado: { ante: "Facebook", linea1: "Portada y", linea2: "foto de perfil" },
-        nota: "La portada reúne tres figuras en oración sobre los colores de la marca.",
+        encabezado: { ante: "Facebook", linea1: "Portada de", linea2: "Facebook" },
+        nota: "En la portada combiné tres siluetas en oración con la llama del grupo.",
         piezas: [
           { src: "assets/proyectos/generacion-diferente/portada-facebook.webp", archivo: "portada-facebook.webp", titulo: "Portada de Facebook", alt: "Portada de Facebook de Generación Diferente", formato: "portada" },
           { src: "assets/proyectos/generacion-diferente/perfil-2.webp", archivo: "perfil-2.webp", titulo: "Foto de perfil", alt: "Foto de perfil de Generación Diferente", formato: "cuadrado" } ] },
       { titulo: "Publicaciones", tipo: "feed",
-        encabezado: { ante: "Publicaciones para Instagram", linea1: "Se reconoce", linea2: "antes de leerse" },
-        nota: "El negro, el naranja y la letra desgastada conectan las invitaciones con las fotos de los encuentros.",
+        encabezado: { ante: "Encuentros", linea1: "Encuentros", linea2: "de jóvenes" },
+        nota: "En las invitaciones, la llama del logotipo se convierte en un marco para las fotografías.",
         piezas: [
           { src: "assets/proyectos/generacion-diferente/post-1.webp", archivo: "post-1.webp", titulo: "Reunión de jóvenes", alt: "Publicación: Reunión de jóvenes", desc: "Collage de papel rasgado con fotografías del público y la fecha en grande. Retoma las tiras rasgadas de la portada de Facebook.", formato: "vertical" },
           { src: "assets/proyectos/generacion-diferente/post-2.webp", archivo: "post-2.webp", titulo: "Culto de jóvenes", alt: "Publicación: Culto de jóvenes", desc: "Invitación directa: título en blanco y naranja, y los datos organizados en tres bloques que se leen de un vistazo.", formato: "vertical" },
@@ -261,20 +259,12 @@ window.PROYECTOS = [
     objetivo: "Construir una presencia en redes que comunicara servicios, horarios y promociones con claridad, y que al mismo tiempo transmitiera el carácter de una barbería clásica.",
     participacion: "Llevé la identidad visual a redes: diseñé la plantilla y las publicaciones, las historias, la portada y la foto de perfil de Facebook, y planeé la parrilla.",
     concepto: "",
-    encabezadoDecisiones: { ante: "Decisiones de diseño", linea1: "Así funciona", linea2: "en el feed" },
-    decisiones: [
-      { titulo: "Una estructura que se repite", texto: "Titular arriba, imagen al centro y datos de contacto al pie. El seguidor aprende dónde está cada información y la encuentra en segundos, sin importar qué publicación esté viendo." },
-      { titulo: "El amarillo señala la acción", texto: "Se reserva para lo que pide una respuesta: el botón para agendar, un precio, una fecha o la palabra «Gratis». Así el color guía la lectura hacia lo que el negocio necesita que ocurra." },
-      { titulo: "Una sola palabra en manuscrita", texto: "Cada titular lleva una palabra caligráfica que aporta calidez y rompe la rigidez de la letra condensada. Funciona como firma emocional y se vuelve reconocible pieza tras pieza." },
-      { titulo: "Una parrilla planeada completa", texto: "Las publicaciones con texto se alternan con fotografía en diagonal. El perfil no se satura de información y se percibe ordenado al verlo como conjunto." }
-    ],
     entregables: [],
     secciones: [
       { titulo: "Publicaciones", tipo: "escaparate",
-        encabezado: { ante: "Instagram", linea1: "Del scroll", linea2: "al sillón" },
+        encabezado: { ante: "Instagram", linea1: "En la", linea2: "barbería" },
         unidad: "publicaciones",
-        nota: "Alterné fotos de cortes con servicios, promociones y consejos para el cuidado de la barba.",
-        ayuda: "Toca una publicación en el perfil o en la lista para verla al frente",
+        nota: "Alterné fotos del oficio con carteles en los que una palabra en amarillo señala la acción.",
         parrilla: [
           { src: "assets/proyectos/the-old-barber/post-7.webp", archivo: "post-7.webp", alt: "Fotografía de barbero trabajando", foto: true },
           { src: "assets/proyectos/the-old-barber/post-1.webp", archivo: "post-1.webp", titulo: "Inicia la semana con estilo", alt: "Inicia la semana con estilo" },
@@ -295,8 +285,8 @@ window.PROYECTOS = [
           { src: "assets/proyectos/the-old-barber/post-6.webp", archivo: "post-6.webp", etiqueta: "Promoción", titulo: "Limpieza facial gratis", alt: "Limpieza facial gratis en tu corte de cabello", formato: "vertical", desc: "La oferta se resume en una palabra manuscrita y amarilla que domina la composición. La vigencia queda al pie para generar urgencia sin competir con el titular." }
         ] },
       { titulo: "Historias", tipo: "historias",
-        encabezado: { ante: "Historias de Instagram", linea1: "Consejos", linea2: "que se guardan" },
-        nota: "Las historias resuelven dudas frecuentes con pasos y comparaciones breves. Iconos y separadores amarillos ordenan la lectura, y cada una cierra con una invitación a responder o a visitar la barbería.",
+        encabezado: { ante: "Historias", linea1: "Historias", linea2: "" },
+        nota: "",
         piezas: [
           { src: "assets/proyectos/the-old-barber/historia-1.webp", archivo: "historia-1.webp", titulo: "Barba sana en 3 pasos", alt: "Historia: barba sana en 3 pasos", formato: "historia", desc: "Tres pasos con iconos y separadores amarillos; la información queda abajo, donde descansa el pulgar." },
           { src: "assets/proyectos/the-old-barber/historia-2.webp", archivo: "historia-2.webp", titulo: "¿Cuándo retocar tu corte?", alt: "Historia: cuándo retocar tu corte", formato: "historia", desc: "Cada estilo con su frecuencia en una etiqueta amarilla, fácil de comparar de un vistazo." },
@@ -306,8 +296,8 @@ window.PROYECTOS = [
           { src: "assets/proyectos/the-old-barber/historia-6.webp", archivo: "historia-6.webp", titulo: "Preguntas frecuentes", alt: "Historia: preguntas frecuentes", formato: "historia", desc: "Las dudas más comunes resueltas en tres respuestas cortas, con salida directa a WhatsApp." }
         ] },
       { titulo: "Facebook", tipo: "facebook",
-        encabezado: { ante: "Facebook", linea1: "La misma marca", linea2: "en otro formato" },
-        nota: "La portada presenta los servicios y el acceso a citas. El monograma identifica el perfil.",
+        encabezado: { ante: "Facebook", linea1: "Citas en", linea2: "Facebook" },
+        nota: "La portada reúne los servicios. El monograma queda visible incluso en la foto de perfil.",
         piezas: [
           { src: "assets/proyectos/the-old-barber/facebook-portada.webp", archivo: "facebook-portada.webp", titulo: "Portada de Facebook", alt: "Portada de Facebook: cortes, barba y estilo", formato: "horizontal", desc: "Servicios, frase de marca y llamada a la acción en una sola franja horizontal." },
           { src: "assets/proyectos/the-old-barber/facebook-perfil.webp", archivo: "facebook-perfil.webp", titulo: "Foto de perfil", alt: "Foto de perfil con el monograma OB", formato: "cuadrado", desc: "El monograma amarillo sobre fotografía en blanco y negro de la barbería." }
@@ -344,9 +334,8 @@ window.PROYECTOS = [
     entregables: [],
     secciones: [
       { titulo: "Promociones", tipo: "feed",
-        encabezado: { ante: "Promociones de temporada", linea1: "Precios que", linea2: "saltan a la vista" },
-        nota: "En las ofertas de Buen Fin y Navidad, el precio tiene el mayor peso visual.",
-        ayuda: "Cada publicación se amplía al seleccionarla",
+        encabezado: { ante: "Impresos", linea1: "Impresos", linea2: "de temporada" },
+        nota: "Para San Valentín, el Buen Fin y Navidad, diseñé anuncios de playeras, tazas, tarjetas y stickers.",
         piezas: [
           { src: "assets/proyectos/ink-house/promocion-8.webp", archivo: "promocion-8.webp", titulo: "Playeras para parejas personalizadas", alt: "Playeras para parejas personalizadas", formato: "vertical" },
           { src: "assets/proyectos/ink-house/promocion-1.webp", archivo: "promocion-1.webp", titulo: "Tarjetas de presentación: 100 por $100", alt: "Tarjetas de presentación: 100 por $100", formato: "vertical" },
@@ -357,45 +346,42 @@ window.PROYECTOS = [
           { src: "assets/proyectos/ink-house/promocion-6.webp", archivo: "promocion-6.webp", titulo: "Tazas personalizadas, versión Buen Fin", alt: "Tazas personalizadas, versión Buen Fin", formato: "vertical" },
           { src: "assets/proyectos/ink-house/promocion-7.webp", archivo: "promocion-7.webp", titulo: "Tarjetas de presentación, versión Buen Fin", alt: "Tarjetas de presentación, versión Buen Fin", formato: "vertical" } ] },
       { titulo: "Carruseles para redes", tipo: "carruseles",
-        encabezado: { ante: "Carruseles de diseño gráfico", linea1: "Ideas que", linea2: "se deslizan" },
-        nota: "Ilustraciones y frases breves conectan las fechas conmemorativas con el diseño gráfico.",
-        ayuda: "Cada carrusel se desliza como en Instagram",
+        encabezado: { ante: "Carruseles", linea1: "Carruseles", linea2: "ilustrados" },
+        nota: "",
         carruseles: [
-        { titulo: "Comunicólogos", desc: "Felicitación por el día del comunicólogo que pasa del humor al reconocimiento: sin comunicólogos no hay marcas ni medios.", piezas: [
+        { titulo: "Comunicólogos", desc: "Tres láminas para el Día del Comunicólogo.", piezas: [
             { src: "assets/proyectos/ink-house/carrusel-comunicologos-1.webp", archivo: "carrusel-comunicologos-1.webp", titulo: "Sin comunicólogos no hay nada", alt: "Sin comunicólogos no hay nada", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-comunicologos-2.webp", archivo: "carrusel-comunicologos-2.webp", titulo: "Ser comunicólogo es…", alt: "Ser comunicólogo es…", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-comunicologos-3.webp", archivo: "carrusel-comunicologos-3.webp", titulo: "Feliz día a los que hacen todo posible", alt: "Feliz día a los que hacen todo posible", formato: "vertical" } ] },
-        { titulo: "Pac-Man diseñador", desc: "Pac-Man como diseñador que sube de nivel con situaciones que cualquier diseñador reconoce: cambios sin fin, Comic Sans y briefs hechos de emojis.", piezas: [
+        { titulo: "Pac-Man diseñador", desc: "Cambios infinitos, Comic Sans y un brief escrito con emojis. Cada nivel plantea un reto de diseño.", piezas: [
             { src: "assets/proyectos/ink-house/carrusel-pacman-1.webp", archivo: "carrusel-pacman-1.webp", titulo: "¿Y si Pac-Man fuera diseñador gráfico?", alt: "¿Y si Pac-Man fuera diseñador gráfico?", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-pacman-2.webp", archivo: "carrusel-pacman-2.webp", titulo: "Nivel 1: cien cambios", alt: "Nivel 1: cien cambios", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-pacman-3.webp", archivo: "carrusel-pacman-3.webp", titulo: "Nivel 2: Comic Sans", alt: "Nivel 2: Comic Sans", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-pacman-4.webp", archivo: "carrusel-pacman-4.webp", titulo: "Nivel 3: el brief es un emoji", alt: "Nivel 3: el brief es un emoji", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-pacman-5.webp", archivo: "carrusel-pacman-5.webp", titulo: "El primer héroe gráfico de la infancia", alt: "El primer héroe gráfico de la infancia", formato: "vertical" } ] },
-        { titulo: "Dalí", desc: "Homenaje a Salvador Dalí que usa su obra para hablar de libertad creativa y del valor de diseñar distinto.", piezas: [
+        { titulo: "Dalí", desc: "El surrealismo de Dalí en tres carteles.", piezas: [
             { src: "assets/proyectos/ink-house/carrusel-dali-1.webp", archivo: "carrusel-dali-1.webp", titulo: "¿Quién dijo que el diseño tenía que ser lógico?", alt: "¿Quién dijo que el diseño tenía que ser lógico?", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-dali-2.webp", archivo: "carrusel-dali-2.webp", titulo: "El arte no tiene límites", alt: "El arte no tiene límites", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-dali-3.webp", archivo: "carrusel-dali-3.webp", titulo: "Ser diferentes es ser auténticos", alt: "Ser diferentes es ser auténticos", formato: "vertical" } ] },
-        { titulo: "Diseñar también es expresarse", desc: "El diseño como forma de expresión: una invitación a usarlo para decir lo que uno piensa.", piezas: [
+        { titulo: "Diseñar también es expresarse", desc: "«No calles lo que piensas, dibújalo».", piezas: [
             { src: "assets/proyectos/ink-house/carrusel-expresarse-1.webp", archivo: "carrusel-expresarse-1.webp", titulo: "Diseñar también es expresarse", alt: "Diseñar también es expresarse", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-expresarse-2.webp", archivo: "carrusel-expresarse-2.webp", titulo: "No calles lo que piensas, dibújalo", alt: "No calles lo que piensas, dibújalo", formato: "vertical" },
             { src: "assets/proyectos/ink-house/carrusel-expresarse-3.webp", archivo: "carrusel-expresarse-3.webp", titulo: "Aquí estoy y esto es lo que pienso", alt: "Aquí estoy y esto es lo que pienso", formato: "vertical" } ] }
       ] },
       { titulo: "Apps digitales", tipo: "escenario",
-        encabezado: { ante: "Campaña de apps para negocios", linea1: "Del antojo", linea2: "al pedido" },
-        nota: "Usé el ejemplo de un restaurante para mostrar cómo funciona una app para negocios.",
-        ayuda: "Avanza con deslizamiento o con las flechas; la pieza central se amplía al seleccionarla",
+        encabezado: { ante: "Apps para restaurantes", linea1: "Pedidos", linea2: "desde el celular" },
+        nota: "Mostré cómo se hace un pedido y cómo lo recibe el restaurante.",
         piezas: [
           { src: "assets/proyectos/ink-house/apps-1.webp", archivo: "apps-1.webp", titulo: "Haz que tus clientes pidan con solo un clic", alt: "Haz que tus clientes pidan con solo un clic", formato: "vertical" },
           { src: "assets/proyectos/ink-house/apps-2.webp", archivo: "apps-2.webp", titulo: "Beneficios para tu restaurante", alt: "Beneficios para tu restaurante", formato: "vertical" },
           { src: "assets/proyectos/ink-house/apps-3.webp", archivo: "apps-3.webp", titulo: "Beneficios para tus clientes", alt: "Beneficios para tus clientes", formato: "vertical" } ] },
       { titulo: "Invitaciones digitales", tipo: "abanico",
-        encabezado: { ante: "Lanzamiento de invitaciones digitales", linea1: "Un paquete", linea2: "para cada fiesta" },
-        nota: "Mostré las invitaciones en un celular para que se apreciaran sus funciones interactivas.",
-        ayuda: "Los cuatro paquetes se despliegan al pasar el cursor o al deslizar",
+        encabezado: { ante: "Invitaciones digitales", linea1: "Invitaciones", linea2: "digitales" },
+        nota: "",
         piezas: [
           { src: "assets/proyectos/ink-house/invitaciones-1.webp", archivo: "invitaciones-1.webp", titulo: "Paquete Elite", alt: "Paquete Elite", formato: "vertical" },
           { src: "assets/proyectos/ink-house/invitaciones-2.webp", archivo: "invitaciones-2.webp", titulo: "Paquete Premium", alt: "Paquete Premium", formato: "vertical" },
-          { src: "assets/proyectos/ink-house/invitaciones-3.webp", archivo: "invitaciones-3.webp", titulo: "Paquete Standar", alt: "Paquete Standar", formato: "vertical" },
+          { src: "assets/proyectos/ink-house/invitaciones-3.webp", archivo: "invitaciones-3.webp", titulo: "Paquete estándar", alt: "Paquete estándar", formato: "vertical" },
           { src: "assets/proyectos/ink-house/invitaciones-4.webp", archivo: "invitaciones-4.webp", titulo: "Invitaciones digitales interactivas desde $380", alt: "Invitaciones digitales interactivas desde $380", formato: "vertical" } ] }
     ],
     proceso: []
@@ -425,9 +411,8 @@ window.PROYECTOS = [
     entregables: [],
     secciones: [
       { titulo: "Publicaciones", tipo: "feed",
-        encabezado: { ante: "Publicaciones para el feed", linea1: "Lo que vive", linea2: "en el feed" },
-        nota: "La serie explica en qué consiste la cirugía y quién puede ser candidato.",
-        ayuda: "Cada publicación se amplía al seleccionarla",
+        encabezado: { ante: "Preguntas sobre cirugía", linea1: "Cirugía de", linea2: "párpados" },
+        temas: [{nombre:"Preguntas frecuentes",inicio:0},{nombre:"Buen Fin",inicio:4},{nombre:"Antes de la consulta",inicio:6}],
         piezas: [
           { src: "assets/proyectos/blefaroplastia-pachuca/publicacion-1.webp", archivo: "publicacion-1.webp", titulo: "¿Por qué hacerse una blefaroplastia?", alt: "¿Por qué hacerse una blefaroplastia?", formato: "vertical" },
           { src: "assets/proyectos/blefaroplastia-pachuca/publicacion-2.webp", archivo: "publicacion-2.webp", titulo: "Qué puede atender el procedimiento", alt: "Qué puede atender el procedimiento", formato: "vertical" },
@@ -439,9 +424,8 @@ window.PROYECTOS = [
           { src: "assets/proyectos/blefaroplastia-pachuca/publicacion-8.webp", archivo: "publicacion-8.webp", titulo: "Luce mejor, siéntete bien", alt: "Luce mejor, siéntete bien", formato: "vertical" },
           { src: "assets/proyectos/blefaroplastia-pachuca/publicacion-9.webp", archivo: "publicacion-9.webp", titulo: "La blefaroplastia y el campo visual", alt: "La blefaroplastia y el campo visual", formato: "vertical" } ] },
       { titulo: "Historias", tipo: "historias",
-        encabezado: { ante: "Historias de Instagram y Facebook", linea1: "24 horas", linea2: "en pantalla" },
-        nota: "Las historias funcionan como una conversación: abren con una pregunta, desmienten un mito, explican el procedimiento con palabras sencillas y terminan con una invitación a agendar una valoración.",
-        ayuda: "Vista disponible en Instagram y Facebook; los lados de la pantalla permiten avanzar",
+        encabezado: { ante: "Historias", linea1: "Historias", linea2: "" },
+        nota: "",
         piezas: [
           { src: "assets/proyectos/blefaroplastia-pachuca/historia-1.webp", archivo: "historia-1.webp", titulo: "¿Qué te gustaría mejorar de tu mirada?", alt: "¿Qué te gustaría mejorar de tu mirada?", formato: "historia", sticker: { texto: "¿Cuál es tu duda?", x: 50, y: 81, w: 50, escala: 0.9 } },
           { src: "assets/proyectos/blefaroplastia-pachuca/historia-2.webp", archivo: "historia-2.webp", titulo: "¿Qué es la blefaroplastia?", alt: "¿Qué es la blefaroplastia?", formato: "historia", sticker: { texto: "¿Qué más quieres saber?", x: 50, y: 93.6, w: 54, escala: 0.86 } },
@@ -474,13 +458,11 @@ window.PROYECTOS = [
     // Texto corto para la tarjeta del inicio; el caso muestra la descripción completa
     resumenCorto: "Publicaciones e historias para una nutrióloga: sus servicios y la atención a tiempo de la obesidad y la diabetes.",
     resumen: "Durante mi etapa en Ink House, diseñé publicaciones e historias para la nutrióloga Amparo Valdez. El contenido daba a conocer sus servicios, informaba sobre la obesidad y destacaba la importancia de buscar atención nutricional a tiempo. A petición de Amparo, utilicé composiciones minimalistas y textos breves para comunicar lo esencial con claridad.",
-    decisiones: [],
     entregables: [],
     secciones: [
       { titulo: "Sistema de publicaciones", tipo: "feed",
-        encabezado: { ante: "Publicaciones para el feed", linea1: "Sistema de", linea2: "publicaciones" },
-        nota: "Fotografías en marcos redondeados, títulos en verde y rosa y los datos de contacto siempre en el mismo lugar.",
-        ayuda: "Cada publicación se amplía al seleccionarla",
+        encabezado: { ante: "Nutrición", linea1: "Nutrición", linea2: "en consulta" },
+        temas: [{nombre:"Obesidad",inicio:0},{nombre:"Diabetes",inicio:6}],
         piezas: [
           { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-1.webp", archivo: "publicacion-1.webp", titulo: "No se trata de peso, se trata de salud", alt: "No se trata de peso, se trata de salud", formato: "vertical" },
           { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-2.webp", archivo: "publicacion-2.webp", titulo: "La obesidad no es falta de voluntad", alt: "La obesidad no es falta de voluntad", formato: "vertical" },
@@ -495,9 +477,8 @@ window.PROYECTOS = [
           { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-11.webp", archivo: "publicacion-11.webp", titulo: "¿Tu cuerpo te está pidiendo ayuda?", alt: "¿Tu cuerpo te está pidiendo ayuda?", formato: "vertical" },
           { src: "assets/proyectos/nutriologa-amparo-valdez/publicacion-12.webp", archivo: "publicacion-12.webp", titulo: "¿Y si no es solo cansancio?", alt: "¿Y si no es solo cansancio?", formato: "vertical" } ] },
       { titulo: "Historias", tipo: "historias",
-        encabezado: { ante: "Historias de Instagram y Facebook", linea1: "Historias", linea2: "" },
-        nota: "Una idea por historia: la consulta, la primera cita y los mitos más comunes, con fondo blanco y poco texto.",
-        ayuda: "Los lados de la pantalla permiten avanzar",
+        encabezado: { ante: "Historias", linea1: "Historias", linea2: "" },
+        nota: "",
         piezas: [
           { src: "assets/proyectos/nutriologa-amparo-valdez/historia-1.webp", archivo: "historia-1.webp", titulo: "Agenda tu consulta de nutrición", alt: "Agenda tu consulta de nutrición", formato: "historia" },
           { src: "assets/proyectos/nutriologa-amparo-valdez/historia-2.webp", archivo: "historia-2.webp", titulo: "¿Cómo es la primera cita?", alt: "¿Cómo es la primera cita?", formato: "historia" },
@@ -527,12 +508,11 @@ window.PROYECTOS = [
     objetivo: "",
     participacion: "",
     concepto: "",
-    decisiones: [],
     entregables: [],
     secciones: [
       { titulo: "Producción audiovisual", tipo: "videoteca",
-        encabezado: { ante: "Videos", linea1: "Cada video,", linea2: "su propia historia" },
-        nota: "Elige una pieza para reproducirla y conocer el proceso.",
+        encabezado: { ante: "Video", linea1: "Edición y", linea2: "movimiento" },
+        nota: "",
         piezas: [] }
     ],
     proceso: []
