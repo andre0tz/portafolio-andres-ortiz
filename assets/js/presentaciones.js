@@ -47,8 +47,8 @@
     return ' data-src="' + esc(x.src) + '" data-alt="' + esc(x.alt) + '" data-titulo="' + esc(x.titulo || '') + '"' +
       ' data-desc="' + esc(x.desc || desc || '') + '" data-seccion="' + esc(seccion || '') + '"' + (k != null ? ' data-k="' + k + '"' : '');
   }
-  function imagen(x) {
-    return '<img '+Detalles.imagen(x.src)+' src="' + esc(x.src) + '" alt="' + esc(x.alt) + '" loading="lazy" decoding="async">';
+  function imagen(x,portada) {
+    return '<img '+Detalles.imagen(x.src,portada?'(max-width:980px) 39vw, 280px':undefined)+' src="' + esc(x.src) + '" alt="' + esc(x.alt) + '" loading="'+(portada?'eager':'lazy')+'" decoding="async">';
   }
   function hueco(x, slug) {
     return '<div class="hueco"><svg aria-hidden="true"><use href="#i-imagen"/></svg><span>Imagen pendiente</span><code>' +
@@ -70,7 +70,7 @@
   function postIG(x, p, cu, extra, d) {
     d = d || {};
     var media = x.src
-      ? '<button type="button" class="pieza__btn ig__media"' + datos(x, d.desc, d.seccion, d.k) + ' aria-label="Ampliar: ' + esc(x.titulo || x.alt) + '">' + imagen(x) + '</button>'
+      ? '<button type="button" class="pieza__btn ig__media"' + datos(x, d.desc, d.seccion, d.k) + ' aria-label="Ampliar: ' + esc(x.titulo || x.alt) + '">' + imagen(x,d.portada) + '</button>'
       : '<div class="ig__media">' + hueco(x, p.slug) + '</div>';
     return '<article class="ig"' + (extra || '') + '>' + cabeceraIG(cu) + media + accionesIG() + (d.seccion && x.titulo ? '<p class="ig__pie"><strong>'+esc(cu.nombre)+'</strong> '+esc(x.titulo)+'</p>' : '') + '</article>';
   }
@@ -107,7 +107,10 @@
 
   function iniciarFeed(el, raiz) {
     if (reducir) return;
-    var cols = $$('.feed__col', el), pendiente = false;
+    var cols = $$('.feed__col', el), pendiente = 0, visible=false;
+    var grande=matchMedia('(min-width:1101px)');
+    var io=new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible) alMover();},{root:raiz});
+    io.observe(el);
     function mover() {
       pendiente = false;
       var r = el.getBoundingClientRect(), vh = innerHeight;
@@ -115,10 +118,10 @@
       var t = (vh - r.top) / (vh + r.height) - 0.5;
       cols.forEach(function (c) { c.style.transform = 'translate3d(0,' + (t * 120 * Number(c.dataset.vel)).toFixed(1) + 'px,0)'; });
     }
-    function alMover() { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } }
+    function alMover() { if (visible && grande.matches && !pendiente) pendiente=requestAnimationFrame(mover); }
     raiz.addEventListener('scroll', alMover, { passive: true });
-    limpiezas.push(function () { raiz.removeEventListener('scroll', alMover); });
-    mover();
+    limpiezas.push(function () { io.disconnect();cancelAnimationFrame(pendiente);raiz.removeEventListener('scroll', alMover); });
+    alMover();
   }
 
   /* ---------- Escenario: carrusel con profundidad ---------- */
@@ -156,8 +159,9 @@
     function pintar() {
       pend = false;
       var r = tr.getBoundingClientRect(), centro = r.left + r.width / 2, mejor = 0, dmin = 1e9;
+      var medidas=items.map(it=>it.getBoundingClientRect());
       items.forEach(function (it, k) {
-        var ir = it.getBoundingClientRect(), d = (ir.left + ir.width / 2 - centro) / ir.width, ad = Math.min(Math.abs(d), 2.2);
+        var ir = medidas[k], d = (ir.left + ir.width / 2 - centro) / ir.width, ad = Math.min(Math.abs(d), 2.2);
         if (Math.abs(d) < dmin) { dmin = Math.abs(d); mejor = k; }
         if (!reducir) {
           var g = it.firstElementChild;
@@ -393,7 +397,7 @@
     return '<div class="collage collage--' + lista.length + '" data-grupo>' +
       lista.map(function (src, k) {
         var x = piezaPorSrc(p, src) || { src: src, alt: 'Publicación de ' + nombre };
-        return '<div class="collage__p" style="--k:' + k + '">' + postIG(x, p, cu, '', { desc: x.__desc || p.resumen, seccion: x.__sec || nombre, k: k }) + '</div>';
+        return '<div class="collage__p" style="--k:' + k + '">' + postIG(x, p, cu, '', { portada:true, desc: x.__desc || p.resumen, seccion: x.__sec || nombre, k: k }) + '</div>';
       }).join('') +
     '</div>';
   }
@@ -511,7 +515,7 @@
     function col(items, clase) {
       return '<div class="columnas__col ' + clase + '">' + items.map(function (it, i) {
         return '<div class="columnas__p" style="grid-area:' + (i%2+1) + '/1">' +
-          postIG(it.x, p, cu, '', { desc: it.x.__desc || p.resumen, seccion: it.x.__sec || nombre, k: it.k }) + '</div>';
+          postIG(it.x, p, cu, '', { portada:true, desc: it.x.__desc || p.resumen, seccion: it.x.__sec || nombre, k: it.k }) + '</div>';
       }).join('') + '</div>';
     }
     return '<div class="columnas" data-grupo>' +

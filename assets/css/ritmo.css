@@ -5,10 +5,10 @@ main{overflow:clip;isolation:isolate;--pulso:cubic-bezier(.18,.8,.22,1)}
 .formas,.ondas{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .formas i,.ondas i,.zona-relatos:before,.zona-relatos:after{
   position:absolute;width:22vw;height:15vw;left:0;bottom:-4.6vw;
-  background:url(../perfil/ola.svg) center/100% 100% no-repeat;
+  background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 224%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%239040ff%22 d=%22M0 4C73 -14 57 106 125 79S195 140 314 151C223 211 204 134 124 183S48 186 0 223Z%22/%3E%3Cpath fill=%22%23100921%22 d=%22M24 32l8 3-4 8-7-4ZM45 79l8-2 3 7-6 4ZM146 105l10-3-2 12Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;
   translate:var(--dx,0px) var(--dy,0px)
 }
-.formas i+ i,.ondas i+i,.zona-relatos:after{left:auto;right:0;background-image:url(../perfil/ola-azul.svg);height:21vw;bottom:-5vw}
+.formas i+ i,.ondas i+i,.zona-relatos:after{left:auto;right:0;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 310 310%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23135af4%22 d=%22M310 0Q284 106 228 83T155 150C153 216 44 160 14 229C-10 294 104 225 160 264S250 279 310 308Z%22/%3E%3C/svg%3E");height:21vw;bottom:-5vw}
 .formas i{left:-2vw;width:24vw;transition:translate .45s ease-out}
 .formas i+i{right:-2vw}
 #proyectos{padding-top:calc(6vw + 30px)}
@@ -38,13 +38,13 @@ main{overflow:clip;isolation:isolate;--pulso:cubic-bezier(.18,.8,.22,1)}
 #formacion li{gap:10px}
 #formacion b{font:400 clamp(1.8rem,3vw,3.2rem)/1.1 var(--f-script)}
 #formacion .formacion__estado{justify-self:start;border-radius:24px;padding:7px 15px;background:var(--azul);font-weight:700;color:black!important}
-#caso :is(.caso__cabeza,.caso__seccion,.fichas,.vitrina__lista,.vitrina__item,.vt__decisiones li,.caso__sig,.puente){border:none}
+#caso :is(.caso__cabeza,.caso__seccion,.fichas,.vitrina__lista,.vitrina__item,.vt__decisiones li,.puente){border:none}
 #caso .caso__resumen{max-width:49ch;text-wrap:pretty}
 #caso :is(.paleta-gdi,.paleta-barber) :is(.caso__titulo,.sec-cab__titulo){
   font:400 clamp(2.4rem,5vw,5.6rem)/1 Anton,sans-serif;letter-spacing:.005em;text-transform:uppercase
 }
 #caso .paleta-barber :is(.caso__firma,.sec-cab__titulo .l2>span){
-  font:400 1.18em/1 "Great Vibes",cursive;letter-spacing:0;text-transform:none;color:var(--tinta)
+  font:400 1.18em/1 "Great Vibes",cursive;letter-spacing:0;text-transform:none;color:var(--marca)
 }
 #caso .paleta-barber .sec-cab__titulo .l2{overflow:visible}
 /* Perspectiva de historias. La medida maestra controla también la altura de la pista. */
@@ -93,10 +93,10 @@ main{overflow:clip;isolation:isolate;--pulso:cubic-bezier(.18,.8,.22,1)}
 }
 @keyframes tintaArriba{from{transform:translateY(135%) rotate(15deg) scaleY(.6)}65%{transform:translateY(-6%) rotate(-2deg) scaleY(1.06)}to{transform:none}}
 @keyframes trazar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes aparecer{from{opacity:0;translate:0 20px;filter:blur(4px)}}
+@keyframes aparecer{from{opacity:0;translate:0 20px}}
 @keyframes oleaje{from{transform:scale(.97,1.02) skewY(-3deg)}to{transform:scale(1.07,.94) skewY(3deg)}}
 @media(prefers-reduced-motion:no-preference){
- #nombre span span{animation:tintaArriba .77s cubic-bezier(.2,.78,.24,1) calc(.14s + var(--i)*.052s) backwards}
+ #nombre span span{animation:tintaArriba .61s cubic-bezier(.2,.78,.24,1) calc(.04s + var(--i)*.037s) backwards}
  .hola,.rol,.intro,.botones{animation:aparecer .68s var(--pulso) backwards}
  .rol{animation-delay:.67s}.intro{animation-delay:.76s}.botones{animation-delay:.85s}
  .inicio .trazo{animation:trazar .67s var(--pulso) .64s backwards}

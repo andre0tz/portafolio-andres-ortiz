@@ -145,14 +145,12 @@ details li{margin-bottom:5px}
 #contacto .btn--wa{background:var(--azul);border:0;color:#000}
 .pie{padding:0 0 24px}
 /* Los manuales abren en documentos independientes */
-#caso,#caso .caso__lienzo,#caso .caso__cabeza,#caso .caso__seccion,#visor,#caso .decision,#caso .resultado,#caso .vt__tarjeta,#caso .caso__sig{background:var(--bg)!important;color:var(--fg)}
+#caso,#caso .caso__lienzo,#caso .caso__cabeza,#caso .caso__seccion,#visor,#caso .decision,#caso .resultado,#caso .vt__tarjeta{background:var(--bg)!important;color:var(--fg)}
 #caso .caso__cabeza{min-height:0;border-bottom:1px solid var(--linea)}
 #caso .caso__explora{display:none}
 #caso .caso__seccion{scroll-margin-top:70px;border-top:1px solid var(--linea)}
 #caso .caso__fichas{margin:0;padding-top:12px}
 #caso .caso__titulo:after{content:"";display:block;background:var(--tinta);width:55%;height:7px;transform:rotate(-3deg);border-radius:60% 25% 60% 10%;margin-top:10px}
-#caso .caso__sig strong{font:clamp(1.45rem,3vw,3rem) var(--pincel)}
-#caso .caso__sig:hover{color:var(--tinta)}
 #caso [data-titulos=marcador] .sec-cab__titulo .l2>span{color:var(--bg)}
 #caso .caso__seccion :is(.sec-cab__nota,.vt__resumen,.vt__datos dd,.decision p,.vt__pie),#visor .visor__desc{color:var(--muted)}
 #visor .visor__seccion{color:var(--tinta)}
@@ -288,13 +286,9 @@ main{overflow:clip;isolation:isolate}
 .atajos button{font-weight:700;min-height:44px}
 .atajos button:hover{color:var(--tinta)}
 .atajos .caso__brandbook{margin-top:0}
-.puente,.objetos-marca{width:min(90%,1280px);margin:auto;padding:42px 0;scroll-margin-top:70px}
-.puente,.objetos-marca h3{font:clamp(1.7rem,4vw,4rem)/1.1 var(--pincel);letter-spacing:-.04em}
+.puente{width:min(90%,1280px);margin:auto;padding:42px 0;scroll-margin-top:70px}
+.puente{font:clamp(1.7rem,4vw,4rem)/1.1 var(--pincel);letter-spacing:-.04em}
 .puente span{color:var(--tinta)}
-.objetos-marca>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
-.objetos-marca .pieza__btn{background:white;aspect-ratio:1;height:auto;border-radius:18px;overflow:hidden;padding:6%;border:1px solid #ccc}
-.objetos-marca img{width:100%;height:100%;object-fit:contain;transition:transform .32s}
-.objetos-marca button:hover img{transform:scale(1.08)}
 .cine{display:grid;grid-template-columns:28% 72%;height:var(--alto);background:#000;position:relative;overflow:hidden}
 .cine img{min-width:0;min-height:0;width:100%;height:var(--alto);object-fit:cover}
 .cine:after{content:"";position:absolute;inset:0;pointer-events:none;border-block:8px dashed black;box-shadow:inset 0 0 0 3px #000}
@@ -308,7 +302,6 @@ main{overflow:clip;isolation:isolate}
 @media(max-width:980px){
  .nav__in{justify-content:flex-end}
  .nav__links{gap:0}
- .objetos-marca>div{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
  #paneles .salida{gap:20px}

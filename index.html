@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://andre0tz.github.io/portafolio-andres-ortiz/assets/compartir/portafolio.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   // Evitar que el navegador y los filtros restauren dos posiciones distintas.
@@ -45,10 +45,10 @@
     if (/[?&]pendientes\b/.test(location.search)) d.classList.add('ver-pendientes');
   })();
 </script>
-<link rel="stylesheet" href="assets/css/estilos.css?v=estudio9">
-<link rel="stylesheet" href="assets/css/galeria.css?v=estudio9">
-<link rel="stylesheet" href="assets/css/ritmo.css?v=estudio9">
-<link rel="stylesheet" href="assets/css/detalles.css?v=estudio9">
+<link rel="stylesheet" href="assets/css/estilos.css?v=fluido10">
+<link rel="stylesheet" href="assets/css/galeria.css?v=fluido10">
+<link rel="stylesheet" href="assets/css/ritmo.css?v=fluido10">
+<link rel="stylesheet" href="assets/css/detalles.css?v=fluido10">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -101,9 +101,9 @@
 <section class="inicio" tabindex="-1" id="inicio" aria-labelledby="nombre">
   <div aria-hidden="true" class="formas"><i></i><i></i></div>
   <p class="hola">Hola, soy</p>
-  <h1 id="nombre">Andres Ortiz</h1>
+  <h1 id="nombre" aria-label="Andres Ortiz"><span aria-hidden="true"><span style="--i:0">A</span><span style="--i:1">n</span><span style="--i:2">d</span><span style="--i:3">r</span><span style="--i:4">e</span><span style="--i:5">s</span></span> <span aria-hidden="true"><span style="--i:6">O</span><span style="--i:7">r</span><span style="--i:8">t</span><span style="--i:9">i</span><span style="--i:10">z</span></span></h1>
   <svg class="trazo" viewBox="0 0 500 36" aria-hidden="true"><path fill="#42b4ff" d="M0 31Q205 -8 500 5L478 8L496 11Q232 9 10 36L29 30Z"/></svg>
-  <p class="rol">Diseñador gráfico <span>•</span> <span data-perfil="ubicacion"></span></p>
+  <p class="rol">Diseñador gráfico <span>•</span> <span data-perfil="ubicacion">Pachuca, Hidalgo</span></p>
   <p class="intro">Identidad visual, contenido para redes y video corto.</p>
   <div class="botones">
     <a class="btn principal" href="#proyectos">Ver proyectos <svg aria-hidden="true"><use href="#i-abajo"/></svg></a>
@@ -138,8 +138,8 @@
   <div id="paneles">
   <div role="tabpanel" id="perfil" aria-labelledby="mi" tabindex="0">
     <div class="recortes" aria-hidden="true">
-      <img loading="lazy" src="assets/proyectos/generacion-diferente/multitud.webp" alt="">
-      <img loading="lazy" src="assets/proyectos/the-old-barber/mockup-letrero.webp" alt="">
+      <img loading="lazy" fetchpriority="low" src="assets/ligeros/generacion-diferente/multitud.webp" width="480" height="320" alt="">
+      <img loading="lazy" fetchpriority="low" src="assets/ligeros/the-old-barber/mockup-letrero.webp" width="480" height="480" alt="">
       <span>Pachuca, MX</span>
     </div>
     <div class="bio">
@@ -198,8 +198,6 @@
     <svg aria-hidden="true"><use href="#i-flecha"/></svg><span>Volver</span>
   </button>
   <div class="pasos">
-    <button id="anterior" aria-label="Proyecto anterior">←</button>
-    <button id="siguiente" aria-label="Proyecto siguiente">→</button>
     <button id="cerrarCaso" aria-label="Cerrar proyecto">×</button>
   </div>
   <div class="caso__cuerpo" id="casoCuerpo"></div>
@@ -222,13 +220,11 @@
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="assets/js/anchos.js?v=estudio9"></script>
-<script src="assets/js/detalles.js?v=estudio9"></script>
-<script src="assets/js/miniaturas.js?v=estudio9"></script>
-<script src="assets/js/proyectos.js?v=estudio9"></script>
-<script src="assets/js/videos.js?v=estudio9"></script>
-<script src="assets/js/videoteca.js?v=estudio9"></script>
-<script src="assets/js/presentaciones.js?v=estudio9"></script>
-<script src="assets/js/main.js?v=estudio9"></script>
+<script defer src="assets/js/anchos.js?v=fluido10"></script>
+<script defer src="assets/js/detalles.js?v=fluido10"></script>
+<script defer src="assets/js/miniaturas.js?v=fluido10"></script>
+<script defer src="assets/js/proyectos.js?v=fluido10"></script>
+<script defer src="assets/js/videos.js?v=fluido10"></script>
+<script defer src="assets/js/main.js?v=fluido10"></script>
 </body>
 </html>

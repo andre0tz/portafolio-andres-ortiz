@@ -31,18 +31,11 @@ window.Detalles = (function () {
       clip.play().catch(detener);
     };
     clip.onplaying = () => clip.classList.toggle('activo', !clip.paused);
-    el.onpointerleave = clip.onended = el.onclick = detener;
+    el.onpointerleave = clip.onended = clip.onpause = el.onclick = detener;
   }
-  const aplicaciones = {
-    'the-old-barber': [['mockup-letrero','Letrero exterior'],['mockup-delantal','Delantal'],['mockup-productos','Productos'],['mockup-capa','Capa de barbería']],
-    'generacion-diferente': [['cuaderno-1','Cuaderno'],['playeras','Playeras'],['gorra','Gorra'],['pin','Pin']]
-  };
-  function objetos(p) {
-    if (!aplicaciones[p.slug]) return '';
-    return '<section class="objetos-marca"><h3>Aplicaciones gráficas</h3><div data-grupo>'+aplicaciones[p.slug].map(([archivo,titulo])=>{
-      const src='assets/proyectos/'+p.slug+'/'+archivo+'.webp';
-      return '<button class="pieza__btn" data-src="'+src+'" data-titulo="'+titulo+'" data-seccion="Aplicaciones gráficas"><img loading="lazy" '+imagen(src)+' src="'+src+'" alt="'+titulo+'"></button>';
-    }).join('')+'</div></section>';
+  function miniatura(src) {
+    const previa=src.replace('assets/', 'assets/previas/');
+    return 'sizes="(max-width:700px) 19vw, 190px" srcset="'+previa+' 240w'+(ahorrar()?'':', '+src.replace('proyectos/',window.ANCHOS[src]?'ligeros/':'proyectos/')+' 480w')+'"';
   }
   function vistas(s, html, escapar) {
     const grilla = s.piezas.map((x,k) => x.src ?
@@ -68,13 +61,21 @@ window.Detalles = (function () {
       });
     });
     const banner = raiz.querySelector('.caso__cabeza');
+    let fotograma=0, puntero;
     banner.onpointermove = e=>{
+      if(e.pointerType!=='mouse'||reducir.matches) return;
+      puntero=e;
+      if(!fotograma) fotograma=requestAnimationFrame(mover);
+    };
+    function mover(){
+      fotograma=0;
+      const e=puntero;
       if(e.pointerType!=='mouse'||reducir.matches) return;
       const r=banner.getBoundingClientRect();
       banner.style.setProperty('--mx', ((e.clientX-r.left)/r.width-.5)*14+'px');
       banner.style.setProperty('--my', ((e.clientY-r.top)/r.height-.5)*10+'px');
     };
-    banner.onpointerleave = ()=>{banner.style.removeProperty('--mx');banner.style.removeProperty('--my');};
+    banner.onpointerleave = ()=>{cancelAnimationFrame(fotograma);fotograma=0;banner.style.removeProperty('--mx');banner.style.removeProperty('--my');};
     const videos = window.VIDEOS.filter(v=>v.publicado!==false);
     ['.pila-videos__p','.vt__mini'].forEach(sel=>raiz.querySelectorAll(sel).forEach((el,i)=>{if(videos[i]) avance(el,videos[i]);}));
     const compartir = raiz.querySelector('.compartir');
@@ -89,7 +90,29 @@ window.Detalles = (function () {
         }
       } catch(e) {if(e.name!=='AbortError') prompt('Copia el enlace del proyecto',url);}
     };
-    return dibujar(raiz);
+    const limpiar = dibujar(raiz);
+    const observador=new IntersectionObserver(entradas=>{
+      for (const {target,isIntersecting} of entradas) {
+        target.classList.toggle('en-pausa',!isIntersecting);
+        if(!isIntersecting && target.matches('video')) target.pause();
+      }
+    },{root:raiz});
+    raiz.querySelectorAll('.caso__cabeza,.vitrina,.franja').forEach(el=>observador.observe(el));
+    // El reproductor completo se inserta al abrir una pieza.
+    function vigilar(e){if(e.target.matches('video')) observador.observe(e.target);}
+    raiz.addEventListener('play',vigilar,true);
+    function detener(){
+      if(document.hidden) raiz.querySelectorAll('video').forEach(v=>v.pause());
+    }
+    document.addEventListener('visibilitychange',detener);
+    return ()=>{
+      limpiar?.();
+      cancelAnimationFrame(fotograma);
+      observador.disconnect();
+      raiz.removeEventListener('play',vigilar,true);
+      document.removeEventListener('visibilitychange',detener);
+      raiz.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});
+    };
   }
-  return {ahorrar,imagen,video,objetos,vistas,iniciar,dibujar};
+  return {ahorrar,imagen,video,miniatura,vistas,iniciar,dibujar};
 })();
