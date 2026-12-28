@@ -13,4 +13,10 @@
 <path stroke="#9348ff" stroke-width="8" d="M284 163q14 -24 29 -2t33 -5 30 -1M1182 432l-17 -34m38 20 5 -48m16 52 23 -27"/>
 </g>
 
+<style>
+@media (prefers-reduced-motion:no-preference){
+  g path:not([fill]){stroke-dasharray:680;animation:dibujar 1.4s ease-in-out .16s backwards}
+  @keyframes dibujar{from{stroke-dashoffset:680}to{stroke-dashoffset:0}}
+}
+</style>
 </svg>

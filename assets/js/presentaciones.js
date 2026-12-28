@@ -48,7 +48,7 @@
       ' data-desc="' + esc(x.desc || desc || '') + '" data-seccion="' + esc(seccion || '') + '"' + (k != null ? ' data-k="' + k + '"' : '');
   }
   function imagen(x) {
-    return '<img src="' + esc(x.src) + '" alt="' + esc(x.alt) + '" loading="lazy" decoding="async">';
+    return '<img '+Detalles.imagen(x.src)+' src="' + esc(x.src) + '" alt="' + esc(x.alt) + '" loading="lazy" decoding="async">';
   }
   function hueco(x, slug) {
     return '<div class="hueco"><svg aria-hidden="true"><use href="#i-imagen"/></svg><span>Imagen pendiente</span><code>' +
@@ -72,7 +72,7 @@
     var media = x.src
       ? '<button type="button" class="pieza__btn ig__media"' + datos(x, d.desc, d.seccion, d.k) + ' aria-label="Ampliar: ' + esc(x.titulo || x.alt) + '">' + imagen(x) + '</button>'
       : '<div class="ig__media">' + hueco(x, p.slug) + '</div>';
-    return '<article class="ig"' + (extra || '') + '>' + cabeceraIG(cu) + media + accionesIG() + '</article>';
+    return '<article class="ig"' + (extra || '') + '>' + cabeceraIG(cu) + media + accionesIG() + (d.seccion && x.titulo ? '<p class="ig__pie"><strong>'+esc(cu.nombre)+'</strong> '+esc(x.titulo)+'</p>' : '') + '</article>';
   }
 
   /* ---------- Encabezado de sección ---------- */
@@ -227,7 +227,7 @@
       '<div class="perspectiva__cab"><h3>Historias</h3><span>Desliza para explorar</span></div>'+
       '<div class="perspectiva__pista">'+piezas.map(function(x,k){
         return '<button type="button" class="relato" '+datos(x,'','Historias',k)+'>'+
-          '<img alt="'+esc(x.alt)+'" draggable="false" loading="lazy" decoding="async" width="1080" height="1920" src="'+esc(x.src)+'"></button>';
+          '<img alt="'+esc(x.alt)+'" draggable="false" loading="lazy" decoding="async" width="1080" height="1920" '+Detalles.imagen(x.src)+' src="'+esc(x.src)+'"></button>';
       }).join('')+'</div>'+
       '<div class="perspectiva__pie"><button aria-label="Historia anterior">←</button>'+
       '<div aria-live="polite" aria-atomic="true"><small></small><strong></strong></div>'+

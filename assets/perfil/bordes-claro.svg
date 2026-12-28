@@ -6,4 +6,10 @@
 <path stroke="#000" d="M83 112q5 24 33 19l-10 -5m10 5 -7 9"/>
 <path stroke="#49baff" d="M280 94c20 -27 43 -27 37 -9s-25 -11 5 -10q18 0 23 12"/>
 <path stroke="#075de4" d="M185 422a14 14 0 1 1 -1 0M177 437q6 12 14 2M182 429l-1 3m9 -2 -1 3"/>
-</g></svg>
+</g><style>
+@media (prefers-reduced-motion:no-preference){
+  g path:not([fill]){stroke-dasharray:680;animation:dibujar 1.4s ease-in-out .16s backwards}
+  @keyframes dibujar{from{stroke-dashoffset:680}to{stroke-dashoffset:0}}
+}
+</style>
+</svg>

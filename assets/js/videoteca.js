@@ -32,7 +32,7 @@
     }).join('');
     return '<div class="vt__principal">' +
         '<figure class="vt__pantalla' + (v.formato === 'vertical' ? ' vt__pantalla--vertical' : '') + '">' +
-          '<div class="vt__marco"><video class="vt__video" src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') +
+          '<div class="vt__marco"><video class="vt__video" src="' + esc(Detalles.video(v)) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') +
             ' controls playsinline preload="metadata" aria-label="' + esc(v.titulo) + '"></video></div>' +
           '<figcaption class="vt__pie"><span>' + esc(v.cliente || v.etiqueta || '') + '</span><span>' + esc(v.duracion || '') + '</span></figcaption>' +
         '</figure>' +

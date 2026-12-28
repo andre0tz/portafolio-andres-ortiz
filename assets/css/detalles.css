@@ -1,0 +1,92 @@
+/* Textura detrás del contenido */
+.inicio:after,.caso__fondo:after,.formas i:after,.ondas i:after{
+  content:"";position:absolute;inset:0;pointer-events:none;background:url(../perfil/grano.svg)
+}
+.inicio:after{z-index:-1}
+.formas i:after,.ondas i:after{mix-blend-mode:soft-light}
+#caso .collage{grid-template-columns:30% 44% 30%;justify-content:center;padding:7cqw 5cqw;row-gap:6cqw}
+#caso .collage__p:first-child{--giro:-1.5deg;top:1.6cqw;left:-.8cqw}
+#caso .collage__p:nth-child(2){top:-2cqw;--giro:-7deg}
+#caso .collage__p:nth-child(3){top:1cqw;--giro:6deg}
+#caso .collage__p:nth-child(5){top:1cqw;left:-1cqw}
+#caso .pila-videos{grid-template-columns:33% 70%;gap:0;padding:7%}
+#caso .pila-videos__p:first-child{top:5%;z-index:1}
+#caso .pila-videos__p:nth-child(2){top:-5%;left:-4%}
+#caso .pila-videos figcaption{margin-top:9%}
+#caso .columnas__col--baja{position:relative;top:3cqw}
+#caso .columnas{margin-block:3cqw}
+.fragmento{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080808;opacity:0;pointer-events:none;transition:opacity .25s}
+.fragmento.activo{opacity:1}
+.vistas [hidden]{display:none!important}
+.vistas [role=group]{display:flex;gap:4px;width:fit-content;padding:4px;border-radius:38px;border:1px solid var(--borde);margin:0 auto clamp(28px,4vw,56px)}
+.vistas [role=group] button,.compartir{padding:12px 18px;border-radius:32px;font:750 .94rem var(--f-texto);color:var(--fg)}
+.vistas [aria-pressed=true]:not(.ig__like){background:var(--azul);color:#071225}
+.vistas .mosaico{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#caso .mosaico button{aspect-ratio:4/5;display:grid;place-items:center;border-radius:0;background:var(--borde);height:auto}
+#caso .mosaico img{height:100%;width:100%;object-fit:contain;min-height:0}
+#caso .mosaico button:hover{outline:3px solid var(--azul);z-index:1}
+.ig__pie{display:none}
+.feed .ig__pie{display:block;margin:0;padding:0 14px 16px;font-size:.87rem;line-height:1.45}
+.feed .ig__pie strong{margin-right:.3em}
+.feed .ig__cab{padding-block:12px}
+.feed .ig__media img{object-fit:contain}
+.feed .ig__acciones{padding-bottom:9px}
+.feed .ig__nombre{font-size:.88rem}
+.feed .ig__avatar{width:34px;height:34px}
+.contactar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px;padding:clamp(32px,6vw,90px) 5%}
+.contactar .btn{color:#080910;text-align:center}
+.compartir{border:1px solid var(--taller)}
+.compartir:hover{background:var(--violeta);color:white}
+#visorImg{touch-action:pinch-zoom}
+#visor.vertical{grid-template-rows:minmax(0,1fr);gap:0}
+#visor.vertical .visor__escena{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);max-width:min(100%,calc(55dvh + 120px))}
+#visor.vertical .visor__info{position:absolute;clip-path:inset(100%);width:1px;height:1px}
+#visor.vertical img{height:100%}
+.progreso:not([hidden]){display:flex;position:absolute;align-items:center;gap:12px;top:calc(16px + env(safe-area-inset-top));left:calc(5% + env(safe-area-inset-left));right:calc(80px + env(safe-area-inset-right));max-width:600px;margin:auto}
+.progreso div{display:flex;gap:4px;flex:1}
+.progreso span{height:4px;flex:1;background:var(--borde);border-radius:8px;overflow:hidden}
+.progreso i{display:block;height:100%;background:var(--tinta);transform-origin:left}
+.progreso button{width:44px;height:44px;color:var(--fg);font-size:20px}
+@media(max-width:700px){
+ #servicios .obra h3{font-size:clamp(1rem,4.2vw,1.18rem);line-height:1.24;overflow-wrap:anywhere}
+ .ficha-obra span{font-size:.89rem;line-height:1.35;color:var(--muted)}
+ .ficha-obra{padding:13px 11px}
+ #caso .vistas .feed{grid-template-columns:1fr;max-width:410px;gap:25px}
+ .vistas [role=group] button{padding-inline:13px}
+ #visor.vertical .visor__escena{display:flex;justify-content:center}
+ #visor.vertical .visor__marco{width:100%}
+ #visor.vertical :is(.visor__prev,.visor__next){position:absolute;bottom:calc(8px + env(safe-area-inset-bottom))}
+ #visor.vertical .visor__prev{left:calc(50% - 55px)}
+ #visor.vertical .visor__next{right:calc(50% - 55px)}
+ #visor.vertical{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+}
+@supports(padding:env(safe-area-inset-top)){
+ #nav{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+ #caso .pasos,#caso .caso__volver,#visorCerrar{margin-top:env(safe-area-inset-top);margin-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ #caso .caso__cabeza{padding-top:calc(88px + env(safe-area-inset-top))}
+ #casoCuerpo,main{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ #caso .caso__sig,#contacto{padding-bottom:calc(38px + env(safe-area-inset-bottom))}
+ #visor{padding:calc(74px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.42s}
+ #caso .caso__visual{translate:var(--mx,0px) var(--my,0px);transition:translate .45s ease-out}
+ #caso .caso__fondo img{translate:calc(-.6 * var(--mx,0px)) calc(-.6 * var(--my,0px));transition:translate .65s}
+ #caso .collage__p .ig,#caso .pila-videos__p img{animation:flotar calc(3.2s + var(--k)*.6s) ease-in-out infinite alternate}
+ #caso .collage__p:nth-child(even) .ig{animation-direction:alternate-reverse}
+ #caso .collage:is(:hover,:focus-within) .ig,#caso .pila-videos__p:hover img{animation-play-state:paused}
+ @keyframes flotar{from{translate:0 -1.1%}to{translate:0 1.1%}}
+ .dibujado:is(h2,h3):after,.dibujado:is(svg,span){animation:tintaEntra .88s ease-out .18s backwards}
+ @keyframes tintaEntra{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ .mosaico:not([hidden]){animation:revelarMosaico .36s ease-out}
+ @keyframes revelarMosaico{from{opacity:.1;translate:0 12px}}
+}
+#caso .vistas .feed .ig__pie{color:inherit}
+#visor .visor__btn{color:white}
+.vt__mini:has(.activo) .vt__play{opacity:0}
+/* Reserva para que los controles fijos nunca oculten la galería en móvil. */
+@media(max-width:980px),(max-height:520px){
+ #casoCuerpo{margin-top:calc(74px + env(safe-area-inset-top));border-top:1px solid var(--borde)}
+ #caso .caso__cabeza{padding-top:22px}
+}
+.progreso button{font-family:Arial,sans-serif;font-variant-emoji:text}

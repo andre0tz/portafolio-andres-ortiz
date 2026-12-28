@@ -9,7 +9,7 @@
 .principal{color:#090910;background:var(--azul);border-color:transparent}
 .principal:hover{box-shadow:4px 4px #741aff}
 /* Firma y composición */
-.inicio{position:relative;isolation:isolate;background:#08090e url(../perfil/tinta.svg?v=6) center/100% 100% no-repeat;color:white;text-align:center;padding:clamp(105px,8.6vw,155px) 0 5vw}
+.inicio{position:relative;isolation:isolate;background:#08090e url(../perfil/tinta.svg?v=9) center/100% 100% no-repeat;color:white;text-align:center;padding:clamp(105px,8.6vw,155px) 0 5vw}
 .inicio .hola{font:clamp(2rem,3.5vw,4rem)/1 var(--f-script);margin:0;transform:rotate(-5deg) translateX(-5%)}
 .inicio h1{font:400 8.1vw/1.18 var(--pincel);letter-spacing:-.065em;transform:rotate(-5deg) scaleY(1.22);text-transform:uppercase;margin:0}
 .trazo{display:block;width:34%;margin:0 auto 1vw;transform:rotate(-4deg)}
@@ -65,8 +65,8 @@ main h2,.sobre .titulo-seccion,.sobre .trayectoria__titulo,.contacto .contacto__
 
 /* Tinta, papel y controles compartidos */
 :root{--pincel:Marker,var(--f-script);--azul:#42b4ff;--violeta:#751bff;--ancho:1280px}
-html[data-theme=oscuro]{--bg:#000;--fg:#fff;--muted:#cacaca;--tinta:var(--azul);--borde:#393939;--taller:#b183ff;--arte:url(../perfil/tinta.svg?v=6);--movil:url(../perfil/bordes.svg?v=6)}
-html[data-theme=claro]{--bg:#fff;--fg:#000;--muted:#383838;--tinta:#0057c8;--borde:#cfcfcf;--taller:#6423ca;--arte:url(../perfil/tinta-claro.svg?v=6);--movil:url(../perfil/bordes-claro.svg?v=6)}
+html[data-theme=oscuro]{--bg:#000;--fg:#fff;--muted:#cacaca;--tinta:var(--azul);--borde:#393939;--taller:#b183ff;--arte:url(../perfil/tinta.svg?v=9);--movil:url(../perfil/bordes.svg?v=9)}
+html[data-theme=claro]{--bg:#fff;--fg:#000;--muted:#383838;--tinta:#0057c8;--borde:#cfcfcf;--taller:#6423ca;--arte:url(../perfil/tinta-claro.svg?v=9);--movil:url(../perfil/bordes-claro.svg?v=9)}
 html[data-theme],#caso .caso__lienzo,#visor{
  --fondo:var(--bg);--fondo-2:var(--bg);--superficie:var(--bg);--texto:var(--fg);
  --texto-suave:var(--muted);--linea:var(--borde);--acento:var(--tinta);--proy:var(--tinta);--proy-2:var(--taller)

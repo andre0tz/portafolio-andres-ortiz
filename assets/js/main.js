@@ -49,10 +49,15 @@
     btnTema.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
   }
   btnTema.addEventListener('click', function () {
+    if (!reducirMovimiento && document.startViewTransition) {
+      document.startViewTransition(cambiarTema);
+    } else cambiarTema();
+  });
+  function cambiarTema() {
     raiz.dataset.theme = raiz.dataset.theme === 'oscuro' ? 'claro' : 'oscuro';
     guardar('tema', raiz.dataset.theme);
     pintarTema();
-  });
+  }
   pintarTema();
   /* ---------- Navegación ---------- */
   var nav = $('#nav'), menu = $('#menu'), hamb = $('#hamburguesa');
@@ -238,12 +243,12 @@
     var extras=muestras[p.slug];
     var imagenes = extras ? [extras[0], null, extras[1]].map(function (nombre) {
       var ruta = nombre ? 'assets/proyectos/' + p.slug + '/' + nombre + '.webp' : foto;
-      return '<img loading="lazy" decoding="async" alt="" src="' + esc(mini(ruta)) + '">';
+      return '<img loading="lazy" decoding="async" alt="" src="' + esc(mini(ruta)) + '" '+Detalles.imagen(ruta,'(max-width:700px) 20vw, 200px')+'>';
     }).join('') : '';
     var visual=extras ? '<div class="muestras">'+imagenes+'</div>' : portadaHTML(foto);
     if(video){
       visual='<div class="cine">'+VIDEOS.slice(0,2).map(function(v){return '<img src="'+esc(v.poster)+'" alt="" loading="lazy">';}).join('')+'</div>'+
-        '<video class="avance" muted playsinline loop preload="none" aria-hidden="true" src="'+esc(VIDEOS[0].src)+'"></video><button class="play" aria-label="Vista previa de producción audiovisual" aria-pressed="false">▶︎</button>';
+        '<video class="avance" muted playsinline loop preload="none" aria-hidden="true" src="assets/ligeros/'+esc(VIDEOS[0].slug)+'-clip.mp4"></video><button class="play" aria-label="Vista previa de producción audiovisual" aria-pressed="false">▶︎</button>';
     }
     return '<article class="obra" data-grupo-obra="'+esc(p.servicio)+(p.brandbook?' branding':'')+'" data-slug="'+esc(p.slug)+'">'+visual+
       '<div class="ficha-obra"><h3><a class="obra__enlace" href="' + esc(enlace) + '">' + esc(titulo(p)) +
@@ -276,7 +281,7 @@
     play.onclick=function(){ if (v.paused) iniciar(); else pausa(); };
     v.onpause=pausa;
     el.onpointerenter=function(e){
-      if(e.pointerType==='mouse' && !reducirMovimiento) iniciar();
+      if(e.pointerType==='mouse' && !reducirMovimiento && !Detalles.ahorrar()) iniciar();
     };
     el.onpointerleave=function(e){ if(e.pointerType==='mouse') pausa(); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function(entries){
@@ -304,7 +309,7 @@
         copia.animate([{opacity:.85},{opacity:0,transform:'scale(.83)'}],{duration:220,easing:curva}).onfinish=function(){copia.remove();};
       }else if(b){
         var inicio=a ? {transform:'translate('+(a.x-b.x)+'px,'+(a.y-b.y)+'px) scale('+a.w/b.w+','+a.h/b.h+')'} : {opacity:0,transform:'translateY(26px) scale(.9)'};
-        f.animate([inicio,{transform:'none',opacity:1}],{duration:510,delay:a?0:70+i*34,fill:'backwards',easing:curva});
+        f.animate([inicio,{transform:'none',opacity:1}],{id:'filtro',duration:480,delay:a?0:40+i*36,fill:'backwards',easing:curva});
       }
     });
   }
@@ -397,6 +402,10 @@
     pausarVideos();
     $$('.categorias a').forEach(function(a){a.setAttribute('aria-current',String(a.hash===hash));});
     var animar=!reducirMovimiento && mover;
+    if(animar) {
+      $$('.obra[inert]', contServicios).forEach(function(copia){copia.remove();});
+      fichas.forEach(function(f){f.getAnimations().filter(a=>a.id==='filtro').forEach(a=>a.cancel());});
+    }
     var antes=animar ? medirTarjetas() : null;
     var altoAnterior=contServicios.getBoundingClientRect().height;
     contServicios.getAnimations().forEach(function(a){a.cancel();});
@@ -541,6 +550,7 @@
         relatos+='<section class="zona-relatos" data-parte="historias">'+especial+'</section>';
         return;
       }
+      if (s.tipo==='feed'||s.tipo==='escaparate') especial=Detalles.vistas(s,especial,esc);
       if (especial) {
         html += '<section class="caso__seccion caso__seccion--' + esc(s.tipo) + '">' + cabecera(s) + especial + '</section>';
         return;
@@ -569,14 +579,21 @@
         '<div class="galeria c3">' + p.proceso.map(function (x) { return piezaHTML(x, p.slug); }).join('') + '</div></section>';
     }
 
-    html += relatos;
+    html += relatos + Detalles.objetos(p);
+    var asunto = 'Consulta sobre '+titulo(p);
+    var texto = p.brandbook ? 'Quiero crear mi marca' : p.slug==='videos' ? 'Quiero un video' : 'Quiero contenido para mis redes';
+    html += '<div class="contactar"><a class="btn principal" href="mailto:'+esc(PERFIL.correo)+'?subject='+encodeURIComponent(asunto)+'">'+texto+' <svg aria-hidden="true"><use href="#i-flecha"/></svg></a><button class="compartir">Compartir proyecto</button></div>';
     html += '<button type="button" class="caso__sig" data-ir="' + ((i + 1) % PROYECTOS.length) + '">' +
       '<span><span class="mono">Siguiente proyecto</span><strong>' + esc(titulo(sig)) + '</strong></span>' +
       '<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>';
     return '<div class="caso__lienzo' + (p.paleta ? ' paleta-' + esc(p.paleta) : '') + '" data-titulos="' + esc(p.estiloTitulos || 'contorno') + '"' + (p.acento && !p.paleta ? ' style="--proy:' + esc(p.acento) + '"' : '') + '>' + html + '</div>';
   }
 
+  Detalles.dibujar(document);
+  var limpiarDibujo;
   function mostrar(i) {
+    if(limpiarDibujo) limpiarDibujo();
+    if(visorAbierto()) cerrarVisor();
     var anterior=actual;
     actual = (i + PROYECTOS.length) % PROYECTOS.length;
     if (window.Presenta) window.Presenta.detener();
@@ -589,9 +606,11 @@
     cuerpo.innerHTML = casoHTML(actual);
     if(!reducirMovimiento && anterior!==-1) {
       var sentido=(anterior+1)%PROYECTOS.length===actual ? 1 : -1;
-      cuerpo.firstElementChild.animate([{opacity:.2,transform:'translateX('+sentido*70+'px)'},{opacity:1,transform:'none'}],{duration:460,easing:curva});
+      var borde = sentido>0 ? '0 0 0 100%' : '0 100% 0 0';
+      cuerpo.firstElementChild.animate([{clipPath:'inset('+borde+')',translate:sentido*36+'px 0'}, {clipPath:'inset(0)',translate:'0 0'}],{duration:520,easing:curva});
     }
     if (window.Presenta) window.Presenta.iniciar(cuerpo);
+    limpiarDibujo = Detalles.iniciar(cuerpo,PROYECTOS[actual]);
     cuerpo.scrollTo({top:0,behavior:'instant'});
     if(!reducirMovimiento) revelarInterior(cuerpo);
     // Si se pidió un video concreto (#caso/videos/slug), videoteca.js actualiza el enlace al abrirlo
@@ -652,9 +671,10 @@
     salida.onfinish=function(){caso.close();salida.cancel();};
   }
   caso.addEventListener('close', function () {
+    if(limpiarDibujo) limpiarDibujo();
     interior?.disconnect();
     caso.classList.remove('cerrando');
-    if (visorAbierto()) { visor.hidden = true; visorImg.removeAttribute('src'); }
+    if (visorAbierto()) cerrarVisor();
     if (window.Presenta) window.Presenta.detener();
     raiz.style.overflow = '';
     cuerpo.innerHTML = '';
@@ -671,10 +691,36 @@
      una foto de perfil, una portada u otra imagen que viva en el mismo marco. */
   var visor = $('#visor'), visorImg = $('#visorImg'), visorLista = [], visorPos = 0, visorOrigen = null;
   function visorAbierto() { return !visor.hidden; }
+  var progreso = $('.progreso',visor), pausaHistoria = $('button',progreso);
+  var reloj, pausado;
+  function sincronizar() {
+    if(!reloj) return;
+    if(pausado || document.hidden) reloj.pause(); else reloj.play();
+    pausaHistoria.textContent = pausado ? '▷' : 'Ⅱ';
+    pausaHistoria.setAttribute('aria-label', pausado ? 'Reproducir historias' : 'Pausar historias');
+  }
+  pausaHistoria.onclick = function(){pausado=!pausado;sincronizar();};
+  document.addEventListener('visibilitychange', sincronizar);
+  function temporizar(){
+    if(reloj) reloj.cancel();
+    reloj=null;
+    if(progreso.hidden) return;
+    var barras = $('div',progreso);
+    barras.innerHTML = visorLista.map(function(_,k){return '<span><i style="transform:scaleX('+(k<visorPos?1:0)+')"></i></span>';}).join('');
+    reloj = $$('i',barras)[visorPos].animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:7000,fill:'both'});
+    reloj.onfinish=function(e){
+      if(reloj!==e.target || visor.hidden) return;
+      if(visorPos+1===visorLista.length) cerrarVisor(); else moverVisor(1);
+    };
+    sincronizar();
+  }
   function pintarVisor() {
     var it = visorLista[visorPos];
     visor.classList.remove('cambia'); void visor.offsetWidth; visor.classList.add('cambia');
-    visorImg.src = it.src;
+    if(reloj) reloj.cancel();
+    reloj=null;
+    visorImg.onload=temporizar;
+    visorImg.src = Detalles.ahorrar() && window.ANCHOS[it.src] ? it.src.replace('proyectos/','ligeros/') : it.src;
     visorImg.alt = it.alt || it.titulo || '';
     $('#visorSeccion').textContent = it.seccion || '';
     $('#visorTitulo').textContent = it.titulo || it.alt || '';
@@ -683,7 +729,7 @@
     var multiple = visorLista.length > 1;
     $('#visorPrev').hidden = $('#visorNext').hidden = !multiple;
     var minis = $('#visorMinis');
-    minis.hidden = !multiple;
+    minis.hidden = !multiple || !progreso.hidden;
     $$('button', minis).forEach(function (b, k) {
       if (k === visorPos) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducirMovimiento ? 'auto' : 'smooth' }); }
       else b.removeAttribute('aria-current');
@@ -693,9 +739,12 @@
     visorLista = lista.filter(function (x) { return x && x.src; });
     if (!visorLista.length) return;
     visorPos = Math.max(0, Math.min(visorLista.length - 1, pos || 0)); visorOrigen = origen || null;
-    $('#visorMinis').innerHTML = visorLista.map(function (x, k) {
-      return '<button type="button" data-v="' + k + '" aria-label="Ver: ' + esc(x.titulo || x.alt || ('pieza ' + (k + 1))) + '"><img src="' + esc(x.src) + '" alt="" loading="lazy" decoding="async"></button>';
-    }).join('');
+    progreso.hidden = !origen?.closest('[data-historias]');
+    visor.classList.toggle('vertical', !progreso.hidden);
+    pausado = reducirMovimiento;
+    $('#visorMinis').innerHTML = progreso.hidden ? visorLista.map(function (x, k) {
+      return '<button type="button" data-v="' + k + '" aria-label="Ver: ' + esc(x.titulo || x.alt || ('pieza ' + (k + 1))) + '"><img src="' + esc(mini(x.src)) + '" '+Detalles.imagen(x.src,'72px')+' alt="" loading="lazy" decoding="async"></button>';
+    }).join('') : '';
     visor.hidden = false;
     pintarVisor();
     $('#visorCerrar').focus();
@@ -711,6 +760,9 @@
     abrirVisorLista(botones.map(function (b) { return Object.assign({}, b.dataset); }), botones.indexOf(btn), btn);
   }
   function cerrarVisor() {
+    visorImg.onload=null;
+    if(reloj) reloj.cancel();
+    reloj=null;
     visor.hidden = true;
     visorImg.removeAttribute('src');
     $('#visorMinis').innerHTML = '';
@@ -722,11 +774,14 @@
     visorPos = Number(b.dataset.v); pintarVisor();
   });
   var toque;
-  $('#visorImg').addEventListener('touchstart',function(e){toque=e.touches.length===1 ? e.touches[0] : null;},{passive:true});
+  visorImg.addEventListener('touchcancel',function(){toque=null;});
+  visorImg.addEventListener('touchstart',function(e){toque=e.touches.length===1 ? e.touches[0] : null;},{passive:true});
   $('#visorImg').addEventListener('touchend',function(e){
     if(!toque) return;
     var final=e.changedTouches[0], dx=final.clientX-toque.clientX;
-    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(final.clientY-toque.clientY)*1.5) moverVisor(dx<0?1:-1);
+    var dy=final.clientY-toque.clientY;
+    if(dy>74 && dy>Math.abs(dx)*1.4) cerrarVisor();
+    else if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) moverVisor(dx<0?1:-1);
     toque=null;
   });
   $('#visorCerrar').addEventListener('click', cerrarVisor);
@@ -757,7 +812,7 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); moverVisor(1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); moverVisor(-1); }
       if (e.key === 'Tab') {
-        var f = $$('button:not([hidden])', visor), i = f.indexOf(document.activeElement);
+        var f = $$('button', visor).filter(function(b){return b.getClientRects().length;}), i = f.indexOf(document.activeElement);
         e.preventDefault(); f.at((i + (e.shiftKey ? -1 : 1) + f.length) % f.length).focus();
       }
       return;
