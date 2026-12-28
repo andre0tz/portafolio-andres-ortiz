@@ -153,22 +153,3 @@ html:has(#caso[open]) main :is(.ondas,.formas) i,.en-pausa,.en-pausa *,
 .atajos a svg,.puente span svg{width:1em;height:1em;display:inline-block;vertical-align:middle}
 .atajos a svg{margin-left:.4em}
 .puente span svg{transform:rotate(-45deg)}
-
-/* Índice de proyectos */
-#servicios,#servicios[data-cantidad="1"]{--alto:clamp(166px,19vw,276px);--ancho:43%;display:flex;flex-direction:column;gap:0;counter-reset:obra}
-#servicios .obra,#servicios[data-cantidad="1"] .obra{display:flex;flex-direction:row;align-items:center;gap:6%;max-width:none;width:100%;counter-increment:obra;padding-block:clamp(16px,2.2vw,36px);border-top:1px solid var(--linea)}
-#servicios .obra[hidden]{display:none}
-#servicios :is(.muestras,.cine,.obra__portada,.avance){width:var(--ancho);height:var(--alto);flex:none}
-#servicios .avance{top:50%;translate:0 -50%}
-#servicios .play{left:calc(var(--ancho)/2);top:50%}
-#servicios .ficha-obra{display:flex;flex-direction:column-reverse;gap:12px;padding:0 44px 0 0;min-width:0}
-#servicios .obra h3{font:400 clamp(1.75rem,4vw,4.3rem)/1.13 Anton,sans-serif;text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
-#servicios .ficha-obra span:before{content:counter(obra,decimal-leading-zero) " / ";font-weight:800;color:var(--tinta);margin-right:6px}
-#servicios .ficha-obra svg{top:50%;translate:0 -50%;width:34px;height:34px;transition:rotate .25s}
-#servicios .obra:hover svg{rotate:45deg}
-@media(max-width:700px){
- #servicios,#servicios[data-cantidad="1"]{--alto:30vw;--ancho:40%}
- #servicios .ficha-obra{padding:0;gap:6px}
- #servicios .obra h3{font-size:clamp(1rem,5.55vw,2rem)}
- #servicios .ficha-obra span{font-size:clamp(.8rem,3.55vw,1rem)}
-}

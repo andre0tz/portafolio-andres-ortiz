@@ -420,6 +420,9 @@
       return !el.hidden;
     });
     contServicios.dataset.cantidad=visibles.length;
+    visibles.forEach(function(el,i){
+      el.style.setProperty('--columnas',visibles.length===6 ? [5,3,4,3,5,4][i] : visibles.length===5 ? [7,5,4,4,4][i] : 12/visibles.length);
+    });
     if(animar){
       reorganizar(antes);
       var delta=altoAnterior-contServicios.offsetHeight;
