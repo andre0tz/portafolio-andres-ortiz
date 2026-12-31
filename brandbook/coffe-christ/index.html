@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b4d6ff">
+<title>Coffe Christ · Manual de identidad visual · Andres Ortiz</title>
+<meta name="description" content="Explora el personaje, las letras, la paleta y las aplicaciones de Coffe Christ. Manual de identidad interactivo de Andres Ortiz.">
+<meta property="og:title" content="Coffe Christ · Manual de identidad visual">
+<meta property="og:description" content="Conoce al personaje detrás de las gafas y explora las firmas, la paleta y las aplicaciones de Coffe Christ.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andre0tz.github.io/portafolio-andres-ortiz/brandbook/coffe-christ/">
+<meta property="og:image" content="https://andre0tz.github.io/portafolio-andres-ortiz/brandbook/coffe-christ/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="rostro-azul.svg">
+<link rel="stylesheet" href="manual.css">
+<script defer src="manual.js"></script>
+</head>
+<body>
+<header><a href="#portada" class="firma"><img src="rostro-azul.svg" alt="">Coffe Christ</a>
+<span id="actual">00 / Portada</span><button id="abrir" aria-haspopup="dialog">Índice <i></i></button><div id="avance"></div></header>
+<dialog aria-label="Índice del manual"><button id="cerrar" aria-label="Cerrar índice">×</button><nav></nav></dialog>
+<main>
+<section id="portada" data-nav="Portada">
+<div class="hero">
+<div class="izq"><span class="etiqueta">Manual de identidad visual</span>
+<h1><img src="nombre-azul.svg" alt="Coffe Christ"></h1>
+<a class="cta" href="#concepto">Explorar la marca <span>↓</span></a></div>
+<div class="sol" aria-hidden="true"><div class="disco"></div><img src="rostro-azul.svg" alt="">
+<svg viewBox="0 0 500 500" fill="white"><path d="M38 86Q75 84 80 29Q83 81 119 86Q82 90 80 141Q75 91 38 86M369 438Q409 434 414 383Q418 433 456 438Q415 441 414 492Q410 442 369 438M10 357Q32 354 34 322Q38 350 59 357Q37 360 34 388Q30 359 10 357"/><path d="M402 88l22-47m-3 62 47-30m-34 53 45-4M73 408l-23 31m45-19-11 38" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></div>
+</div>
+<div class="banda"><span>Diseño de Andres Ortiz</span><b aria-hidden="true">✦</b><span>Identidad visual</span><b aria-hidden="true">✦</b><span>Brandbook interactivo</span></div>
+</section>
+<section id="concepto" data-nav="Concepto" class="azul par">
+<div><h2>Detrás de<br>las gafas</h2><p>El cabello, la barba y la sonrisa dibujan el rostro de Cristo. Las gafas de sol le dan un aire de domingo entre amigos.</p>
+<div class="lista" id="rasgos"><button>Las gafas</button><button>La sonrisa</button><button>El cabello</button></div>
+<p id="detalle" aria-live="polite"></p></div>
+<div class="anatomia"><img src="rostro-blanco.svg" alt="Personaje de Coffe Christ en blanco"><div id="lupa" aria-hidden="true"></div></div>
+</section>
+<section id="voz" data-nav="Voz de marca" class="amarillo par">
+<div><h2>Una silla<br>más</h2><p>La voz que proponemos para Coffe Christ se parece a la de quien hace espacio en su mesa. Usa frases breves, habla de tú y abre la conversación con un gesto cotidiano.</p></div>
+<div><div class="opciones" id="momentos"><button>En la entrada</button><button>En el vaso</button><button>En redes</button></div><blockquote aria-live="polite"></blockquote></div>
+</section>
+<section id="versiones" data-nav="Versiones">
+<h2>Dos firmas</h2>
+<div class="opciones" id="firmas"><button>Isotipo</button><button>Logotipo</button></div>
+<div id="muestra"><img id="marca" src="rostro-azul.svg" alt="Isotipo azul"></div>
+<div class="fila"><div class="opciones" id="tintas"><button>Azul</button><button>Negro</button><button>Blanco</button></div><a id="descarga" class="cta" download href="rostro-azul.svg">Descargar SVG ↓</a></div>
+<p id="uso" aria-live="polite"></p>
+</section>
+<section id="construccion" data-nav="Construcción" class="azul par">
+<div><h2>El ritmo<br>de las letras</h2><p>Dos líneas de letras compactas y una curva que vuelve a dibujar la sonrisa del personaje.</p>
+<label for="trazo">Revela el logotipo</label><input type="range" id="trazo" value="100" min="0" max="100"><p class="nota">Retícula de observación sobre el vector original.</p></div>
+<div class="plano"><img src="nombre-blanco.svg" alt="Coffe arriba y Christ debajo con una curva al pie"></div>
+</section>
+<section id="aire" data-nav="Área y tamaños" class="par">
+<div><h2>Espacio libre</h2><p>Como punto de partida, reserva a cada lado una quinta parte de la altura del símbolo. Prueba la escala y comprueba si todavía distingues los brillos de las gafas.</p>
+<div class="opciones" id="margen"><button>Con margen</button><button>Sin margen</button></div>
+<label for="escala">Altura en pantalla <output id="valor"></output></label><input id="escala" type="range" min="24" max="180" value="120">
+<p class="nota">Criterio propuesto para pantalla. Verifica la legibilidad en el soporte final.</p></div>
+<div class="caja"><div class="reserva"><img src="rostro-azul.svg" alt="Prueba de espacio de protección"></div></div>
+</section>
+<section id="usos" data-nav="Usos incorrectos" class="cafe par">
+<div><h2>Cuida la<br>expresión</h2><p>Compara cada alteración con el original.</p><div class="lista" id="errores"><button>Estiramiento</button><button>Contraste bajo</button><button>Sombra añadida</button><button>Inclinación</button></div></div>
+<div><div id="prueba"><img src="nombre-azul.svg" alt="Ejemplo de uso del logotipo"></div><button class="cta" id="corregir">Ver corrección</button><p id="regla" aria-live="polite"></p></div>
+</section>
+<section id="color" data-nav="Color">
+<h2>Cinco colores</h2><p>Selecciona una tinta para copiar su código HEX.</p><div id="paleta"></div>
+<h3>Proporción orientativa</h3><div id="mezcla"></div>
+</section>
+<section id="tipografia" data-nav="Tipografía" class="cielo">
+<h2>Letras con cuerpo</h2>
+<div class="tipos"><article><h3>Super Vibes</h3><p>La referencia para la firma. Para reproducir el nombre, usa siempre el logotipo vectorial.</p><img src="nombre-azul.svg" alt="Muestra del lettering original de Coffe Christ"></article>
+<article><h3>Fraunces Bold</h3><p>Una serif para titulares y mensajes de bienvenida. Escribe para probarla.</p>
+<textarea maxlength="60" rows="3" aria-label="Probar Fraunces Bold" spellcheck="false">¿Te sirvo otra taza?</textarea><label for="tam">Tamaño de la muestra</label><input type="range" id="tam" min="24" max="84" value="54"></article></div>
+</section>
+<section id="aplicaciones" data-nav="Aplicaciones" class="azul">
+<h2>De la barra a la calle</h2>
+<div class="opciones" id="objetos"><button>Vaso</button><button>Bolsa</button><button>Letrero</button></div>
+<div class="escena" data-pieza="0"><div class="objeto"><img src="rostro-azul.svg" alt="Simulación de vaso con el isotipo"></div></div>
+<div class="fila"><p id="pie" aria-live="polite"></p><button id="invertir" class="cta">Cambiar color ↻</button></div>
+</section>
+<section id="cierre" data-nav="Cierre" class="amarillo">
+<img src="rostro-azul.svg" alt=""><h2>¿Otro café?</h2>
+<a href="#portada" class="cta">Volver al inicio ↑</a>
+<p>Identidad visual de Coffe Christ · Andres Ortiz</p>
+<small>El logotipo, el isotipo, las familias tipográficas y los colores proceden de la lámina original. Los textos, las pautas de uso y las simulaciones son propuestas para este manual.</small>
+</section>
+</main>
+<div id="aviso" role="status"></div>
+</body></html>
